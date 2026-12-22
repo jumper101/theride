@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b7dff5" />
+    <link rel="icon" type="image/png" href="/theride/logo.png" />
+    <title data-i18n="page.title">The Ride — et lille vintereventyr</title>
+    <script type="module" crossorigin src="/theride/assets/main-DZhzQ5q8.js"></script>
+    <link rel="modulepreload" crossorigin href="/theride/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/theride/assets/three-nXPbeWCU.js">
+    <link rel="stylesheet" crossorigin href="/theride/assets/main-CNBguYiW.css">
+  </head>
+  <body>
+    <main id="game">
+      <div id="hud" aria-live="polite">
+        <div class="brand">
+          <span class="eyebrow" data-i18n="brand.eyebrow">ET LILLE VINTEREVENTYR</span>
+          <h1>The Ride</h1>
+        </div>
+        <div class="score-card">
+          <span class="eyebrow" data-i18n="hud.trickScore">TRICKPOINT</span>
+          <strong><span id="score">0</span></strong>
+          <small><span data-i18n="hud.coins">COINS</span> <span id="hud-wallet">0</span></small>
+        </div>
+        <p id="message" data-i18n="hud.chooseCourse">Vælg en bane, og kør af sted.</p>
+        <div class="progress-track" aria-label="Fremskridt ned ad bakken" data-i18n-aria="hud.progress">
+          <span id="progress"></span>
+        </div>
+        <span id="mode" data-i18n="hud.ready">KÆLKEN KLAR</span>
+        <span id="trick-status" class="hidden">TRICKPOINT: 0</span>
+        <span id="pop-status" hidden role="status" aria-live="polite"></span>
+        <button id="main-menu-button" type="button" data-i18n="hud.pause">PAUSE</button>
+      </div>
+
+      <div id="controls-help">
+        <span><kbd id="hud-steer-left">A</kbd><kbd id="hud-steer-right">D</kbd> <span data-i18n="controls.steer">styr</span></span>
+        <span><kbd id="hud-push-key">W</kbd> <span data-i18n="controls.speed">fart</span> <kbd id="hud-brake-key">S</kbd> <span data-i18n="controls.brake">brems</span></span>
+        <span><kbd>Space</kbd> <span data-i18n="controls.pop">POP</span> <kbd>Q</kbd> <span data-i18n="controls.backflip">backflip</span> <kbd>E</kbd> <span data-i18n="controls.spin">spin</span><br /><span data-i18n="controls.popHint">Hold Space, and release for a higher Pop.</span><br /><span data-i18n="controls.airTricks">I luften: op/ned = flips · venstre/højre = spins</span></span>
+      </div>
+
+      <div id="touch-controls" aria-label="Styring" data-i18n-aria="touch.steering">
+        <button id="steering-joystick" class="joystick" type="button" aria-label="Joystick" data-i18n-aria="touch.joystick">
+          <span class="joystick-knob" aria-hidden="true"></span>
+        </button>
+        <div class="trick-pad" aria-label="Hop og tricks" data-i18n-aria="touch.tricks">
+          <button type="button" data-key="TouchJump" data-i18n="touch.pop">POP</button>
+          <button type="button" data-key="TouchFlip" data-i18n="touch.flip">FLIP</button>
+          <button type="button" data-key="TouchSpin" data-i18n="touch.spin">SPIN</button>
+        </div>
+      </div>
+
+      <section id="menu-screen" aria-label="Hovedmenu" data-i18n-aria="menu.label">
+        <div class="menu-panel">
+          <div class="menu-heading">
+            <div class="menu-brand">
+              <img class="menu-logo" src="/theride/logo.png" alt="" width="88" height="88" />
+              <div>
+                <span class="eyebrow" data-i18n="menu.eyebrow">ET VINTEREVENTYR I 3D</span>
+                <h2>The Ride</h2>
+              </div>
+            </div>
+            <p data-i18n="menu.description">Find din bane, sæt dig til rette, og tag turen hele vejen ned.</p>
+          </div>
+
+          <section id="auth-panel" class="auth-panel">
+            <div class="auth-heading">
+              <span class="eyebrow" data-i18n="auth.eyebrow">DIN TUR STARTER HER</span>
+              <h3 id="auth-title" data-i18n="auth.login">Log ind</h3>
+              <p data-i18n="auth.description">Brug din e-mail og adgangskode. Der er ikke 2FA i spillet.</p>
+            </div>
+
+            <form id="auth-form">
+              <div id="auth-username-group" class="hidden">
+                <label for="auth-username" data-i18n="auth.username">Brugernavn</label>
+                <input id="auth-username" name="username" type="text" autocomplete="nickname" minlength="3" maxlength="24" />
+              </div>
+              <label for="auth-email" data-i18n="auth.email">E-mail</label>
+              <input id="auth-email" name="email" type="email" autocomplete="email" required />
+              <label for="auth-password" data-i18n="auth.password">Adgangskode</label>
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required />
+              <button id="auth-submit" type="submit" data-i18n="auth.login">Log ind</button>
+              <button id="auth-toggle" type="button" data-i18n="auth.toggleSignup">Opret en konto</button>
+              <button id="play-as-guest" type="button" data-i18n="auth.guest">Spil som gæst</button>
+              <p id="auth-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <a
+            id="android-download-link"
+            class="android-download-link"
+            href="downloads/The-Ride.apk"
+            download
+            hidden
+            data-i18n="menu.androidDownload"
+          >Hent Android-APK</a>
+
+          <section id="track-select-panel" class="hidden">
+            <div class="account-row">
+              <span><span id="account-label" data-i18n="account.loggedIn">Logget ind som</span> <strong id="account-name"></strong><br /><span id="account-email"></span></span>
+              <div class="account-actions">
+                <button id="open-shop" type="button" data-i18n="shop.open">Butik</button>
+                <button id="open-settings" type="button" data-i18n="account.settings">Indstillinger</button>
+                <button id="sign-out" type="button" data-i18n="account.logout">Log ud</button>
+              </div>
+            </div>
+            <div class="track-heading">
+              <div>
+                <span class="eyebrow" data-i18n="tracks.heading">VÆLG DIN RUTE</span>
+                <h3 id="selected-track-name">Bakkedalen</h3>
+              </div>
+              <span class="track-count" data-i18n="tracks.count">3 BANER</span>
+            </div>
+            <div class="track-grid">
+              <button class="track-card" type="button" data-track="bakke">
+                <span class="track-level" data-i18n="track.bakke.level">BEGYNDER</span>
+                <strong data-i18n="track.bakke.name">Bakkedalen</strong>
+                <span class="track-description" data-i18n="track.bakke.description">En længere tur med bløde sving og flere forhindringer.</span>
+                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="bakke" aria-live="polite">—</span></span>
+                <span class="track-meta" data-i18n="track.bakke.meta">1200 m · Begynder</span>
+              </button>
+              <button class="track-card" type="button" data-track="skov">
+                <span class="track-level" data-i18n="track.skov.level">ØVET</span>
+                <strong data-i18n="track.skov.name">Byslalomet</strong>
+                <span class="track-description" data-i18n="track.skov.description">En ekstra lang slalom gennem en snedækket by.</span>
+                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="skov" aria-live="polite">—</span></span>
+                <span class="track-meta" data-i18n="track.skov.meta">1680 m · Øvet</span>
+              </button>
+              <button class="track-card" type="button" data-track="fjeld">
+                <span class="track-level" data-i18n="track.fjeld.level">EKSPERT</span>
+                <strong data-i18n="track.fjeld.name">Fjeldfaldet</strong>
+                <span class="track-description" data-i18n="track.fjeld.description">En meget lang og hurtig rute med skarpe sving og tættere forhindringer.</span>
+                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="fjeld" aria-live="polite">—</span></span>
+                <span class="track-meta" data-i18n="track.fjeld.meta">2220 m · Ekspert</span>
+              </button>
+            </div>
+            <div class="menu-footer">
+              <p id="menu-keyboard-help"><kbd id="menu-steer-left">A</kbd><kbd id="menu-steer-right">D</kbd> <span data-i18n="controls.steer">styr</span>
+                <span>·</span> <kbd id="menu-push-key">W</kbd> <span data-i18n="controls.speed">fart</span> <kbd id="menu-brake-key">S</kbd> <span data-i18n="controls.brake">brems</span>
+                <br /><kbd>Space</kbd> <span data-i18n="controls.pop">POP</span> <kbd>Q</kbd> <span data-i18n="controls.backflip">backflip</span> <kbd>E</kbd> <span data-i18n="controls.spin">spin</span>
+                <br /><span data-i18n="controls.popHint">Hold Space, and release for a higher Pop.</span>
+                <br /><span data-i18n="controls.airTricks">I luften: op/ned = flips · venstre/højre = spins</span></p>
+              <p id="menu-touch-help" data-i18n="controls.touchHelp">Brug joysticket til at styre og knapperne til hop og tricks.</p>
+              <button id="start-game" type="button"><span id="start-game-label" data-i18n="menu.start">Start turen</span> <span>→</span></button>
+              <div class="ai-race-options">
+                <label class="ai-difficulty-control" for="ai-difficulty">
+                  <span data-i18n="ai.difficulty">AI-sværhedsgrad</span>
+                  <select id="ai-difficulty">
+                    <option value="easy" data-i18n="ai.easy">Nem</option>
+                    <option value="medium" data-i18n="ai.medium">Mellem</option>
+                    <option value="hard" data-i18n="ai.hard">Svær</option>
+                    <option value="expert" data-i18n="ai.expert">Ekspert</option>
+                  </select>
+                </label>
+                <button id="ai-race" type="button" data-i18n="ai.start">Kør mod AI</button>
+              </div>
+            </div>
+            <section id="online-panel" class="online-panel" aria-labelledby="online-title">
+              <div class="online-heading">
+                <div>
+                  <span class="eyebrow" data-i18n="online.eyebrow">KØR SAMMEN</span>
+                  <h3 id="online-title" data-i18n="online.title">Online multiplayer</h3>
+                </div>
+                <p data-i18n="online.courseNote">Spillere skal vælge samme bane.</p>
+              </div>
+              <p id="multiplayer-login-note" data-i18n="online.loginRequired">Log ind for at spille online.</p>
+              <div id="online-actions" class="online-actions">
+                <button id="join-public-game" type="button" data-i18n="online.public">Find offentligt spil</button>
+                <button id="create-private-game" type="button" data-i18n="online.createPrivate">Opret privat spil</button>
+                <form id="join-private-form">
+                  <label for="room-code-input" data-i18n="online.roomCode">Rumkode</label>
+                  <input id="room-code-input" type="text" maxlength="8" minlength="8" pattern="[A-Za-z0-9]{8}" autocomplete="off" required />
+                  <button type="submit" data-i18n="online.joinPrivate">Deltag med kode</button>
+                </form>
+              </div>
+              <div id="online-lobby" class="online-lobby hidden">
+                <p id="multiplayer-status" role="status" aria-live="polite"></p>
+                <div id="room-code-row" class="room-code-row hidden">
+                  <strong id="room-code"></strong>
+                  <button id="copy-room-code" type="button" data-i18n="online.copyCode">Kopiér kode</button>
+                </div>
+                <div class="online-lobby-actions">
+                  <button id="start-online-game" type="button" data-i18n="online.start">Start onlineræs</button>
+                  <button id="leave-online-game" type="button" data-i18n="online.leave">Forlad spil</button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section id="settings-panel" class="settings-panel hidden" aria-labelledby="settings-title">
+            <div class="settings-heading">
+              <div>
+                <span class="eyebrow" data-i18n="settings.eyebrow">GØR TUREN TIL DIN EGEN</span>
+                <h3 id="settings-title" data-i18n="settings.title">Indstillinger</h3>
+              </div>
+              <button id="settings-back" type="button" data-i18n="settings.back">Tilbage</button>
+            </div>
+
+            <div class="setting-row">
+              <label for="volume-slider" data-i18n="settings.effectsVolume">Lydeffekter</label>
+              <div class="setting-control">
+                <input id="volume-slider" type="range" min="0" max="100" step="1" />
+                <output id="volume-value" for="volume-slider">65%</output>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label for="music-slider" data-i18n="settings.musicVolume">Musik</label>
+              <div class="setting-control">
+                <input id="music-slider" type="range" min="0" max="100" step="1" />
+                <output id="music-value" for="music-slider">30%</output>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <label for="graphics-quality" data-i18n="settings.graphics">Grafikkvalitet</label>
+              <select id="graphics-quality">
+                <option value="low" data-i18n="settings.low">Lav</option>
+                <option value="medium" data-i18n="settings.medium">Mellem</option>
+                <option value="high" data-i18n="settings.high">Høj</option>
+                <option value="ultra" data-i18n="settings.ultra">Ultra</option>
+              </select>
+            </div>
+
+            <div id="keyboard-control-setting" class="setting-row">
+              <label for="control-layout" data-i18n="settings.keyboard">Tastaturstyring</label>
+              <select id="control-layout">
+                <option value="wasd" data-i18n="settings.wasd">WASD</option>
+                <option value="arrows" data-i18n="settings.arrows">Piletaster</option>
+              </select>
+            </div>
+
+            <div id="touch-control-setting" class="setting-row">
+              <label for="touch-control-size" data-i18n="settings.touchControlSize">Størrelse på mobil/tabletknapper</label>
+              <select id="touch-control-size">
+                <option value="small" data-i18n="settings.touchSmall">Lille</option>
+                <option value="medium" data-i18n="settings.touchMedium">Mellem</option>
+                <option value="large" data-i18n="settings.touchLarge">Stor</option>
+              </select>
+            </div>
+
+            <form id="username-form" class="username-form">
+              <label for="display-name-input" data-i18n="settings.profileName">Brugernavn</label>
+              <p data-i18n="settings.profileHelp">Vises i spillet og kan ændres senere.</p>
+              <div class="setting-control">
+                <input id="display-name-input" name="username" type="text" autocomplete="nickname" minlength="3" maxlength="24" required />
+                <button type="submit" data-i18n="settings.save">Gem</button>
+              </div>
+              <p id="username-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section id="shop-panel" class="shop-panel hidden" aria-labelledby="shop-title">
+            <div class="settings-heading">
+              <div>
+                <span class="eyebrow" data-i18n="shop.eyebrow">GØR KÆLKEN OG KØREREN BEDRE</span>
+                <h3 id="shop-title" data-i18n="shop.title">Butik</h3>
+              </div>
+              <button id="shop-back" type="button" data-i18n="settings.back">Tilbage</button>
+            </div>
+            <p class="shop-wallet"><span data-i18n="shop.balance">Din saldo:</span> <strong id="wallet-balance">0</strong> <span data-i18n="shop.coins">coins</span></p>
+            <div id="coin-shop">
+              <p data-i18n="shop.description">Tjen coins ved at gennemføre runder og lande tricks.</p>
+              <div id="upgrade-list" class="upgrade-grid"></div>
+            </div>
+            <p id="shop-status" role="status" aria-live="polite"></p>
+          </section>
+          <nav class="legal-links" aria-label="Juridiske oplysninger" data-i18n-aria="legal.nav">
+            <button id="open-terms" type="button" data-i18n="legal.termsLink">Vilkår for brug</button>
+            <button id="open-privacy" type="button" data-i18n="legal.privacyLink">Privatlivspolitik</button>
+          </nav>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title" data-i18n-aria="pause.dialog">
+        <div class="pause-card">
+          <span class="eyebrow" data-i18n="pause.eyebrow">TUR PAUSESAT</span>
+          <h2 id="pause-title" data-i18n="pause.title">Pause</h2>
+          <p data-i18n="pause.description">Tag en pause. Din tur venter her.</p>
+          <div class="pause-actions">
+            <button id="resume-game" type="button" data-i18n="pause.resume">Fortsæt turen</button>
+            <button id="pause-main-menu" type="button" data-i18n="pause.menu">Til hovedmenu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="legal-screen" class="hidden" aria-labelledby="legal-title">
+        <div class="legal-panel">
+          <div class="settings-heading">
+            <div>
+              <span class="eyebrow" data-i18n="legal.draftNotice">KLADDE — SKAL GENNEMGÅS</span>
+              <h2 id="legal-title" data-i18n="legal.termsTitle">Vilkår for brug</h2>
+            </div>
+            <button id="close-legal" type="button" data-i18n="settings.back">Tilbage</button>
+          </div>
+          <div class="legal-tabs" role="tablist">
+            <button id="legal-terms-tab" class="active" type="button" role="tab" aria-selected="true" data-i18n="legal.termsLink">Vilkår for brug</button>
+            <button id="legal-privacy-tab" type="button" role="tab" aria-selected="false" data-i18n="legal.privacyLink">Privatlivspolitik</button>
+          </div>
+          <article id="legal-terms" class="legal-copy">
+            <p data-i18n="legal.termsIntro"></p>
+            <h3 data-i18n="legal.termsUseTitle"></h3>
+            <p data-i18n="legal.termsUseText"></p>
+            <h3 data-i18n="legal.termsAccountTitle"></h3>
+            <p data-i18n="legal.termsAccountText"></p>
+            <h3 data-i18n="legal.termsPaymentsTitle"></h3>
+            <p data-i18n="legal.termsPaymentsText"></p>
+            <h3 data-i18n="legal.contactTitle"></h3>
+            <p data-i18n="legal.contactText"></p>
+          </article>
+          <article id="legal-privacy" class="legal-copy hidden">
+            <p data-i18n="legal.privacyIntro"></p>
+            <h3 data-i18n="legal.dataTitle"></h3>
+            <p data-i18n="legal.dataText"></p>
+            <h3 data-i18n="legal.multiplayerTitle"></h3>
+            <p data-i18n="legal.multiplayerText"></p>
+            <h3 data-i18n="legal.localTitle"></h3>
+            <p data-i18n="legal.localText"></p>
+            <h3 data-i18n="legal.providersTitle"></h3>
+            <p data-i18n="legal.providersText"></p>
+            <h3 data-i18n="legal.rightsTitle"></h3>
+            <p data-i18n="legal.rightsText"></p>
+            <h3 data-i18n="legal.contactTitle"></h3>
+            <p data-i18n="legal.contactText"></p>
+          </article>
+        </div>
+      </section>
+
+      <div id="win-screen" class="hidden">
+        <div class="win-card">
+          <span class="eyebrow" data-i18n="win.eyebrow">SIKKE EN TUR!</span>
+          <h2 data-i18n="win.title">Du kom hele vejen ned.</h2>
+          <p><span data-i18n="win.trickPoints">Trickpoint:</span> <strong id="final-trick-score">0</strong></p>
+          <p><span data-i18n="win.coinsEarned">Du tjente</span> <strong id="final-coins-earned">5</strong> <span data-i18n="shop.coins">coins</span></p>
+          <p id="race-result" class="hidden"></p>
+          <button id="restart" type="button" data-i18n="win.restart">Kør en tur mere</button>
+          <button id="menu-from-win" type="button" data-i18n="win.chooseTrack">Vælg en anden bane</button>
+        </div>
+      </div>
+      <div id="loading" data-i18n="loading">Finder kælk og vanter frem…</div>
+    </main>
+  </body>
+</html>

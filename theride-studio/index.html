@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ride Studio v0.3</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Segoe UI,Arial,sans-serif;color:#e8eef8;background:#0d111a}
+body{margin:0;overflow:hidden}
+button,input,select{font:inherit}
+button{background:#2b394d;color:#e8eef8;border:1px solid #45556b;border-radius:6px;padding:8px 11px;cursor:pointer}
+button:hover{background:#405675}
+button.active{background:#087ec4;border-color:#26b5ff}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{height:60px;background:#1d2939;border-bottom:1px solid #35475c;display:flex;align-items:center;gap:7px;padding:8px 12px}
+.brand{font-size:18px;font-weight:800;color:#66d3ff;white-space:nowrap;margin-right:auto}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr) 265px;height:calc(100dvh - 60px)}
+aside{background:#1b2533;overflow:auto;padding:13px;border-right:1px solid #344457}
+aside:last-child{border-right:0;border-left:1px solid #344457}
+h3{color:#8edcff;margin:13px 0 10px;font-size:15px}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.group button{font-size:12px;min-height:39px}
+label{display:block;color:#bdcde0;font-size:12px;margin:11px 0}
+input,select{width:100%;margin-top:5px;padding:7px;background:#101925;color:white;border:1px solid #53677e;border-radius:5px}
+input[type=checkbox]{width:auto;margin:0 7px 0 0}
+input[type=color]{height:37px;padding:3px}
+input[type=range]{padding:0}
+#viewport{position:relative;min-width:0;overflow:hidden;background:#111824}
+#viewport canvas{display:block;width:100%;height:100%}
+#hint{position:absolute;bottom:13px;left:13px;background:#101925dd;padding:9px;border-radius:6px;pointer-events:none;font-size:12px}
+#status{color:#80e6a6;font-size:12px;line-height:1.5;min-height:35px}
+#explorer{display:grid;gap:5px;max-height:35vh;overflow:auto}
+#explorer button{text-align:left;font-size:12px}
+#properties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#properties h4{grid-column:1/-1;margin:12px 0 0;color:#8edcff}
+#properties label{margin:0;min-width:0}
+#properties input{min-width:0}
+#file{display:none}
+@media(max-width:900px){
+header{height:auto;flex-wrap:wrap}
+.brand{width:100%}
+.layout{grid-template-columns:165px minmax(0,1fr);height:calc(100dvh - 110px)}
+aside:last-child{grid-column:1/-1;max-height:220px}
+}
+</style>
+  <script type="module" crossorigin src="/theride/assets/studio-DweozrI_.js"></script>
+  <link rel="modulepreload" crossorigin href="/theride/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/theride/assets/three-nXPbeWCU.js">
+</head>
+<body>
+<header>
+<div class="brand">🛷 THE RIDE STUDIO v0.3</div>
+<button id="spectate">👁 Spectate</button>
+<button id="move" class="active">Move</button>
+<button id="rotate">Rotate</button>
+<button id="scale">Scale</button>
+<button id="undo">↶ Undo</button>
+<button id="redo">↷ Redo</button>
+<button id="duplicate">Duplicate</button>
+<button id="delete">Delete</button>
+<button id="cloudSave">☁️ Cloud Save</button>
+<button id="cloudLoad">📂 My Projects</button>
+<button id="publishProject">🚀 Publish</button>
+<input id="file" type="file" accept=".json,application/json">
+</header>
+
+<div class="layout">
+<aside>
+<h3>🧰 Toolbox</h3>
+<div class="group">
+<button data-add="tree">🌲 Tree</button>
+<button data-add="rock">🪨 Rock</button>
+<button data-add="ramp">🛷 Ramp</button>
+<button data-add="box">📦 Box</button>
+<button data-add="platform">⬜ Platform</button>
+<button data-add="mountain">🏔 Mountain</button>
+<button data-add="snow">❄ Snow</button>
+<button data-add="ice">🧊 Ice</button>
+<button data-add="wall">🧱 Wall</button>
+<button data-add="start">🚦 Start</button>
+<button data-add="finish">🏁 Finish</button>
+<button data-add="obstacle">🚧 Obstacle</button>
+</div>
+
+<h3>🏔 Terrain Editor</h3>
+<div class="group">
+<button id="terrainRaise">⬆ Raise</button>
+<button id="terrainLower">⬇ Lower</button>
+<button id="terrainSmooth">〰 Smooth</button>
+<button id="terrainOff" class="active">Select</button>
+</div>
+
+<label>Brush Size
+<input id="brushSize" type="range" min="3" max="35" value="12">
+</label>
+<label>Brush Strength
+<input id="brushStrength" type="range" min="0.1" max="3" step="0.1" value="0.7">
+</label>
+
+<h3>🎨 Materials</h3>
+<label>Object Color
+<input id="objectColor" type="color" value="#ffffff">
+</label>
+<label>Material
+<select id="material">
+<option value="default">Default</option>
+<option value="snow">Snow</option>
+<option value="ice">Ice</option>
+<option value="wood">Wood</option>
+<option value="metal">Metal</option>
+<option value="grass">Grass</option>
+</select>
+</label>
+
+<h3>⚙ Tools</h3>
+<label><input id="snapGrid" type="checkbox">Snap to Grid</label>
+<button id="focus">🎯 Focus Selected</button>
+<button id="topView">⬇ Top View</button>
+<button id="resetCamera">🎥 Reset Camera</button>
+
+<h3>Controls</h3>
+<p style="font-size:12px;line-height:1.7">
+Venstre mus: Vælg / Byg<br>
+Højre mus: Drej kamera<br>
+Scroll: Zoom<br>
+W: Move · E: Rotate · R: Scale<br>
+Delete: Slet objekt<br>
+Ctrl+Z: Undo · Ctrl+Y: Redo
+</p>
+<p id="status" aria-live="polite">Studio starter...</p>
+</aside>
+
+<section id="viewport">
+<div id="hint">Vælg et objekt fra Toolbox, eller brug Terrain Editor.</div>
+</section>
+
+<aside>
+<h3>📁 Explorer</h3>
+<div id="explorer"></div>
+<h3>⚙ Properties</h3>
+<label>Navn<input id="objectName" disabled></label>
+<div id="properties"></div>
+</aside>
+</div>
+
+</body>
+</html>
