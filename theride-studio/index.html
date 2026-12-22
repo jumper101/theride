@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ride Studio v0.3</title>
+<title>The Ride Studio v0.3.1</title>
 
 <style>
 * {
@@ -14,19 +14,26 @@
   font-family: "Segoe UI", Arial, sans-serif;
   color: #e8eef8;
   background: #0d111a;
+  color-scheme: dark;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   width: 100%;
   height: 100%;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   overflow: hidden;
 }
 
-button, input, select {
+button,
+input,
+select {
   font: inherit;
 }
 
@@ -34,10 +41,11 @@ button {
   background: #2b394d;
   color: #e8eef8;
   border: 1px solid #45556b;
-  border-radius: 5px;
-  padding: 5px 8px;
+  border-radius: 6px;
+  padding: 7px 10px;
   font-size: 12px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 button:hover {
@@ -61,21 +69,25 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* TOOLBAR */
+[hidden] {
+  display: none !important;
+}
+
+/* HEADER */
 
 header {
-  min-height: 48px;
+  flex: 0 0 auto;
   background: #1d2939;
   border-bottom: 1px solid #35475c;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 8px;
+  gap: 5px;
+  padding: 8px 10px;
   flex-wrap: wrap;
 }
 
 .brand {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: #66d3ff;
   white-space: nowrap;
@@ -84,7 +96,7 @@ header {
 
 header button {
   font-size: 11px;
-  padding: 5px 7px;
+  padding: 6px 9px;
   white-space: nowrap;
 }
 
@@ -92,14 +104,24 @@ header button {
 
 .layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 250px;
-  height: calc(100dvh - 48px);
+  grid-template-columns:
+    220px
+    minmax(0, 1fr)
+    250px;
+  flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
+
+/* SIDEBARS */
 
 aside {
   background: #1b2533;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+  min-height: 0;
   padding: 12px;
   border-right: 1px solid #344457;
 }
@@ -111,9 +133,11 @@ aside:last-child {
 
 h3 {
   color: #8edcff;
-  margin: 13px 0 10px;
+  margin: 15px 0 10px;
   font-size: 15px;
 }
+
+/* TOOLBOX */
 
 .group {
   display: grid;
@@ -123,7 +147,8 @@ h3 {
 
 .group button {
   font-size: 12px;
-  min-height: 36px;
+  min-height: 38px;
+  padding: 7px 5px;
   overflow-wrap: anywhere;
 }
 
@@ -136,10 +161,11 @@ label {
   margin: 11px 0;
 }
 
-input, select {
+input,
+select {
   width: 100%;
   margin-top: 5px;
-  padding: 7px;
+  padding: 8px;
   background: #101925;
   color: white;
   border: 1px solid #53677e;
@@ -152,12 +178,13 @@ input[type="checkbox"] {
 }
 
 input[type="color"] {
-  height: 37px;
+  height: 38px;
   padding: 3px;
 }
 
 input[type="range"] {
   padding: 0;
+  accent-color: #26b5ff;
 }
 
 /* 3D VIEWPORT */
@@ -166,6 +193,8 @@ input[type="range"] {
   position: relative;
   min-width: 0;
   min-height: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #111824;
 }
@@ -174,27 +203,29 @@ input[type="range"] {
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 #hint {
   position: absolute;
-  bottom: 13px;
-  left: 13px;
-  right: 13px;
-  width: fit-content;
-  max-width: calc(100% - 26px);
-  background: #101925dd;
-  padding: 9px;
-  border-radius: 6px;
+  bottom: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  background: rgba(16, 25, 37, 0.9);
+  padding: 10px 12px;
+  border-radius: 7px;
   pointer-events: none;
   font-size: 12px;
 }
+
+/* STATUS */
 
 #status {
   color: #80e6a6;
   font-size: 12px;
   line-height: 1.5;
   min-height: 35px;
+  overflow-wrap: anywhere;
 }
 
 /* EXPLORER */
@@ -203,12 +234,13 @@ input[type="range"] {
   display: grid;
   gap: 5px;
   max-height: 35vh;
-  overflow: auto;
+  overflow-y: auto;
 }
 
 #explorer button {
   text-align: left;
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 /* PROPERTIES */
@@ -234,13 +266,11 @@ input[type="range"] {
   min-width: 0;
 }
 
-/* HIDDEN FILE INPUT */
-
 #file {
   display: none;
 }
 
-/* RESPONSIVE LAYOUT */
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .layout {
@@ -249,22 +279,22 @@ input[type="range"] {
 
   aside:last-child {
     grid-column: 1 / -1;
-    max-height: 220px;
+    max-height: 200px;
   }
 }
 
 @media (max-width: 550px) {
-  .layout {
-    grid-template-columns: 130px minmax(0, 1fr);
-  }
-
   .brand {
     width: 100%;
   }
 
   header button {
     font-size: 10px;
-    padding: 4px 6px;
+    padding: 5px 7px;
+  }
+
+  .layout {
+    grid-template-columns: 130px minmax(0, 1fr);
   }
 
   .group {
@@ -272,14 +302,19 @@ input[type="range"] {
   }
 }
 </style>
+  <script type="module" crossorigin src="/theride/assets/studio-cKeXAL7z.js"></script>
+  <link rel="modulepreload" crossorigin href="/theride/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/theride/assets/three-H068d5_F.js">
 </head>
 
 <body>
 
 <!-- TOP TOOLBAR -->
 
-<header id="toolbar">
-  <div class="brand">🛷 THE RIDE STUDIO v0.3</div>
+<header>
+  <div class="brand">
+    🛷 THE RIDE STUDIO v0.3.1
+  </div>
 
   <button id="spectate" type="button">👁 Spectate</button>
   <button id="move" type="button" class="active">Move</button>
@@ -292,22 +327,22 @@ input[type="range"] {
   <button id="duplicate" type="button">Duplicate</button>
   <button id="delete" type="button">Delete</button>
 
+  <button id="save" type="button">💾 Save JSON</button>
+  <button id="load" type="button">📂 Load JSON</button>
+
   <button id="cloudSave" type="button">☁️ Cloud Save</button>
   <button id="cloudLoad" type="button">📁 My Projects</button>
   <button id="publishProject" type="button">🚀 Publish</button>
-
-  <!-- REQUIRED BY STUDIO.JS -->
-  <button id="save" type="button" hidden>Save JSON</button>
-  <button id="load" type="button" hidden>Load JSON</button>
 
   <input
     id="file"
     type="file"
     accept=".json,application/json"
+    hidden
   >
 </header>
 
-<!-- MAIN STUDIO -->
+<!-- STUDIO LAYOUT -->
 
 <div class="layout">
 
@@ -318,6 +353,138 @@ input[type="range"] {
     <h3>🧰 Toolbox</h3>
 
     <div class="group">
-      <button type="button" data-add="tree">🌲 Tree</
+      <button type="button" data-add="tree">🌲 Tree</button>
+      <button type="button" data-add="rock">🪨 Rock</button>
+      <button type="button" data-add="ramp">🛷 Ramp</button>
+      <button type="button" data-add="box">📦 Box</button>
+      <button type="button" data-add="platform">⬜ Platform</button>
+      <button type="button" data-add="mountain">🏔 Mountain</button>
+      <button type="button" data-add="snow">❄ Snow</button>
+      <button type="button" data-add="ice">🧊 Ice</button>
+      <button type="button" data-add="wall">🧱 Wall</button>
+      <button type="button" data-add="start">🚦 Start</button>
+      <button type="button" data-add="finish">🏁 Finish</button>
+      <button type="button" data-add="obstacle">🚧 Obstacle</button>
+    </div>
 
-        
+    <h3>🏔 Terrain Editor</h3>
+
+    <div class="group">
+      <button id="terrainRaise" type="button">⬆ Raise</button>
+      <button id="terrainLower" type="button">⬇ Lower</button>
+      <button id="terrainSmooth" type="button">〰 Smooth</button>
+      <button id="terrainOff" type="button" class="active">Select</button>
+    </div>
+
+    <label for="brushSize">
+      Brush Size
+      <input
+        id="brushSize"
+        type="range"
+        min="3"
+        max="35"
+        value="12"
+      >
+    </label>
+
+    <label for="brushStrength">
+      Brush Strength
+      <input
+        id="brushStrength"
+        type="range"
+        min="0.1"
+        max="3"
+        step="0.1"
+        value="0.7"
+      >
+    </label>
+
+    <h3>🎨 Materials</h3>
+
+    <label for="objectColor">
+      Object Color
+      <input
+        id="objectColor"
+        type="color"
+        value="#ffffff"
+      >
+    </label>
+
+    <label for="material">
+      Material
+      <select id="material">
+        <option value="default">Default</option>
+        <option value="snow">Snow</option>
+        <option value="ice">Ice</option>
+        <option value="wood">Wood</option>
+        <option value="metal">Metal</option>
+        <option value="grass">Grass</option>
+      </select>
+    </label>
+
+    <h3>⚙ Tools</h3>
+
+    <label for="snapGrid">
+      <input id="snapGrid" type="checkbox">
+      Snap to Grid
+    </label>
+
+    <div class="group">
+      <button id="focus" type="button">🎯 Focus</button>
+      <button id="topView" type="button">⬇ Top View</button>
+      <button id="resetCamera" type="button">🎥 Reset Camera</button>
+    </div>
+
+    <h3>Controls</h3>
+
+    <p style="font-size:12px;line-height:1.8">
+      Venstre mus: Vælg / Byg<br>
+      Højre mus: Drej kamera<br>
+      Scroll: Zoom<br>
+      W: Move<br>
+      E: Rotate<br>
+      R: Scale<br>
+      Delete: Slet objekt<br>
+      Ctrl+Z: Undo<br>
+      Ctrl+Y: Redo
+    </p>
+
+    <p id="status" aria-live="polite">
+      Studio starter...
+    </p>
+
+  </aside>
+
+  <!-- 3D VIEWPORT -->
+
+  <section id="viewport">
+    <div id="hint">
+      Vælg et objekt fra Toolbox, eller brug Terrain Editor.
+    </div>
+  </section>
+
+  <!-- RIGHT SIDEBAR -->
+
+  <aside>
+
+    <h3>📁 Explorer</h3>
+    <div id="explorer"></div>
+
+    <h3>⚙ Properties</h3>
+
+    <label for="objectName">
+      Navn
+      <input id="objectName" disabled>
+    </label>
+
+    <div id="properties"></div>
+
+  </aside>
+
+</div>
+
+<!-- THREE.JS STUDIO ENGINE -->
+
+
+</body>
+</html>
