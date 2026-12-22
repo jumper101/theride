@@ -2,222 +2,273 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ride Studio v0.3</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
-  font-family:Segoe UI,Arial,sans-serif;
-  color:#e8eef8;
-  background:#0d111a;
+* {
+  box-sizing: border-box;
 }
 
-body{
-  margin:0;
-  overflow:hidden;
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #e8eef8;
+  background: #0d111a;
 }
 
-button,input,select{
-  font:inherit;
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
 }
 
-button{
-  background:#2b394d;
-  color:#e8eef8;
-  border:1px solid #45556b;
-  border-radius:5px;
-  padding:5px 7px;
-  font-size:11px;
-  cursor:pointer;
+body {
+  overflow: hidden;
 }
 
-button:hover{
-  background:#405675;
+button, input, select {
+  font: inherit;
 }
 
-button.active{
-  background:#087ec4;
-  border-color:#26b5ff;
+button {
+  background: #2b394d;
+  color: #e8eef8;
+  border: 1px solid #45556b;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
 }
 
-button:disabled{
-  opacity:.4;
-  cursor:not-allowed;
+button:hover {
+  background: #405675;
 }
 
-header{
-  min-height:48px;
-  background:#1d2939;
-  border-bottom:1px solid #35475c;
-  display:flex;
-  align-items:center;
-  gap:4px;
-  padding:5px 8px;
-  flex-wrap:wrap;
+button.active {
+  background: #087ec4;
+  border-color: #26b5ff;
 }
 
-.brand{
-  font-size:15px;
-  font-weight:800;
-  color:#66d3ff;
-  white-space:nowrap;
-  margin-right:auto;
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.layout{
-  display:grid;
-  grid-template-columns:235px minmax(0,1fr) 265px;
-  height:calc(100dvh - 48px);
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #26b5ff;
+  outline-offset: 2px;
 }
 
-aside{
-  background:#1b2533;
-  overflow:auto;
-  padding:13px;
-  border-right:1px solid #344457;
+/* TOOLBAR */
+
+header {
+  min-height: 48px;
+  background: #1d2939;
+  border-bottom: 1px solid #35475c;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  flex-wrap: wrap;
 }
 
-aside:last-child{
-  border-right:0;
-  border-left:1px solid #344457;
+.brand {
+  font-size: 15px;
+  font-weight: 800;
+  color: #66d3ff;
+  white-space: nowrap;
+  margin-right: auto;
 }
 
-h3{
-  color:#8edcff;
-  margin:13px 0 10px;
-  font-size:15px;
+header button {
+  font-size: 11px;
+  padding: 5px 7px;
+  white-space: nowrap;
 }
 
-.group{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
+/* MAIN LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 250px;
+  height: calc(100dvh - 48px);
+  min-height: 0;
 }
 
-.group button{
-  font-size:12px;
-  min-height:39px;
+aside {
+  background: #1b2533;
+  overflow: auto;
+  padding: 12px;
+  border-right: 1px solid #344457;
 }
 
-label{
-  display:block;
-  color:#bdcde0;
-  font-size:12px;
-  margin:11px 0;
+aside:last-child {
+  border-right: 0;
+  border-left: 1px solid #344457;
 }
 
-input,select{
-  width:100%;
-  margin-top:5px;
-  padding:7px;
-  background:#101925;
-  color:white;
-  border:1px solid #53677e;
-  border-radius:5px;
+h3 {
+  color: #8edcff;
+  margin: 13px 0 10px;
+  font-size: 15px;
 }
 
-input[type=checkbox]{
-  width:auto;
-  margin:0 7px 0 0;
+.group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
 }
 
-input[type=color]{
-  height:37px;
-  padding:3px;
+.group button {
+  font-size: 12px;
+  min-height: 36px;
+  overflow-wrap: anywhere;
 }
 
-input[type=range]{
-  padding:0;
+/* INPUTS */
+
+label {
+  display: block;
+  color: #bdcde0;
+  font-size: 12px;
+  margin: 11px 0;
 }
 
-#viewport{
-  position:relative;
-  min-width:0;
-  overflow:hidden;
-  background:#111824;
+input, select {
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px;
+  background: #101925;
+  color: white;
+  border: 1px solid #53677e;
+  border-radius: 5px;
 }
 
-#viewport canvas{
-  display:block;
-  width:100%;
-  height:100%;
+input[type="checkbox"] {
+  width: auto;
+  margin: 0 7px 0 0;
 }
 
-#hint{
-  position:absolute;
-  bottom:13px;
-  left:13px;
-  background:#101925dd;
-  padding:9px;
-  border-radius:6px;
-  pointer-events:none;
-  font-size:12px;
+input[type="color"] {
+  height: 37px;
+  padding: 3px;
 }
 
-#status{
-  color:#80e6a6;
-  font-size:12px;
-  line-height:1.5;
-  min-height:35px;
+input[type="range"] {
+  padding: 0;
 }
 
-#explorer{
-  display:grid;
-  gap:5px;
-  max-height:35vh;
-  overflow:auto;
+/* 3D VIEWPORT */
+
+#viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #111824;
 }
 
-#explorer button{
-  text-align:left;
-  font-size:12px;
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-#properties{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
+#hint {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  right: 13px;
+  width: fit-content;
+  max-width: calc(100% - 26px);
+  background: #101925dd;
+  padding: 9px;
+  border-radius: 6px;
+  pointer-events: none;
+  font-size: 12px;
 }
 
-#properties h4{
-  grid-column:1/-1;
-  margin:12px 0 0;
-  color:#8edcff;
+#status {
+  color: #80e6a6;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 35px;
 }
 
-#properties label{
-  margin:0;
-  min-width:0;
+/* EXPLORER */
+
+#explorer {
+  display: grid;
+  gap: 5px;
+  max-height: 35vh;
+  overflow: auto;
 }
 
-#properties input{
-  min-width:0;
+#explorer button {
+  text-align: left;
+  font-size: 12px;
 }
 
-#file{
-  display:none;
+/* PROPERTIES */
+
+#properties {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
-@media(max-width:900px){
-  header{
-    height:auto;
-    flex-wrap:wrap;
+#properties h4 {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  color: #8edcff;
+}
+
+#properties label {
+  margin: 0;
+  min-width: 0;
+}
+
+#properties input {
+  min-width: 0;
+}
+
+/* HIDDEN FILE INPUT */
+
+#file {
+  display: none;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 165px minmax(0, 1fr);
   }
 
-  .brand{
-    width:100%;
+  aside:last-child {
+    grid-column: 1 / -1;
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 550px) {
+  .layout {
+    grid-template-columns: 130px minmax(0, 1fr);
   }
 
-  .layout{
-    grid-template-columns:165px minmax(0,1fr);
-    height:calc(100dvh - 110px);
+  .brand {
+    width: 100%;
   }
 
-  aside:last-child{
-    grid-column:1/-1;
-    max-height:220px;
+  header button {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+
+  .group {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -225,23 +276,46 @@ input[type=range]{
 
 <body>
 
-<header>
+<!-- TOP TOOLBAR -->
+
+<header id="toolbar">
   <div class="brand">🛷 THE RIDE STUDIO v0.3</div>
 
-  <button id="spectate">👁 Spectate</button>
-  <button id="move" class="active">Move</button>
-  <button id="rotate">Rotate</button>
-  <button id="scale">Scale</button>
+  <button id="spectate" type="button">👁 Spectate</button>
+  <button id="move" type="button" class="active">Move</button>
+  <button id="rotate" type="button">Rotate</button>
+  <button id="scale" type="button">Scale</button>
 
-  <button id="undo">↶ Undo</button>
-  <button id="redo">↷ Redo</button>
+  <button id="undo" type="button">↶ Undo</button>
+  <button id="redo" type="button">↷ Redo</button>
 
-  <button id="duplicate">Duplicate</button>
-  <button id="delete">Delete</button>
+  <button id="duplicate" type="button">Duplicate</button>
+  <button id="delete" type="button">Delete</button>
 
-  <button id="save">💾 Save JSON</button>
-  <button id="load">📂 Load JSON</button>
+  <button id="cloudSave" type="button">☁️ Cloud Save</button>
+  <button id="cloudLoad" type="button">📁 My Projects</button>
+  <button id="publishProject" type="button">🚀 Publish</button>
 
-  <button id="cloudSave">☁️ Cloud Save</button>
-  <button id="cloudLoad">📁 My Projects</button>
-  <button id="publishProject">🚀 
+  <!-- REQUIRED BY STUDIO.JS -->
+  <button id="save" type="button" hidden>Save JSON</button>
+  <button id="load" type="button" hidden>Load JSON</button>
+
+  <input
+    id="file"
+    type="file"
+    accept=".json,application/json"
+  >
+</header>
+
+<!-- MAIN STUDIO -->
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+
+  <aside>
+
+    <h3>🧰 Toolbox</h3>
+
+    <div class="group">
+      <button type="button" data-add="tree">🌲 Tree</
