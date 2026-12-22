@@ -782,3 +782,47 @@ renderer.setAnimationLoop(() => {
 
 setMode('translate');
 notify('The Ride Studio v0.3 klar!');
+
+let currentProjectId = null;
+
+document.getElementById('cloudSave').addEventListener('click', async () => {
+  if (!studioUser) {
+    notify('Du skal logge ind først');
+    return;
+  }
+
+  const name = prompt('Hvad skal banen hedde?');
+  if (!name?.trim()) return;
+
+  const project = {
+    owner_id: studioUser.id,
+    name: name.trim(),
+    project_type: 'map',
+    project_data: snapshot(),
+    published: false,
+    updated_at: new Date().toISOString()
+  };
+
+  const query = currentProjectId
+    ? supabase
+        .from('studio_projects')
+        .update(project)
+        .eq('id', currentProjectId)
+        .select()
+        .single()
+    : supabase
+        .from('studio_projects')
+        .insert(project)
+        .select()
+        .single();
+
+  const { data, error } = await query;
+
+  if (error) {
+    notify(`Save-fejl: ${error.message}`);
+    return;
+  }
+
+  currentProjectId = data.id;
+  notify(`☁️ ${data.name} gemt i Supabase!`);
+});
