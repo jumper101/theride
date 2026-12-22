@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ride Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #10141c; color: #eee; font: 14px Arial, sans-serif; }
+    header { height: 54px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #202938; flex-wrap: wrap; }
+    header strong { color: #69d5ff; font-size: 17px; margin-right: auto; }
+    button { background: #35465d; color: white; border: 1px solid #53677e; padding: 8px 11px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #496584; }
+    button.active { background: #0878b9; }
+    main { display: grid; grid-template-columns: 210px minmax(0, 1fr) 245px; height: calc(100vh - 54px); }
+    aside { padding: 12px; background: #1b2430; overflow: auto; }
+    h3 { margin: 8px 0 12px; color: #a6dfff; }
+    .tools { display: grid; gap: 8px; }
+    #viewport { position: relative; min-width: 0; overflow: hidden; }
+    #viewport canvas { display: block; width: 100%; height: 100%; }
+    #hint { position: absolute; bottom: 12px; left: 12px; background: #101923dd; padding: 9px; border-radius: 5px; pointer-events: none; }
+    #explorer { display: grid; gap: 5px; margin-bottom: 20px; }
+    #explorer button { text-align: left; }
+    label { display: block; margin: 10px 0; color: #b9c9db; }
+    input { width: 100%; padding: 7px; margin-top: 4px; background: #101820; color: white; border: 1px solid #53677e; border-radius: 4px; }
+    #status { color: #8fe0ac; font-size: 12px; }
+    @media(max-width: 850px) {
+      header { height: auto; }
+      main { grid-template-columns: 150px minmax(0,1fr); height: calc(100vh - 100px); }
+      aside:last-child { grid-column: 1 / -1; max-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>🛷 THE RIDE STUDIO</strong>
+    <button id="spectate">👁️ Spectate</button>
+    <button id="move" class="active">Move</button>
+    <button id="rotate">Rotate</button>
+    <button id="scale">Scale</button>
+    <button id="duplicate">Duplicate</button>
+    <button id="delete">Delete</button>
+    <button id="save">💾 Save</button>
+    <button id="load">📂 Load</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </header>
+
+  <main>
+    <aside>
+      <h3>🧰 Toolbox</h3>
+      <div class="tools">
+        <button data-add="tree">🌲 Tree</button>
+        <button data-add="rock">🪨 Rock</button>
+        <button data-add="ramp">🛷 Ramp</button>
+        <button data-add="box">📦 Box</button>
+        <button data-add="platform">⬜ Platform</button>
+      </div>
+      <h3>Controls</h3>
+      <p>Venstre mus: Vælg</p>
+      <p>Højre mus: Drej kamera</p>
+      <p>Scroll: Zoom</p>
+      <p>W: Move · E: Rotate · R: Scale</p>
+      <p>Delete: Slet objekt</p>
+      <p id="status">Studio klar</p>
+    </aside>
+
+    <section id="viewport">
+      <div id="hint">Vælg et objekt fra Toolbox for at begynde.</div>
+    </section>
+
+    <aside>
+      <h3>📁 Explorer</h3>
+      <div id="explorer"></div>
+
+      <h3>⚙️ Properties</h3>
+      <label>Navn <input id="objectName" disabled></label>
+      <div id="properties"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="/studio.js"></script>
+</body>
+</html>
