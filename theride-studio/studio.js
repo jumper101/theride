@@ -826,3 +826,72 @@ document.getElementById('cloudSave').addEventListener('click', async () => {
   currentProjectId = data.id;
   notify(`☁️ ${data.name} gemt i Supabase!`);
 });
+
+document.getElementById('cloudLoad').addEventListener('click', async () => {
+  if (!studioUser) return;
+
+  const { data, error } = await supabase
+    .from('studio_projects')
+    .select('id,name,project_data,published')
+    .eq('owner_id', studioUser.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    notify(error.message);
+    return;
+  }
+
+  if (!data.length) {
+    notify('Du har ingen gemte projekter endnu');
+    return;
+  }
+
+  const choices = data.map((p, i) =>
+    `${i + 1}. ${p.name}${p.published ? ' (Published)' : ''}`
+  ).join('\n');
+
+  const choice = Number(prompt(`Vælg projekt:\n${choices}`));
+  const project = data[choice - 1];
+
+  if (!project) return;
+
+  remember();
+  restore(project.project_data);
+  currentProjectId = project.id;
+  notify(`${project.name} indlæst`);
+});
+
+document.getElementById('publishProject').addEventListener('click', async () => {
+  if (!studioUser || !currentProjectId) {
+    notify('Gem først projektet i Supabase');
+    return;
+  }
+
+  const { data: admin, error: adminError } = await supabase
+    .from('studio_admins')
+    .select('user_id')
+    .eq('user_id', studioUser.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    notify('Kun administratorer kan udgive projekter');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('studio_projects')
+    .update({
+      project_data: snapshot(),
+      published: true,
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', currentProjectId);
+
+  if (error) {
+    notify(`Publish-fejl: ${error.message}`);
+    return;
+  }
+
+  notify('🚀 Projekt udgivet!');
+});
+
