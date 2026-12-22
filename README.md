@@ -2,9 +2,8 @@
 
 A fast-paced 3D downhill sledding game built from scratch with **Three.js** and **Supabase** — playable directly in your browser (desktop & mobile) or via Android APK.
 
-👉 **[Play The Ride Live in Your Browser](https://github.io)**
+👉 **[Play The Ride Live in Your Browser](https://jumper101.github.io/theride)**
 
-![Gameplay Screenshot](screenshot.png)
 
 ## ✨ Features
 - **3 Unique Tracks:** Progress from *Bakkedalen* (Beginner, 1200m) to *Byslalomet* (Intermediate, 1680m) and *Fjeldfaldet* (Expert, 2220m).
