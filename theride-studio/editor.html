@@ -1,405 +1,933 @@
 <!DOCTYPE html>
 <html lang="da">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ride Studio v3.2.1</title>
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>The Ride Studio v3.2.1 | Map Editor</title>
 
 <style>
+
+/* GLOBAL */
+
 * {
   box-sizing: border-box;
 }
 
 :root {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #eaf2ff;
-  background: #080d18;
+  color: #e8eef8;
+  background: #0d111a;
   color-scheme: dark;
 }
 
+html,
 body {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, #18365b, transparent 55%),
-    #080d18;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 [hidden] {
   display: none !important;
 }
 
-button, input {
+button,
+input,
+select {
   font: inherit;
 }
 
 button {
+  background: #2b394d;
+  color: #e8eef8;
+  border: 1px solid #45556b;
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 12px;
   cursor: pointer;
-  border: 1px solid #345575;
-  border-radius: 10px;
-  background: #173454;
-  color: white;
-  padding: 12px 18px;
+  transition: background 0.15s;
 }
 
 button:hover {
-  background: #24517e;
+  background: #405675;
+}
+
+button.active {
+  background: #087ec4;
+  border-color: #26b5ff;
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-input {
-  width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  border-radius: 9px;
-  background: #0d192b;
-  border: 1px solid #405675;
-  color: white;
-}
-
 button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #5bc5ff;
-  outline-offset: 3px;
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #26b5ff;
+  outline-offset: 2px;
 }
 
-/* LOGIN */
+/* SECURITY SCREEN */
 
-#loginScreen {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+#securityScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #080d18;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 20px;
 }
 
-.loginBox {
+.securityBox {
   width: 100%;
-  max-width: 420px;
-  background: #142238;
+  max-width: 440px;
+  background: #172438;
   border: 1px solid #365372;
-  border-radius: 22px;
-  padding: 35px;
-  box-shadow: 0 20px 60px #0006;
-}
-
-.logo {
-  font-size: 55px;
-  text-align: center;
-}
-
-.loginBox h1 {
-  text-align: center;
-  color: #62c6ff;
-}
-
-.subtitle {
-  text-align: center;
-  color: #9fb5ce;
-}
-
-label {
-  display: block;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-.primary {
-  background: #078bd8;
-  border-color: #27b7ff;
-}
-
-.full {
-  width: 100%;
-  margin-top: 25px;
-}
-
-#loginMessage {
-  color: #ffaaaa;
-  font-size: 13px;
-  text-align: center;
-  min-height: 20px;
-}
-
-/* DASHBOARD */
-
-#dashboard {
-  min-height: 100vh;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 18px 25px;
-  background: #142238;
-  border-bottom: 1px solid #314760;
-}
-
-.brand {
-  font-size: 20px;
-  font-weight: bold;
-  color: #69cbff;
-}
-
-.adminBadge {
-  background: #284e36;
-  color: #8affb0;
-  padding: 7px 12px;
   border-radius: 20px;
-  font-size: 12px;
+  padding: 35px;
+  text-align: center;
 }
 
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 30px 20px;
+.securityBox h1 {
+  color: #66d3ff;
 }
 
-h1 {
-  color: #72ccff;
-}
-
-.description {
-  color: #aabbd0;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.card {
-  background: #15243a;
-  border: 1px solid #344c68;
-  border-radius: 18px;
-  padding: 24px;
-  transition: transform .2s, border-color .2s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #39baff;
-}
-
-.cardIcon {
-  font-size: 38px;
-}
-
-.card h2 {
-  font-size: 19px;
-  margin-bottom: 8px;
-}
-
-.card p {
-  color: #aabbd0;
-  font-size: 13px;
-  min-height: 55px;
+#securityMessage {
+  color: #aabdd4;
   line-height: 1.6;
 }
 
-.card button {
-  width: 100%;
+/* HEADER */
+
+header {
+  flex: 0 0 auto;
+  background: #1d2939;
+  border-bottom: 1px solid #35475c;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  flex-wrap: wrap;
 }
 
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #8299b4;
+.brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #66d3ff;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+header button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+
+#dashboardButton {
+  background: #087ec4;
+  border-color: #26b5ff;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns:
+    220px
+    minmax(0, 1fr)
+    250px;
+
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* SIDEBARS */
+
+aside {
+  background: #1b2533;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  border-right: 1px solid #344457;
+}
+
+aside:last-child {
+  border-right: 0;
+  border-left: 1px solid #344457;
+}
+
+h3 {
+  color: #8edcff;
+  margin: 15px 0 10px;
+  font-size: 15px;
+}
+
+/* TOOLBOX */
+
+.group {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.group button {
+  font-size: 12px;
+  min-height: 38px;
+  padding: 7px 5px;
+  overflow-wrap: anywhere;
+}
+
+/* INPUTS */
+
+label {
+  display: block;
+  color: #bdcde0;
+  font-size: 12px;
+  margin: 11px 0;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  background: #101925;
+  color: white;
+  border: 1px solid #53677e;
+  border-radius: 5px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  margin: 0 7px 0 0;
+}
+
+input[type="color"] {
+  height: 38px;
+  padding: 3px;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: #26b5ff;
+}
+
+/* VIEWPORT */
+
+#viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111824;
+}
+
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#hint {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  background: rgba(16, 25, 37, 0.9);
+  padding: 10px 12px;
+  border-radius: 7px;
+  pointer-events: none;
   font-size: 12px;
 }
 
-@media(max-width:600px) {
-  header {
-    flex-wrap: wrap;
+/* STATUS */
+
+#status {
+  color: #80e6a6;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 35px;
+  overflow-wrap: anywhere;
+}
+
+/* EXPLORER */
+
+#explorer {
+  display: grid;
+  gap: 5px;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+
+#explorer button {
+  text-align: left;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* PROPERTIES */
+
+#properties {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#properties h4 {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  color: #8edcff;
+}
+
+#properties label {
+  margin: 0;
+  min-width: 0;
+}
+
+#properties input {
+  min-width: 0;
+}
+
+#file {
+  display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .layout {
+    grid-template-columns:
+      165px
+      minmax(0, 1fr);
   }
 
-  .loginBox {
-    padding: 24px;
+  aside:last-child {
+    grid-column: 1 / -1;
+    max-height: 200px;
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .brand {
+    width: 100%;
+  }
+
+  header button {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+
+  .layout {
+    grid-template-columns:
+      130px
+      minmax(0, 1fr);
+  }
+
+  .group {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+<!-- THREE.JS IMPORT MAP -->
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   }
 }
-</style>
-  <script type="module" crossorigin src="/theride/assets/studio-D2JPumsQ.js"></script>
-  <link rel="modulepreload" crossorigin href="/theride/assets/modulepreload-polyfill-B5Qt9EMX.js">
+</script>
+
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- SECURITY SCREEN -->
 
-<section id="loginScreen">
+<div id="securityScreen">
 
-  <form id="loginForm" class="loginBox">
+  <div class="securityBox">
 
-    <div class="logo">🛷</div>
+    <h1>🛷 THE RIDE STUDIO</h1>
 
-    <h1>THE RIDE STUDIO</h1>
+    <h2>🔐 Administrator Verification</h2>
 
-    <p class="subtitle">
-      Administrator Control Center<br>
-      Version 3.2.1
+    <p id="securityMessage" aria-live="polite">
+      Kontrollerer din Supabase-session...
     </p>
 
-    <label for="email">
-      Administrator Email
-    </label>
-
-    <input
-      id="email"
-      type="email"
-      autocomplete="username"
-      required
-    >
-
-    <label for="password">
-      Password
-    </label>
-
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      required
-    >
-
-    <button
-      id="loginButton"
-      type="submit"
-      class="primary full">
-      🔐 Login
+    <button id="returnToLogin" type="button">
+      🏠 Tilbage til login
     </button>
 
-    <p id="loginMessage" aria-live="polite"></p>
+  </div>
 
-  </form>
+</div>
 
-</section>
+<!-- EDITOR APPLICATION -->
 
-<!-- DASHBOARD -->
+<header id="editorHeader" hidden>
 
-<section id="dashboard" hidden>
+  <div class="brand">
+    🛷 THE RIDE STUDIO v3.2.1
+  </div>
 
-  <header>
+  <button id="dashboardButton" type="button">
+    🏠 Dashboard
+  </button>
 
-    <div class="brand">
-      🛷 THE RIDE STUDIO
+  <button id="spectate" type="button">
+    👁 Spectate
+  </button>
+
+  <button id="move" type="button" class="active">
+    Move
+  </button>
+
+  <button id="rotate" type="button">
+    Rotate
+  </button>
+
+  <button id="scale" type="button">
+    Scale
+  </button>
+
+  <button id="undo" type="button">
+    ↶ Undo
+  </button>
+
+  <button id="redo" type="button">
+    ↷ Redo
+  </button>
+
+  <button id="duplicate" type="button">
+    Duplicate
+  </button>
+
+  <button id="delete" type="button">
+    Delete
+  </button>
+
+  <button id="save" type="button">
+    💾 Save JSON
+  </button>
+
+  <button id="load" type="button">
+    📂 Load JSON
+  </button>
+
+  <button id="cloudSave" type="button">
+    ☁️ Cloud Save
+  </button>
+
+  <button id="cloudLoad" type="button">
+    📁 My Projects
+  </button>
+
+  <button id="publishProject" type="button">
+    🚀 Publish
+  </button>
+
+  <input
+    id="file"
+    type="file"
+    accept=".json,application/json"
+    hidden
+  >
+
+</header>
+
+<!-- MAIN STUDIO -->
+
+<div class="layout" id="editorLayout" hidden>
+
+  <!-- LEFT SIDEBAR -->
+
+  <aside>
+
+    <h3>🧰 Toolbox</h3>
+
+    <div class="group">
+
+      <button type="button" data-add="tree">
+        🌲 Tree
+      </button>
+
+      <button type="button" data-add="rock">
+        🪨 Rock
+      </button>
+
+      <button type="button" data-add="ramp">
+        🛷 Ramp
+      </button>
+
+      <button type="button" data-add="box">
+        📦 Box
+      </button>
+
+      <button type="button" data-add="platform">
+        ⬜ Platform
+      </button>
+
+      <button type="button" data-add="mountain">
+        🏔 Mountain
+      </button>
+
+      <button type="button" data-add="snow">
+        ❄ Snow
+      </button>
+
+      <button type="button" data-add="ice">
+        🧊 Ice
+      </button>
+
+      <button type="button" data-add="wall">
+        🧱 Wall
+      </button>
+
+      <button type="button" data-add="start">
+        🚦 Start
+      </button>
+
+      <button type="button" data-add="finish">
+        🏁 Finish
+      </button>
+
+      <button type="button" data-add="obstacle">
+        🚧 Obstacle
+      </button>
+
     </div>
 
-    <span class="adminBadge">
-      👑 ADMINISTRATOR
-    </span>
+    <!-- TERRAIN EDITOR -->
 
-    <button id="logout">
-      🚪 Logout
-    </button>
+    <h3>🏔 Terrain Editor</h3>
 
-  </header>
+    <div class="group">
 
-  <main>
+      <button id="terrainRaise" type="button">
+        ⬆ Raise
+      </button>
 
-    <h1>Welcome back, Valdemar! 👑</h1>
+      <button id="terrainLower" type="button">
+        ⬇ Lower
+      </button>
 
-    <p class="description">
-      Administrer The Ride fra dit eget kontrolcenter.
+      <button id="terrainSmooth" type="button">
+        〰 Smooth
+      </button>
+
+      <button
+        id="terrainOff"
+        type="button"
+        class="active">
+        Select
+      </button>
+
+    </div>
+
+    <label for="brushSize">
+      Brush Size
+
+      <input
+        id="brushSize"
+        type="range"
+        min="3"
+        max="35"
+        value="12"
+      >
+
+    </label>
+
+    <label for="brushStrength">
+      Brush Strength
+
+      <input
+        id="brushStrength"
+        type="range"
+        min="0.1"
+        max="3"
+        step="0.1"
+        value="0.7"
+      >
+
+    </label>
+
+    <!-- MATERIALS -->
+
+    <h3>🎨 Materials</h3>
+
+    <label for="objectColor">
+      Object Color
+
+      <input
+        id="objectColor"
+        type="color"
+        value="#ffffff"
+      >
+
+    </label>
+
+    <label for="material">
+      Material
+
+      <select id="material">
+
+        <option value="default">
+          Default
+        </option>
+
+        <option value="snow">
+          Snow
+        </option>
+
+        <option value="ice">
+          Ice
+        </option>
+
+        <option value="wood">
+          Wood
+        </option>
+
+        <option value="metal">
+          Metal
+        </option>
+
+        <option value="grass">
+          Grass
+        </option>
+
+      </select>
+
+    </label>
+
+    <!-- TOOLS -->
+
+    <h3>⚙ Tools</h3>
+
+    <label for="snapGrid">
+
+      <input
+        id="snapGrid"
+        type="checkbox"
+      >
+
+      Snap to Grid
+
+    </label>
+
+    <div class="group">
+
+      <button id="focus" type="button">
+        🎯 Focus
+      </button>
+
+      <button id="topView" type="button">
+        ⬇ Top View
+      </button>
+
+      <button id="resetCamera" type="button">
+        🎥 Reset Camera
+      </button>
+
+    </div>
+
+    <!-- CONTROLS -->
+
+    <h3>🎮 Controls</h3>
+
+    <p style="font-size:12px;line-height:1.8">
+
+      Venstre mus: Vælg / Byg<br>
+      Højre mus: Drej kamera<br>
+      Scroll: Zoom<br>
+      W: Move<br>
+      E: Rotate<br>
+      R: Scale<br>
+      Delete: Slet objekt<br>
+      Ctrl+Z: Undo<br>
+      Ctrl+Y: Redo
+
     </p>
 
-    <div class="cards">
+    <h3>📡 Studio Status</h3>
 
-      <article class="card">
-        <div class="cardIcon">🏔️</div>
-        <h2>Map Editor</h2>
-        <p>Opret og rediger 3D-baner, terræn og objekter.</p>
-        <button data-page="editor.html">
-          Open Editor
-        </button>
-      </article>
+    <p id="status" aria-live="polite">
+      Studio starter...
+    </p>
 
-      <article class="card">
-        <div class="cardIcon">🛷</div>
-        <h2>Sled Editor</h2>
-        <p>Rediger kælke, modeller, farver og egenskaber.</p>
-        <button data-module="sled">
-          Open Editor
-        </button>
-      </article>
+  </aside>
 
-      <article class="card">
-        <div class="cardIcon">🧍</div>
-        <h2>Character Editor</h2>
-        <p>Rediger spilfigurer og deres udseende.</p>
-        <button data-module="character">
-          Open Editor
-        </button>
-      </article>
+  <!-- 3D VIEWPORT -->
 
-      <article class="card">
-        <div class="cardIcon">🎉</div>
-        <h2>Event Manager</h2>
-        <p>Opret events med datoer, belønninger og baner.</p>
-        <button data-module="events">
-          Manage Events
-        </button>
-      </article>
+  <section id="viewport">
 
-      <article class="card">
-        <div class="cardIcon">🤖</div>
-        <h2>AI Editor</h2>
-        <p>Administrer bots, hastighed og sværhedsgrad.</p>
-        <button data-module="ai">
-          Open Editor
-        </button>
-      </article>
-
-      <article class="card">
-        <div class="cardIcon">🎮</div>
-        <h2>Game Settings</h2>
-        <p>Juster spillets fysik, shop og indstillinger.</p>
-        <button data-module="game">
-          Open Settings
-        </button>
-      </article>
-
-      <article class="card">
-        <div class="cardIcon">👥</div>
-        <h2>Player Manager</h2>
-        <p>Administrer spillere og spillerdata.</p>
-        <button data-module="players">
-          Manage Players
-        </button>
-      </article>
-
-      <article class="card">
-        <div class="cardIcon">📦</div>
-        <h2>Version Manager</h2>
-        <p>Administrer opdateringer og versioner.</p>
-        <button data-module="versions">
-          Manage Versions
-        </button>
-      </article>
-
+    <div id="hint">
+      Vælg et objekt fra Toolbox,
+      eller brug Terrain Editor.
     </div>
 
-    <p id="dashboardMessage"
-       class="description"
-       aria-live="polite"></p>
+  </section>
 
-  </main>
+  <!-- RIGHT SIDEBAR -->
 
-  <footer>
-    The Ride Studio v3.2.1<br>
-    Developed by jumper101<br>
-    All Rights Reserved
-  </footer>
+  <aside>
 
-</section>
+    <h3>📁 Explorer</h3>
 
+    <div id="explorer"></div>
+
+    <h3>⚙ Properties</h3>
+
+    <label for="objectName">
+      Navn
+
+      <input
+        id="objectName"
+        disabled
+      >
+
+    </label>
+
+    <div id="properties"></div>
+
+  </aside>
+
+</div>
+
+<!-- AUTHENTICATION AND STUDIO LOADER -->
+
+<script type="module">
+
+import {
+  createClient
+} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/*
+====================================
+SUPABASE CONFIGURATION
+====================================
+*/
+
+const SUPABASE_URL =
+  "https://kahconjxekarnpdzoyue.supabase.co";
+
+/*
+INDSÆT DIN PUBLISHABLE KEY HER
+*/
+
+const SUPABASE_KEY =
+  "sb_publishable_54TIm_cyVefZVKDiq77c_g_95HWGf4_";
+
+/*
+ADMIN EMAIL
+*/
+
+const ADMIN_EMAIL =
+  "vald3713@billundskoler.dk";
+
+/*
+====================================
+INITIALIZE SUPABASE
+====================================
+*/
+
+const $ = id => document.getElementById(id);
+
+const securityMessage =
+  $("securityMessage");
+
+$("returnToLogin").addEventListener(
+  "click",
+  () => {
+    window.location.href = "./";
+  }
+);
+
+function showError(message) {
+
+  securityMessage.textContent = message;
+
+  $("securityScreen").hidden = false;
+
+  $("editorHeader").hidden = true;
+  $("editorLayout").hidden = true;
+
+}
+
+async function startStudio() {
+
+  if (
+    !SUPABASE_KEY ||
+    SUPABASE_KEY.includes("YOUR_")
+  ) {
+
+    showError(
+      "Supabase mangler konfiguration. " +
+      "Indsæt din Publishable Key i editor.html."
+    );
+
+    return;
+  }
+
+  try {
+
+    const client = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    /*
+    CHECK AUTHENTICATED USER
+    */
+
+    const {
+      data,
+      error
+    } = await client.auth.getUser();
+
+    if (error || !data.user) {
+
+      showError(
+        "Du er ikke logget ind. " +
+        "Gå tilbage til login."
+      );
+
+      return;
+    }
+
+    const user = data.user;
+
+    /*
+    CHECK ADMIN EMAIL
+    */
+
+    if (
+      user.email?.toLowerCase() !==
+      ADMIN_EMAIL.toLowerCase()
+    ) {
+
+      showError(
+        "Adgang nægtet. " +
+        "Denne konto er ikke administrator."
+      );
+
+      return;
+    }
+
+    /*
+    VERIFY ADMIN IN DATABASE
+    */
+
+    const {
+      data: admin,
+      error: adminError
+    } = await client
+      .from("studio_admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (
+      adminError ||
+      !admin ||
+      admin.user_id !== user.id
+    ) {
+
+      showError(
+        "Administratoradgang kunne ikke bekræftes. " +
+        "Kontrollér studio_admins i Supabase."
+      );
+
+      return;
+    }
+
+    /*
+    MAKE SUPABASE AVAILABLE TO
+    THE EXISTING STUDIO.JS
+    */
+
+    window.supabase = client;
+    window.studioUser = user;
+
+    /*
+    OPEN THE EDITOR
+    */
+
+    $("securityScreen").hidden = true;
+    $("editorHeader").hidden = false;
+    $("editorLayout").hidden = false;
+
+    securityMessage.textContent =
+      "Administrator godkendt.";
+
+    /*
+    LOAD THE EXISTING 3D ENGINE
+    ONLY AFTER AUTHORIZATION
+    */
+
+    await import("./studio.js");
+
+    console.log(
+      "The Ride Studio v3.2.1 loaded."
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    showError(
+      "Studio kunne ikke starte: " +
+      error.message
+    );
+
+  }
+
+}
+
+/*
+====================================
+START
+====================================
+*/
+
+startStudio();
+
+</script>
 
 </body>
 </html>
