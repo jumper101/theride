@@ -2,20 +2,15 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ride Studio v3.2.3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ride Studio v4.0</title>
 
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #080d18;
-  --panel: #15243a;
-  --panel2: #1c304a;
-  --border: #344c68;
-  --blue: #51c5ff;
-  --text: #edf5ff;
-  --muted: #aabbd0;
   font-family: "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+  color: #e9f4ff;
+  background: #0a1220;
 }
 
 * {
@@ -24,263 +19,267 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, #18365b, transparent 55%),
-    var(--bg);
-  color: var(--text);
 }
 
 [hidden] {
   display: none !important;
 }
 
-button, input, textarea, select {
+button, input, select, textarea {
   font: inherit;
 }
 
 button {
-  background: #24486d;
-  border: 1px solid #426c92;
-  border-radius: 10px;
+  background: #284765;
+  border: 1px solid #476887;
+  border-radius: 8px;
   color: white;
-  padding: 11px 15px;
+  padding: 10px;
   cursor: pointer;
 }
 
 button:hover {
-  background: #32618d;
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
+  background: #38658c;
 }
 
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 2px solid #51c5ff;
   outline-offset: 2px;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 11px;
-  background: #0d192b;
-  border: 1px solid #405675;
-  border-radius: 8px;
-  color: white;
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-label {
-  display: block;
-  margin: 14px 0;
-  color: var(--muted);
-}
-
-label input,
-label textarea {
-  margin-top: 7px;
-}
-
-h1 {
-  color: var(--blue);
-}
-
-h2 {
-  font-size: 20px;
-}
-
-p {
-  line-height: 1.5;
-}
-
-.muted {
-  color: var(--muted);
 }
 
 .primary {
   background: #087ec4;
-  border-color: #27b7ff;
 }
 
 .danger {
-  background: #843040;
+  background: #873647;
 }
 
 .success {
-  background: #176e49;
+  background: #176f4d;
 }
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-}
-
-#loginScreen {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
-.loginBox {
+input, select, textarea {
   width: 100%;
-  max-width: 420px;
+  background: #0e1b2e;
+  border: 1px solid #49627e;
+  border-radius: 6px;
+  color: white;
+  padding: 9px;
 }
 
-.loginLogo {
-  font-size: 55px;
-  text-align: center;
+input[type="color"] {
+  height: 42px;
 }
 
-.loginBox h1,
-.loginBox .muted {
-  text-align: center;
+label {
+  display: block;
+  color: #bbcee2;
+  margin: 12px 0;
 }
 
-.full {
-  width: 100%;
+label input,
+label select,
+label textarea {
+  margin-top: 5px;
 }
 
-#loginMessage {
-  min-height: 25px;
-  color: #ffb4b4;
-  text-align: center;
-  font-size: 13px;
+h1, h2, h3 {
+  color: #83d8ff;
 }
 
 header {
-  background: #142238;
-  border-bottom: 1px solid var(--border);
-  padding: 15px 22px;
+  background: #17273c;
+  padding: 13px 20px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  color: var(--blue);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.headerActions {
-  display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  border-bottom: 1px solid #3a526d;
 }
 
-.adminBadge {
-  background: #214b37;
-  color: #91ffba;
-  border-radius: 20px;
-  padding: 8px 12px;
-  font-size: 12px;
+.brand {
+  font-weight: 800;
+  font-size: 19px;
+  color: #6bd2ff;
 }
 
 main {
-  max-width: 1250px;
+  max-width: 1300px;
   margin: auto;
-  padding: 25px 18px;
+  padding: 22px;
+}
+
+.panel, .card {
+  background: #182a41;
+  border: 1px solid #3b5774;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.login {
+  max-width: 410px;
+  margin: 10vh auto;
+}
+
+.login button {
+  width: 100%;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 25px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-}
-
-.cardIcon {
-  font-size: 38px;
-}
-
-.card p {
-  color: var(--muted);
-  min-height: 65px;
-  font-size: 14px;
+  gap: 13px;
 }
 
 .card button {
   width: 100%;
 }
 
-.moduleHeader {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+.card p {
+  color: #b9c9d9;
+  min-height: 40px;
 }
 
-.moduleGrid {
+.columns {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 14px;
 }
 
-#itemList {
-  display: grid;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-#itemList button {
+.item {
+  display: block;
+  width: 100%;
   text-align: left;
-  overflow-wrap: anywhere;
+  margin: 6px 0;
 }
 
-#itemList button.selected {
-  border-color: var(--blue);
-  background: #075a91;
+.item.active {
+  background: #087ec4;
 }
 
 .actions {
   display: flex;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 25px;
+  margin-top: 15px;
 }
 
-#moduleStatus,
-#dashboardStatus {
-  color: #a5d9ff;
+.muted {
+  color: #b5c9de;
+}
+
+/* UI EDITOR */
+
+.uiArea {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  background: #17202e;
+  border: 2px solid #4c6e8c;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.uiElement {
+  position: absolute;
+  border: 1px solid #65baff;
+  color: white;
+  background: #285e9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  user-select: none;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.uiElement.chosen {
+  outline: 2px solid #ffd45e;
+}
+
+.resizeHandle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  background: #ffd45e;
+  cursor: nwse-resize;
+}
+
+.uiTools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+/* SLED AND CHARACTER PREVIEW */
+
+.previewBox {
+  background: #0c1929;
+  border: 1px solid #42617e;
+  padding: 15px;
+  min-height: 230px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+
+.sled {
+  width: 150px;
+  height: 50px;
+  border-radius: 30% 30% 12% 12%;
+  background: var(--sled, #f33);
+  transform: rotateX(30deg) rotateY(-24deg);
+  box-shadow:
+    0 15px 0 -9px #c8d6e3,
+    0 25px 0 -17px #c8d6e3;
+}
+
+.person {
+  width: 55px;
+  height: 135px;
+  position: relative;
+  transform: rotateY(-15deg);
+}
+
+.person .head {
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  background: var(--skin, #f1b98e);
+  margin: auto;
+}
+
+.person .body {
+  height: 85px;
+  width: 52px;
+  background: var(--shirt, #4287ff);
+  border-radius: 15px 15px 5px 5px;
+  margin: auto;
+}
+
+.status {
+  color: #a5e8c6;
   overflow-wrap: anywhere;
 }
 
-footer {
-  text-align: center;
-  color: #849ab5;
-  padding: 25px;
-  font-size: 12px;
-}
-
-@media(max-width: 700px) {
-  .moduleGrid {
+@media (max-width: 720px) {
+  .columns {
     grid-template-columns: 1fr;
   }
 
-  .panel {
-    padding: 17px;
+  main {
+    padding: 12px;
   }
 }
 </style>
@@ -290,26 +289,24 @@ footer {
 
 <!-- LOGIN -->
 
-<section id="loginScreen">
+<section id="login" class="panel login">
 
-  <form id="loginForm" class="panel loginBox">
+  <h1>🛷 THE RIDE STUDIO v4.0</h1>
 
-    <div class="loginLogo">🛷</div>
+  <p class="muted">
+    Administrator Control Center
+  </p>
 
-    <h1>THE RIDE STUDIO</h1>
-
-    <p class="muted">
-      Administrator Control Center<br>
-      Version 3.2.3
-    </p>
+  <form id="loginForm">
 
     <label>
-      Administrator Email
+      Email
       <input
         id="email"
         type="email"
         autocomplete="username"
-        required>
+        required
+      >
     </label>
 
     <label>
@@ -318,46 +315,33 @@ footer {
         id="password"
         type="password"
         autocomplete="current-password"
-        required>
+        required
+      >
     </label>
 
-    <button
-      id="loginButton"
-      class="primary full"
-      type="submit">
-      🔐 Login
+    <button class="primary" type="submit">
+      Login
     </button>
 
-    <p id="loginMessage" aria-live="polite"></p>
-
   </form>
+
+  <p id="loginStatus" aria-live="polite"></p>
 
 </section>
 
 <!-- APPLICATION -->
 
-<div id="application" hidden>
+<div id="app" hidden>
 
   <header>
 
     <div class="brand">
-      🛷 THE RIDE STUDIO
+      🛷 THE RIDE STUDIO v4.0
     </div>
 
-    <div class="headerActions">
-
-      <span class="adminBadge">
-        👑 ADMINISTRATOR
-      </span>
-
-      <button id="homeButton" type="button">
-        🏠 Dashboard
-      </button>
-
-      <button id="logoutButton" type="button">
-        🚪 Logout
-      </button>
-
+    <div>
+      <button id="home">Dashboard</button>
+      <button id="logout">Logout</button>
     </div>
 
   </header>
@@ -366,157 +350,169 @@ footer {
 
   <main id="dashboard">
 
-    <h1>Welcome back, Valdemar! 👑</h1>
+    <h1>Welcome back, Valdemar!</h1>
 
     <p class="muted">
-      Administrer The Ride fra dit kontrolcenter.
+      Studio dashboard · Select an editor
     </p>
 
     <div class="cards">
 
       <article class="card">
-        <div class="cardIcon">🏔️</div>
-        <h2>Map Editor</h2>
-        <p>Byg og rediger 3D-baner, terræn og objekter.</p>
-        <button data-page="editor.html">
-          Open Editor
-        </button>
+        <h2>🏔 Map Editor</h2>
+        <p>3D world, terrain, 6-side scaling.</p>
+        <button id="map">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">🛷</div>
-        <h2>Sled Editor</h2>
-        <p>Administrer kælkenes egenskaber og farver.</p>
-        <button data-module="sled">Open Editor</button>
+        <h2>🛷 Sled Editor</h2>
+        <p>Physics, gravity and appearance.</p>
+        <button data-module="sled">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">🧍</div>
-        <h2>Character Editor</h2>
-        <p>Administrer figurer og deres egenskaber.</p>
-        <button data-module="character">Open Editor</button>
+        <h2>🧍 Character Editor</h2>
+        <p>Body proportions, colors and preview.</p>
+        <button data-module="character">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">🎉</div>
-        <h2>Event Manager</h2>
-        <p>Opret events med datoer og belønninger.</p>
-        <button data-module="events">Manage Events</button>
+        <h2>🎨 UI Editor</h2>
+        <p>Visual layout editor with drag and resize.</p>
+        <button data-module="ui">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">🤖</div>
-        <h2>AI Editor</h2>
-        <p>Rediger bots og deres sværhedsgrad.</p>
-        <button data-module="ai">Open Editor</button>
+        <h2>🤖 AI Editor</h2>
+        <p>Bot speed and difficulty.</p>
+        <button data-module="ai">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">🎮</div>
-        <h2>Game Settings</h2>
-        <p>Administrer spillets fysik og økonomi.</p>
-        <button data-module="game">Open Settings</button>
+        <h2>🎮 Game Settings</h2>
+        <p>Gravity, friction and economy.</p>
+        <button data-module="game">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">👥</div>
-        <h2>Player Manager</h2>
-        <p>Gem administrative spillernoter og forslag.</p>
-        <button data-module="players">Manage Players</button>
+        <h2>🎉 Events</h2>
+        <p>Rewards and schedules.</p>
+        <button data-module="events">Open</button>
       </article>
 
       <article class="card">
-        <div class="cardIcon">📦</div>
-        <h2>Version Manager</h2>
-        <p>Opret versionsoplysninger og release notes.</p>
-        <button data-module="versions">Manage Versions</button>
+        <h2>👥 Players</h2>
+        <p>Admin notes.</p>
+        <button data-module="players">Open</button>
+      </article>
+
+      <article class="card">
+        <h2>📦 Versions</h2>
+        <p>Release notes.</p>
+        <button data-module="versions">Open</button>
       </article>
 
     </div>
-
-    <p id="dashboardStatus" aria-live="polite"></p>
 
   </main>
 
   <!-- MODULE EDITOR -->
 
-  <main id="moduleScreen" hidden>
+  <main id="editor" hidden>
 
-    <div class="moduleHeader">
+    <button id="back">
+      ← Dashboard
+    </button>
 
-      <button id="backButton" type="button">
-        ← Dashboard
-      </button>
+    <h1 id="title"></h1>
 
-      <h1 id="moduleTitle">Editor</h1>
-
-    </div>
-
-    <div class="moduleGrid">
+    <div class="columns">
 
       <section class="panel">
 
-        <h2>📁 Saved Items</h2>
+        <h2>Saved Items</h2>
 
-        <button id="newItem" class="primary">
-          + Create New
+        <button id="new" class="primary">
+          + New
         </button>
 
-        <div id="itemList"></div>
+        <div id="items"></div>
 
       </section>
 
       <section class="panel">
 
-        <h2>⚙ Properties</h2>
-
-        <label for="itemName">
+        <label>
           Name
-          <input id="itemName" maxlength="100">
+          <input id="name" maxlength="100">
         </label>
 
-        <div id="moduleFields"></div>
+        <div id="fields"></div>
+
+        <!-- VISUAL EDITORS -->
+
+        <div id="visual" hidden>
+
+          <div id="uiTools" class="uiTools" hidden>
+
+            <button id="addText">+ Text</button>
+            <button id="addButton">+ Button</button>
+            <button id="addPanel">+ Panel</button>
+            <button id="removeUI">Delete selected</button>
+
+          </div>
+
+          <div id="uiArea" class="uiArea" hidden></div>
+
+          <div id="previewBox" class="previewBox" hidden>
+
+            <div id="sledPreview" class="sled" hidden></div>
+
+            <div id="personPreview" class="person" hidden>
+              <div class="head"></div>
+              <div class="body"></div>
+            </div>
+
+          </div>
+
+        </div>
 
         <div class="actions">
 
-          <button id="saveItem" class="primary">
-            💾 Save Draft
+          <button id="save" class="primary">
+            Save Draft
           </button>
 
-          <button id="publishItem" class="success">
-            🚀 Publish
+          <button id="publish" class="success">
+            Publish
           </button>
 
-          <button id="deleteItem" class="danger">
-            🗑 Delete
+          <button id="delete" class="danger">
+            Delete
           </button>
 
         </div>
 
-        <p id="moduleStatus" aria-live="polite"></p>
+        <p
+          class="status"
+          id="status"
+          aria-live="polite"
+        ></p>
 
       </section>
 
     </div>
 
   </main>
-
-  <footer>
-    The Ride Studio v3.2.3<br>
-    Developed by jumper101<br>
-    All Rights Reserved
-  </footer>
 
 </div>
 
 <script type="module">
 
 import { createClient } from
-"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// ======================================
-// CONFIGURATION
-// ======================================
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
   "https://kahconjxekarnpdzoyue.supabase.co";
@@ -527,15 +523,98 @@ const SUPABASE_KEY =
 const ADMIN_EMAIL =
   "vald3713@billundskoler.dk";
 
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const $ = id => document.getElementById(id);
 
-const configured =
-  SUPABASE_KEY.length > 20 &&
-  !SUPABASE_KEY.includes("YOUR_");
+/* MODULE DEFINITIONS */
 
-const supabase = configured
-  ? createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
+const MODULES = {
+
+  sled: {
+    speed: ["Top Speed", "number", 80],
+    acceleration: ["Acceleration", "number", 12],
+    handling: ["Handling", "number", 50],
+    braking: ["Braking", "number", 30],
+    gravity: ["Gravity", "number", 9.81],
+    friction: ["Friction", "number", 0.3],
+    mass: ["Mass", "number", 20],
+    color: ["Sled Color", "color", "#ff3030"],
+    material: [
+      "Material",
+      "select",
+      "metal",
+      "wood",
+      "plastic",
+      "ice"
+    ],
+    length: ["Length", "number", 2],
+    width: ["Width", "number", 0.8]
+  },
+
+  character: {
+    color: ["Shirt Color", "color", "#4287ff"],
+    skinColor: ["Skin Color", "color", "#f1b98e"],
+    scale: ["Character Scale", "number", 1],
+    headScale: ["Head Scale", "number", 1],
+    armScale: ["Arm Scale", "number", 1],
+    legScale: ["Leg Scale", "number", 1],
+    jumpPower: ["Jump Power", "number", 10],
+    animationSpeed: ["Animation Speed", "number", 1]
+  },
+
+  ai: {
+    speed: ["Bot Speed", "number", 70],
+    difficulty: ["Difficulty", "number", 5],
+    reaction: ["Reaction Time", "number", 0.5],
+    aggression: ["Aggression", "number", 50],
+    color: ["Bot Color", "color", "#ff0000"]
+  },
+
+  game: {
+    gravity: ["Gravity", "number", 9.81],
+    friction: ["Friction", "number", 0.3],
+    maxSpeed: ["Maximum Speed", "number", 100],
+    startingCoins: ["Starting Coins", "number", 0],
+    shopMultiplier: ["Shop Price Multiplier", "number", 1]
+  },
+
+  events: {
+    description: ["Description", "textarea", ""],
+    startDate: ["Start Date", "datetime-local", ""],
+    endDate: ["End Date", "datetime-local", ""],
+    reward: ["Reward", "number", 100],
+    multiplier: ["Coin Multiplier", "number", 2]
+  },
+
+  players: {
+    playerId: ["Player ID", "text", ""],
+    displayName: ["Display Name", "text", ""],
+    coinAdjustment: [
+      "Proposed Coin Adjustment",
+      "number",
+      0
+    ],
+    note: ["Admin Note", "textarea", ""]
+  },
+
+  versions: {
+    version: ["Version Number", "text", "4.0"],
+    releaseDate: ["Release Date", "date", ""],
+    notes: ["Release Notes", "textarea", ""],
+    minimumVersion: [
+      "Minimum Supported Version",
+      "text",
+      ""
+    ]
+  },
+
+  ui: {}
+
+};
 
 let authorized = false;
 let currentModule = null;
@@ -543,125 +622,18 @@ let currentItemId = null;
 let currentItems = [];
 let busy = false;
 
-// ======================================
-// MODULE DEFINITIONS
-// ======================================
-
-const MODULES = {
-
-  sled: {
-    title: "🛷 Sled Editor",
-    fields: {
-      speed: ["Top Speed", "number", 80],
-      acceleration: ["Acceleration", "number", 12],
-      handling: ["Handling", "number", 50],
-      braking: ["Braking", "number", 30],
-      color: ["Sled Color", "color", "#ff3030"]
-    }
-  },
-
-  character: {
-    title: "🧍 Character Editor",
-    fields: {
-      color: ["Character Color", "color", "#4287ff"],
-      scale: ["Character Scale", "number", 1],
-      jumpPower: ["Jump Power", "number", 10],
-      animationSpeed: ["Animation Speed", "number", 1]
-    }
-  },
-
-  events: {
-    title: "🎉 Event Manager",
-    fields: {
-      description: ["Description", "textarea", ""],
-      startDate: ["Start Date", "datetime-local", ""],
-      endDate: ["End Date", "datetime-local", ""],
-      reward: ["Reward", "number", 100],
-      multiplier: ["Coin Multiplier", "number", 2]
-    }
-  },
-
-  ai: {
-    title: "🤖 AI Editor",
-    fields: {
-      speed: ["Bot Speed", "number", 70],
-      difficulty: ["Difficulty", "number", 5],
-      reaction: ["Reaction Time", "number", 0.5],
-      aggression: ["Aggression", "number", 50],
-      color: ["Bot Color", "color", "#ff0000"]
-    }
-  },
-
-  game: {
-    title: "🎮 Game Settings",
-    fields: {
-      gravity: ["Gravity", "number", 9.81],
-      friction: ["Friction", "number", 0.3],
-      maxSpeed: ["Maximum Speed", "number", 100],
-      startingCoins: ["Starting Coins", "number", 0],
-      shopMultiplier: ["Shop Price Multiplier", "number", 1]
-    }
-  },
-
-  players: {
-    title: "👥 Player Manager",
-    fields: {
-      playerId: ["Player ID", "text", ""],
-      displayName: ["Display Name", "text", ""],
-      coinAdjustment: ["Proposed Coin Adjustment", "number", 0],
-      note: ["Admin Note", "textarea", ""]
-    }
-  },
-
-  versions: {
-    title: "📦 Version Manager",
-    fields: {
-      version: ["Version Number", "text", "3.2.3"],
-      releaseDate: ["Release Date", "date", ""],
-      notes: ["Release Notes", "textarea", ""],
-      minimumVersion: ["Minimum Supported Version", "text", ""]
-    }
-  }
-
-};
-
-// ======================================
-// STATUS
-// ======================================
+let uiElements = [];
+let selectedUI = -1;
 
 function message(text) {
-  $("moduleStatus").textContent = text;
+  $("status").textContent = text;
 }
 
-function showLogin(text = "") {
-  authorized = false;
-  currentModule = null;
-
-  $("application").hidden = true;
-  $("loginScreen").hidden = false;
-  $("password").value = "";
-  $("loginMessage").textContent = text;
-}
-
-function showDashboard() {
-  if (!authorized) return;
-
-  currentModule = null;
-  currentItemId = null;
-
-  $("loginScreen").hidden = true;
-  $("application").hidden = false;
-  $("dashboard").hidden = false;
-  $("moduleScreen").hidden = true;
-}
-
-// ======================================
-// ADMIN VERIFICATION
-// ======================================
+/* AUTHENTICATION */
 
 async function verifyAdmin(user) {
 
-  if (!user || !supabase) return false;
+  if (!user) return false;
 
   if (
     user.email?.toLowerCase() !==
@@ -676,53 +648,32 @@ async function verifyAdmin(user) {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error) {
-    console.error(error);
-    return false;
-  }
-
-  return data?.user_id === user.id;
+  return !error && data?.user_id === user.id;
 }
 
-// ======================================
-// CHECK SESSION
-// ======================================
+function showLogin(text = "") {
 
-async function checkSession() {
+  authorized = false;
 
-  if (!supabase) {
-    showLogin("Indsæt din Supabase Publishable Key.");
-    return;
-  }
+  $("app").hidden = true;
+  $("login").hidden = false;
+  $("password").value = "";
+  $("loginStatus").textContent = text;
 
-  try {
-
-    const { data, error } =
-      await supabase.auth.getUser();
-
-    if (error || !data.user) {
-      showLogin();
-      return;
-    }
-
-    authorized = await verifyAdmin(data.user);
-
-    if (authorized) {
-      showDashboard();
-    } else {
-      await supabase.auth.signOut();
-      showLogin("Ingen administratoradgang.");
-    }
-
-  } catch (error) {
-    console.error(error);
-    showLogin("Kunne ikke kontrollere login.");
-  }
 }
 
-// ======================================
-// LOGIN
-// ======================================
+function showDashboard() {
+
+  if (!authorized) return;
+
+  $("login").hidden = true;
+  $("app").hidden = false;
+  $("dashboard").hidden = false;
+  $("editor").hidden = true;
+
+  currentModule = null;
+
+}
 
 $("loginForm").addEventListener(
   "submit",
@@ -730,15 +681,7 @@ $("loginForm").addEventListener(
 
     event.preventDefault();
 
-    if (!supabase) {
-      showLogin("Supabase er ikke konfigureret.");
-      return;
-    }
-
-    const button = $("loginButton");
-    button.disabled = true;
-
-    $("loginMessage").textContent = "Logger ind...";
+    $("loginStatus").textContent = "Logger ind...";
 
     try {
 
@@ -750,102 +693,113 @@ $("loginForm").addEventListener(
 
       if (error) throw error;
 
-      authorized = await verifyAdmin(data.user);
-
-      if (!authorized) {
+      if (!await verifyAdmin(data.user)) {
         await supabase.auth.signOut();
-        showLogin("Adgang nægtet.");
+        showLogin("Ingen administratoradgang.");
         return;
       }
 
+      authorized = true;
       showDashboard();
 
     } catch (error) {
+
       console.error(error);
       showLogin("Login mislykkedes.");
-    } finally {
-      button.disabled = false;
+
     }
 
   }
 );
 
-// ======================================
-// LOGOUT
-// ======================================
+$("logout").onclick = async () => {
+  await supabase.auth.signOut();
+  showLogin();
+};
 
-$("logoutButton").addEventListener(
-  "click",
-  async () => {
+$("home").onclick = showDashboard;
+$("back").onclick = showDashboard;
 
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
-
-    showLogin();
-
+$("map").onclick = () => {
+  if (authorized) {
+    window.location.href = "./editor.html";
   }
-);
+};
 
-// ======================================
-// DASHBOARD
-// ======================================
+/* OPEN MODULE */
 
-$("homeButton").addEventListener(
-  "click",
-  showDashboard
-);
-
-$("backButton").addEventListener(
-  "click",
-  showDashboard
-);
-
-document.querySelectorAll("[data-page]")
+document.querySelectorAll("[data-module]")
   .forEach(button => {
 
-    button.addEventListener("click", () => {
-
-      if (!authorized) return;
-
-      const page = button.dataset.page;
-
-      if (page === "editor.html") {
-        window.location.href = "./editor.html";
-      }
-
-    });
+    button.onclick = () => {
+      openModule(button.dataset.module);
+    };
 
   });
 
-// ======================================
-// CREATE MODULE FIELDS
-// ======================================
+async function openModule(module) {
 
-function createFields(module) {
+  if (!authorized || !MODULES[module]) return;
 
-  const container = $("moduleFields");
+  currentModule = module;
+  currentItemId = null;
+
+  $("title").textContent =
+    module.toUpperCase() + " Editor";
+
+  $("dashboard").hidden = true;
+  $("editor").hidden = false;
+
+  newItem();
+
+  await loadItems();
+
+}
+
+/* CREATE FIELDS */
+
+function createFields() {
+
+  const container = $("fields");
   container.replaceChildren();
 
-  const fields = MODULES[module].fields;
+  const fields = MODULES[currentModule];
 
   for (const [key, settings] of Object.entries(fields)) {
 
-    const [title, type, defaultValue] = settings;
+    const [title, type, defaultValue, ...options] =
+      settings;
 
     const label = document.createElement("label");
     label.textContent = title;
 
-    const input = document.createElement(
-      type === "textarea" ? "textarea" : "input"
-    );
+    let input;
 
-    input.id = "field_" + key;
-    input.dataset.field = key;
+    if (type === "textarea") {
 
-    if (type !== "textarea") {
+      input = document.createElement("textarea");
+
+    } else if (type === "select") {
+
+      input = document.createElement("select");
+
+      for (const option of [defaultValue, ...options]) {
+
+        const element = document.createElement("option");
+        element.value = option;
+        element.textContent = option;
+        input.appendChild(element);
+
+      }
+
+    } else {
+
+      input = document.createElement("input");
       input.type = type;
+
     }
+
+    input.dataset.field = key;
 
     if (type === "number") {
       input.step = "any";
@@ -853,109 +807,395 @@ function createFields(module) {
 
     input.value = defaultValue;
 
+    input.addEventListener("input", updatePreview);
+
     label.appendChild(input);
     container.appendChild(label);
+
   }
+
 }
 
-// ======================================
-// NEW ITEM
-// ======================================
+/* NEW ITEM */
 
 function newItem() {
 
   if (!currentModule) return;
 
   currentItemId = null;
-  $("itemName").value = "";
+  $("name").value = "";
 
-  createFields(currentModule);
+  createFields();
 
-  document.querySelectorAll("#itemList button")
-    .forEach(button => {
-      button.classList.remove("selected");
-    });
+  uiElements = [];
+  selectedUI = -1;
+
+  const visualModule =
+    ["ui", "sled", "character"].includes(currentModule);
+
+  $("visual").hidden = !visualModule;
+
+  $("uiTools").hidden = currentModule !== "ui";
+  $("uiArea").hidden = currentModule !== "ui";
+
+  $("previewBox").hidden = currentModule === "ui";
+
+  $("sledPreview").hidden = currentModule !== "sled";
+  $("personPreview").hidden =
+    currentModule !== "character";
+
+  renderUI();
+  updatePreview();
 
   message("Nyt element klar.");
+
 }
 
-// ======================================
-// READ FORM
-// ======================================
+$("new").onclick = newItem;
+
+/* READ FORM */
 
 function readForm() {
 
   const data = {};
 
-  document.querySelectorAll(
-    "#moduleFields [data-field]"
-  ).forEach(input => {
+  document.querySelectorAll("[data-field]")
+    .forEach(input => {
 
-    const key = input.dataset.field;
+      const key = input.dataset.field;
 
-    if (input.type === "number") {
+      if (input.type === "number") {
 
-      if (input.value.trim() === "") {
-        throw new Error("Udfyld feltet: " + key);
+        if (
+          !input.value.trim() ||
+          !Number.isFinite(Number(input.value))
+        ) {
+          throw new Error("Ugyldigt tal: " + key);
+        }
+
+        data[key] = Number(input.value);
+
+      } else {
+
+        data[key] = input.value;
+
       }
 
-      const value = Number(input.value);
+    });
 
-      if (!Number.isFinite(value)) {
-        throw new Error("Ugyldigt tal: " + key);
-      }
+  if (currentModule === "ui") {
+    data.elements = uiElements.map(
+      element => ({ ...element })
+    );
+  }
 
-      data[key] = value;
+  return data;
 
-    } else {
-      data[key] = input.value;
-    }
+}
+
+/* VISUAL PREVIEWS */
+
+function updatePreview() {
+
+  if (currentModule === "sled") {
+
+    const preview = $("sledPreview");
+
+    const color =
+      document.querySelector('[data-field="color"]')
+        ?.value || "#ff3030";
+
+    const length = Number(
+      document.querySelector('[data-field="length"]')
+        ?.value
+    ) || 2;
+
+    const width = Number(
+      document.querySelector('[data-field="width"]')
+        ?.value
+    ) || 0.8;
+
+    preview.style.setProperty("--sled", color);
+
+    preview.style.width =
+      Math.max(40, Math.min(300, length * 75)) + "px";
+
+    preview.style.height =
+      Math.max(20, Math.min(130, width * 65)) + "px";
+
+  }
+
+  if (currentModule === "character") {
+
+    const preview = $("personPreview");
+
+    const color =
+      document.querySelector('[data-field="color"]')
+        ?.value || "#4287ff";
+
+    const skin =
+      document.querySelector('[data-field="skinColor"]')
+        ?.value || "#f1b98e";
+
+    const scale = Number(
+      document.querySelector('[data-field="scale"]')
+        ?.value
+    ) || 1;
+
+    const headScale = Number(
+      document.querySelector('[data-field="headScale"]')
+        ?.value
+    ) || 1;
+
+    preview.style.setProperty("--shirt", color);
+    preview.style.setProperty("--skin", skin);
+
+    preview.style.transform =
+      `scale(${Math.max(0.2, Math.min(2, scale))})`;
+
+    preview.querySelector(".head").style.transform =
+      `scale(${Math.max(0.2, Math.min(2, headScale))})`;
+
+  }
+
+}
+
+/* UI EDITOR */
+
+function addUIElement(type) {
+
+  uiElements.push({
+    type,
+    text:
+      type === "button" ? "Button" :
+      type === "text" ? "Text" : "Panel",
+    x: 10,
+    y: 10,
+    w: type === "panel" ? 40 : 22,
+    h: type === "panel" ? 35 : 12,
+    color:
+      type === "panel" ? "#24344c" : "#2864a0",
+    fontSize: 18
+  });
+
+  selectedUI = uiElements.length - 1;
+
+  renderUI();
+
+}
+
+$("addText").onclick = () => addUIElement("text");
+$("addButton").onclick = () => addUIElement("button");
+$("addPanel").onclick = () => addUIElement("panel");
+
+$("removeUI").onclick = () => {
+
+  if (selectedUI < 0) return;
+
+  uiElements.splice(selectedUI, 1);
+  selectedUI = -1;
+
+  renderUI();
+
+};
+
+function renderUISelection() {
+
+  [...$("uiArea").children].forEach((element, index) => {
+
+    element.classList.toggle(
+      "chosen",
+      index === selectedUI
+    );
 
   });
 
-  return data;
 }
 
-// ======================================
-// OPEN MODULE
-// ======================================
+function renderUI() {
 
-async function openModule(module) {
+  const area = $("uiArea");
+  area.replaceChildren();
+
+  uiElements.forEach((item, index) => {
+
+    const element = document.createElement("div");
+
+    element.className =
+      "uiElement" +
+      (selectedUI === index ? " chosen" : "");
+
+    element.textContent = item.text;
+
+    element.style.left = item.x + "%";
+    element.style.top = item.y + "%";
+    element.style.width = item.w + "%";
+    element.style.height = item.h + "%";
+    element.style.background = item.color;
+    element.style.fontSize = item.fontSize + "px";
+
+    const handle = document.createElement("span");
+    handle.className = "resizeHandle";
+
+    element.appendChild(handle);
+
+    element.addEventListener("pointerdown", event => {
+
+      event.stopPropagation();
+
+      selectedUI = index;
+
+      const resizing = event.target === handle;
+
+      const startX = event.clientX;
+      const startY = event.clientY;
+
+      const initial = { ...item };
+
+      const rect = area.getBoundingClientRect();
+
+      element.setPointerCapture(event.pointerId);
+
+      function move(pointerEvent) {
+
+        const dx =
+          (pointerEvent.clientX - startX) /
+          rect.width * 100;
+
+        const dy =
+          (pointerEvent.clientY - startY) /
+          rect.height * 100;
+
+        if (resizing) {
+
+          item.w = Math.max(
+            2,
+            Math.min(100 - item.x, initial.w + dx)
+          );
+
+          item.h = Math.max(
+            2,
+            Math.min(100 - item.y, initial.h + dy)
+          );
+
+        } else {
+
+          item.x = Math.max(
+            0,
+            Math.min(100 - item.w, initial.x + dx)
+          );
+
+          item.y = Math.max(
+            0,
+            Math.min(100 - item.h, initial.y + dy)
+          );
+
+        }
+
+        element.style.left = item.x + "%";
+        element.style.top = item.y + "%";
+        element.style.width = item.w + "%";
+        element.style.height = item.h + "%";
+
+      }
+
+      function stop() {
+
+        element.removeEventListener("pointermove", move);
+        element.removeEventListener("pointerup", stop);
+
+        renderUI();
+
+      }
+
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerup", stop);
+
+      renderUISelection();
+
+    });
+
+    area.appendChild(element);
+
+  });
+
+  updateUIProperties();
+
+}
+
+/* UI PROPERTIES */
+
+function updateUIProperties() {
+
+  const previous = $("uiProps");
+
+  if (previous) previous.remove();
 
   if (
-    !authorized ||
-    !supabase ||
-    !MODULES[module]
+    currentModule !== "ui" ||
+    selectedUI < 0 ||
+    !uiElements[selectedUI]
   ) {
     return;
   }
 
-  currentModule = module;
-  currentItemId = null;
+  const item = uiElements[selectedUI];
 
-  $("moduleTitle").textContent =
-    MODULES[module].title;
+  const panel = document.createElement("div");
+  panel.id = "uiProps";
 
-  $("dashboard").hidden = true;
-  $("moduleScreen").hidden = false;
+  const heading = document.createElement("h3");
+  heading.textContent = "Selected UI Element";
 
-  newItem();
+  panel.appendChild(heading);
 
-  await loadItems();
-}
+  const fields = [
+    ["text", "text"],
+    ["color", "color"],
+    ["fontSize", "number"],
+    ["x", "number"],
+    ["y", "number"],
+    ["w", "number"],
+    ["h", "number"]
+  ];
 
-document.querySelectorAll("[data-module]")
-  .forEach(button => {
+  for (const [key, type] of fields) {
 
-    button.addEventListener("click", () => {
-      openModule(button.dataset.module);
+    const label = document.createElement("label");
+    label.textContent = key;
+
+    const input = document.createElement("input");
+
+    input.type = type;
+    input.value = item[key];
+
+    input.addEventListener("change", () => {
+
+      let value =
+        type === "number"
+          ? Number(input.value)
+          : input.value;
+
+      if (type === "number" && !Number.isFinite(value)) {
+        value = 0;
+      }
+
+      item[key] = value;
+
+      renderUI();
+
     });
 
-  });
+    label.appendChild(input);
+    panel.appendChild(label);
 
-// ======================================
-// LOAD ITEMS
-// ======================================
+  }
+
+  $("uiArea").after(panel);
+
+}
+
+/* LOAD ITEMS */
 
 async function loadItems() {
 
@@ -974,163 +1214,155 @@ async function loadItems() {
   if (module !== currentModule) return;
 
   if (error) {
-    message("Fejl: " + error.message);
+    message(error.message);
     return;
   }
 
   currentItems = data || [];
 
-  const list = $("itemList");
-  list.replaceChildren();
+  $("items").replaceChildren();
 
   for (const item of currentItems) {
 
     const button = document.createElement("button");
 
-    button.type = "button";
+    button.className =
+      "item" +
+      (item.id === currentItemId ? " active" : "");
 
     button.textContent =
       (item.published ? "🟢 " : "📝 ") +
       item.name;
 
-    if (item.id === currentItemId) {
-      button.classList.add("selected");
-    }
+    button.onclick = () => openItem(item);
 
-    button.addEventListener("click", () => {
-      openItem(item);
-    });
+    $("items").appendChild(button);
 
-    list.appendChild(button);
   }
 
   message(currentItems.length + " elementer indlæst.");
+
 }
 
-// ======================================
-// OPEN ITEM
-// ======================================
+/* OPEN ITEM */
 
 function openItem(item) {
 
   currentItemId = item.id;
-  $("itemName").value = item.name;
 
-  createFields(currentModule);
+  $("name").value = item.name;
 
-  for (const [key, value] of Object.entries(item.data || {})) {
+  createFields();
 
-    const input = $("field_" + key);
+  document.querySelectorAll("[data-field]")
+    .forEach(input => {
 
-    if (input) {
-      input.value = value;
-    }
-  }
+      const value = item.data?.[input.dataset.field];
 
-  document.querySelectorAll("#itemList button")
-    .forEach(button => {
-      button.classList.remove("selected");
+      if (value !== undefined) {
+        input.value = value;
+      }
+
     });
 
-  message(
-    item.published
-      ? "Udgivet element indlæst."
-      : "Kladde indlæst."
-  );
+  uiElements = Array.isArray(item.data?.elements)
+    ? item.data.elements.map(element => ({ ...element }))
+    : [];
+
+  selectedUI = -1;
+
+  renderUI();
+  updatePreview();
+
+  message("Element indlæst.");
+
 }
 
-// ======================================
-// VALIDATION
-// ======================================
+/* VALIDATION */
 
-function validateData(module, data) {
+function validateData(data) {
 
-  if (module === "events") {
-
-    if (
-      data.startDate &&
-      data.endDate &&
-      new Date(data.endDate) <= new Date(data.startDate)
-    ) {
-      throw new Error(
-        "Slutdatoen skal være efter startdatoen."
-      );
-    }
-
+  if (
+    currentModule === "character" &&
+    data.scale <= 0
+  ) {
+    throw new Error("Character Scale skal være positiv.");
   }
 
-  if (module === "character" && data.scale <= 0) {
-    throw new Error("Character Scale skal være over 0.");
-  }
-
-  if (module === "ai") {
-
-    if (data.difficulty < 0 || data.difficulty > 10) {
-      throw new Error(
-        "AI Difficulty skal være mellem 0 og 10."
-      );
-    }
-
-  }
-
-  if (module === "game" && data.gravity < 0) {
+  if (
+    currentModule === "game" &&
+    data.gravity < 0
+  ) {
     throw new Error("Gravity må ikke være negativ.");
   }
 
+  if (
+    currentModule === "ai" &&
+    (data.difficulty < 0 || data.difficulty > 10)
+  ) {
+    throw new Error("Difficulty skal være mellem 0 og 10.");
+  }
+
+  if (
+    currentModule === "events" &&
+    data.startDate &&
+    data.endDate &&
+    new Date(data.endDate) <= new Date(data.startDate)
+  ) {
+    throw new Error("Slutdatoen skal være senere.");
+  }
+
 }
 
-// ======================================
-// SAVE AND PUBLISH
-// ======================================
+/* SAVE AND PUBLISH */
 
-async function saveItem(publish = false) {
+async function saveItem(published = false) {
 
-  if (!authorized || !supabase || !currentModule || busy) {
+  if (
+    busy ||
+    !authorized ||
+    !currentModule
+  ) {
     return;
   }
 
-  const name = $("itemName").value.trim();
+  const name = $("name").value.trim();
 
   if (!name) {
-    message("Indtast et navn.");
+    message("Indtast navn.");
     return;
   }
 
   let formData;
 
   try {
+
     formData = readForm();
-    validateData(currentModule, formData);
+    validateData(formData);
+
   } catch (error) {
+
     message(error.message);
     return;
+
   }
 
   busy = true;
-
-  $("saveItem").disabled = true;
-  $("publishItem").disabled = true;
-
-  message("Gemmer...");
 
   try {
 
     const { data: authData, error: authError } =
       await supabase.auth.getUser();
 
-    if (authError || !authData.user) {
-      throw new Error("Din login-session er udløbet.");
-    }
-
-    if (!await verifyAdmin(authData.user)) {
-      throw new Error("Administratoradgang mangler.");
+    if (authError || !await verifyAdmin(authData.user)) {
+      throw new Error("Admin-session udløbet.");
     }
 
     const payload = {
       name,
       module: currentModule,
       data: formData,
-      published: publish,
+      published,
       updated_at: new Date().toISOString()
     };
 
@@ -1167,9 +1399,9 @@ async function saveItem(publish = false) {
     await loadItems();
 
     message(
-      publish
-        ? "🚀 Udgivet i Supabase!"
-        : "💾 Kladde gemt!"
+      published
+        ? "Udgivet i Supabase!"
+        : "Kladde gemt!"
     );
 
   } catch (error) {
@@ -1180,32 +1412,27 @@ async function saveItem(publish = false) {
   } finally {
 
     busy = false;
-    $("saveItem").disabled = false;
-    $("publishItem").disabled = false;
 
   }
+
 }
 
-// ======================================
-// DELETE
-// ======================================
+$("save").onclick = () => saveItem(false);
+$("publish").onclick = () => saveItem(true);
 
-async function deleteItem() {
+/* DELETE */
+
+$("delete").onclick = async () => {
 
   if (
-    !authorized ||
     !currentItemId ||
-    busy
+    busy ||
+    !confirm("Slet permanent?")
   ) {
     return;
   }
 
-  if (!confirm("Vil du slette dette element permanent?")) {
-    return;
-  }
-
   busy = true;
-  $("deleteItem").disabled = true;
 
   try {
 
@@ -1217,48 +1444,53 @@ async function deleteItem() {
     if (error) throw error;
 
     newItem();
+
     await loadItems();
 
-    message("Element slettet.");
+    message("Slettet.");
 
   } catch (error) {
 
-    message("Delete-fejl: " + error.message);
+    message(error.message);
 
   } finally {
 
     busy = false;
-    $("deleteItem").disabled = false;
 
   }
+
+};
+
+/* START */
+
+async function start() {
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.getUser();
+
+    if (!error && await verifyAdmin(data.user)) {
+
+      authorized = true;
+      showDashboard();
+
+    } else {
+
+      showLogin();
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+    showLogin("Kunne ikke kontrollere login.");
+
+  }
+
 }
 
-// ======================================
-// BUTTONS
-// ======================================
-
-$("newItem").addEventListener("click", newItem);
-
-$("saveItem").addEventListener(
-  "click",
-  () => saveItem(false)
-);
-
-$("publishItem").addEventListener(
-  "click",
-  () => saveItem(true)
-);
-
-$("deleteItem").addEventListener(
-  "click",
-  deleteItem
-);
-
-// ======================================
-// START
-// ======================================
-
-checkSession();
+start();
 
 </script>
 
