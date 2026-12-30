@@ -10,7 +10,7 @@
   content="width=device-width, initial-scale=1.0"
 >
 
-<title>The Ride Studio v3.2.1 | Map Editor</title>
+<title>The Ride Studio v4.0 | Map Editor</title>
 
 <style>
 
@@ -22,8 +22,8 @@
 
 :root {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8eef8;
-  background: #0d111a;
+  color: #eaf3ff;
+  background: #0b1220;
   color-scheme: dark;
 }
 
@@ -52,23 +52,22 @@ select {
 }
 
 button {
-  background: #2b394d;
-  color: #e8eef8;
-  border: 1px solid #45556b;
-  border-radius: 7px;
-  padding: 8px 11px;
-  font-size: 12px;
+  background: #273b55;
+  color: #eaf3ff;
+  border: 1px solid #4b607b;
+  border-radius: 6px;
+  padding: 8px;
   cursor: pointer;
   transition: background 0.15s;
 }
 
 button:hover {
-  background: #405675;
+  background: #355578;
 }
 
 button.active {
-  background: #087ec4;
-  border-color: #26b5ff;
+  background: #0079bd;
+  border-color: #59c7ff;
 }
 
 button:disabled {
@@ -79,71 +78,26 @@ button:disabled {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #26b5ff;
+  outline: 2px solid #5ad0ff;
   outline-offset: 2px;
-}
-
-/* SECURITY SCREEN */
-
-#securityScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #080d18;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.securityBox {
-  width: 100%;
-  max-width: 440px;
-  background: #172438;
-  border: 1px solid #365372;
-  border-radius: 20px;
-  padding: 35px;
-  text-align: center;
-}
-
-.securityBox h1 {
-  color: #66d3ff;
-}
-
-#securityMessage {
-  color: #aabdd4;
-  line-height: 1.6;
 }
 
 /* HEADER */
 
 header {
-  flex: 0 0 auto;
-  background: #1d2939;
-  border-bottom: 1px solid #35475c;
   display: flex;
-  align-items: center;
   gap: 6px;
-  padding: 9px 12px;
+  align-items: center;
   flex-wrap: wrap;
+  padding: 8px;
+  background: #18283c;
+  border-bottom: 1px solid #43546c;
 }
 
-.brand {
-  font-size: 16px;
-  font-weight: 800;
-  color: #66d3ff;
-  white-space: nowrap;
+header strong {
+  color: #69d5ff;
   margin-right: auto;
-}
-
-header button {
-  font-size: 11px;
-  padding: 7px 10px;
-}
-
-#dashboardButton {
-  background: #087ec4;
-  border-color: #26b5ff;
+  font-size: 16px;
 }
 
 /* MAIN LAYOUT */
@@ -151,36 +105,36 @@ header button {
 .layout {
   display: grid;
   grid-template-columns:
-    220px
+    215px
     minmax(0, 1fr)
-    250px;
+    255px;
 
-  flex: 1 1 auto;
+  flex: 1;
   min-height: 0;
   min-width: 0;
-  overflow: hidden;
 }
 
 /* SIDEBARS */
 
 aside {
-  background: #1b2533;
+  background: #1a293d;
+  padding: 12px;
   overflow-x: hidden;
   overflow-y: auto;
   min-width: 0;
-  min-height: 0;
-  padding: 12px;
-  border-right: 1px solid #344457;
 }
 
 aside:last-child {
-  border-right: 0;
-  border-left: 1px solid #344457;
+  border-left: 1px solid #455b75;
+}
+
+aside:first-child {
+  border-right: 1px solid #455b75;
 }
 
 h3 {
   color: #8edcff;
-  margin: 15px 0 10px;
+  margin: 15px 0 8px;
   font-size: 15px;
 }
 
@@ -188,15 +142,12 @@ h3 {
 
 .group {
   display: grid;
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
 }
 
 .group button {
-  font-size: 12px;
-  min-height: 38px;
-  padding: 7px 5px;
+  min-height: 35px;
   overflow-wrap: anywhere;
 }
 
@@ -204,25 +155,24 @@ h3 {
 
 label {
   display: block;
-  color: #bdcde0;
+  margin: 10px 0;
+  color: #b9d0e7;
   font-size: 12px;
-  margin: 11px 0;
 }
 
 input,
 select {
   width: 100%;
-  margin-top: 5px;
-  padding: 8px;
-  background: #101925;
-  color: white;
-  border: 1px solid #53677e;
+  padding: 7px;
+  margin-top: 4px;
   border-radius: 5px;
+  background: #101c2d;
+  border: 1px solid #536d8c;
+  color: white;
 }
 
 input[type="checkbox"] {
   width: auto;
-  margin: 0 7px 0 0;
 }
 
 input[type="color"] {
@@ -241,8 +191,6 @@ input[type="range"] {
   position: relative;
   min-width: 0;
   min-height: 0;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
   background: #111824;
 }
@@ -256,24 +204,14 @@ input[type="range"] {
 
 #hint {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  max-width: calc(100% - 28px);
-  background: rgba(16, 25, 37, 0.9);
-  padding: 10px 12px;
-  border-radius: 7px;
+  bottom: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  background: rgba(20, 36, 59, 0.9);
+  padding: 9px;
+  border-radius: 6px;
   pointer-events: none;
   font-size: 12px;
-}
-
-/* STATUS */
-
-#status {
-  color: #80e6a6;
-  font-size: 12px;
-  line-height: 1.5;
-  min-height: 35px;
-  overflow-wrap: anywhere;
 }
 
 /* EXPLORER */
@@ -287,7 +225,6 @@ input[type="range"] {
 
 #explorer button {
   text-align: left;
-  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -297,23 +234,60 @@ input[type="range"] {
   display: grid;
   grid-template-columns:
     repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
 }
 
 #properties h4 {
   grid-column: 1 / -1;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: #8edcff;
 }
 
 #properties label {
-  margin: 0;
   min-width: 0;
+  margin: 0;
 }
 
 #properties input {
   min-width: 0;
 }
+
+/* STATUS */
+
+#status {
+  color: #9ee4b5;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* SECURITY */
+
+#securityScreen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a1220;
+  z-index: 99;
+  padding: 20px;
+}
+
+#securityScreen > div {
+  width: 100%;
+  max-width: 420px;
+  background: #1b2b43;
+  border: 1px solid #416082;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+#securityMessage {
+  color: #b9d0e7;
+  line-height: 1.6;
+}
+
+/* FILE INPUT */
 
 #file {
   display: none;
@@ -321,40 +295,35 @@ input[type="range"] {
 
 /* RESPONSIVE */
 
-@media (max-width: 900px) {
+@media (max-width: 850px) {
 
   .layout {
     grid-template-columns:
-      165px
+      160px
       minmax(0, 1fr);
   }
 
   aside:last-child {
     grid-column: 1 / -1;
-    max-height: 200px;
+    max-height: 180px;
   }
 
 }
 
-@media (max-width: 550px) {
-
-  .brand {
-    width: 100%;
-  }
-
-  header button {
-    font-size: 10px;
-    padding: 5px 7px;
-  }
+@media (max-width: 500px) {
 
   .layout {
     grid-template-columns:
-      130px
+      115px
       minmax(0, 1fr);
   }
 
   .group {
     grid-template-columns: 1fr;
+  }
+
+  header button {
+    padding: 5px;
   }
 
 }
@@ -380,38 +349,38 @@ input[type="range"] {
 
 <div id="securityScreen">
 
-  <div class="securityBox">
+  <div>
 
     <h1>🛷 THE RIDE STUDIO</h1>
 
-    <h2>🔐 Administrator Verification</h2>
+    <h2>Administrator Verification</h2>
 
     <p id="securityMessage" aria-live="polite">
-      Kontrollerer din Supabase-session...
+      Kontrollerer Supabase-session...
     </p>
 
     <button id="returnToLogin" type="button">
-      🏠 Tilbage til login
+      Tilbage til login
     </button>
 
   </div>
 
 </div>
 
-<!-- EDITOR APPLICATION -->
+<!-- EDITOR HEADER -->
 
 <header id="editorHeader" hidden>
 
-  <div class="brand">
-    🛷 THE RIDE STUDIO v3.2.1
-  </div>
+  <strong>
+    🛷 THE RIDE STUDIO v4.0
+  </strong>
 
   <button id="dashboardButton" type="button">
-    🏠 Dashboard
+    Dashboard
   </button>
 
   <button id="spectate" type="button">
-    👁 Spectate
+    Spectate
   </button>
 
   <button id="move" type="button" class="active">
@@ -423,7 +392,7 @@ input[type="range"] {
   </button>
 
   <button id="scale" type="button">
-    Scale
+    Scale 6 Faces
   </button>
 
   <button id="undo" type="button">
@@ -466,12 +435,11 @@ input[type="range"] {
     id="file"
     type="file"
     accept=".json,application/json"
-    hidden
   >
 
 </header>
 
-<!-- MAIN STUDIO -->
+<!-- MAIN EDITOR -->
 
 <div class="layout" id="editorLayout" hidden>
 
@@ -554,7 +522,8 @@ input[type="range"] {
       <button
         id="terrainOff"
         type="button"
-        class="active">
+        class="active"
+      >
         Select
       </button>
 
@@ -635,9 +604,9 @@ input[type="range"] {
 
     </label>
 
-    <!-- TOOLS -->
+    <!-- SNAP SETTINGS -->
 
-    <h3>⚙ Tools</h3>
+    <h3>📐 Snap Settings</h3>
 
     <label for="snapGrid">
 
@@ -646,9 +615,38 @@ input[type="range"] {
         type="checkbox"
       >
 
-      Snap to Grid
+      Enable Snap
 
     </label>
+
+    <label for="snapStep">
+      Snap Step
+
+      <select id="snapStep">
+
+        <option value="0.1">
+          0.1 Stud
+        </option>
+
+        <option value="0.25" selected>
+          0.25 Stud
+        </option>
+
+        <option value="0.5">
+          0.5 Stud
+        </option>
+
+        <option value="1">
+          1 Stud
+        </option>
+
+      </select>
+
+    </label>
+
+    <!-- CAMERA -->
+
+    <h3>🎥 Camera</h3>
 
     <div class="group">
 
@@ -661,7 +659,7 @@ input[type="range"] {
       </button>
 
       <button id="resetCamera" type="button">
-        🎥 Reset Camera
+        Reset
       </button>
 
     </div>
@@ -672,17 +670,18 @@ input[type="range"] {
 
     <p style="font-size:12px;line-height:1.8">
 
-      Venstre mus: Vælg / Byg<br>
-      Højre mus: Drej kamera<br>
-      Scroll: Zoom<br>
       W: Move<br>
       E: Rotate<br>
       R: Scale<br>
       Delete: Slet objekt<br>
       Ctrl+Z: Undo<br>
-      Ctrl+Y: Redo
+      Ctrl+Y: Redo<br>
+      Højre mus: Drej kamera<br>
+      Scroll: Zoom
 
     </p>
+
+    <!-- STATUS -->
 
     <h3>📡 Studio Status</h3>
 
@@ -697,8 +696,8 @@ input[type="range"] {
   <section id="viewport">
 
     <div id="hint">
-      Vælg et objekt fra Toolbox,
-      eller brug Terrain Editor.
+      Vælg et objekt, tryk R, og træk i et af
+      de seks farvede scaling-håndtag.
     </div>
 
   </section>
@@ -714,7 +713,7 @@ input[type="range"] {
     <h3>⚙ Properties</h3>
 
     <label for="objectName">
-      Navn
+      Object Name
 
       <input
         id="objectName"
@@ -733,9 +732,8 @@ input[type="range"] {
 
 <script type="module">
 
-import {
-  createClient
-} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 /*
 ====================================
@@ -746,63 +744,45 @@ SUPABASE CONFIGURATION
 const SUPABASE_URL =
   "https://kahconjxekarnpdzoyue.supabase.co";
 
-/*
-INDSÆT DIN PUBLISHABLE KEY HER
-*/
-
 const SUPABASE_KEY =
   "sb_publishable_54TIm_cyVefZVKDiq77c_g_95HWGf4_";
-
-/*
-ADMIN EMAIL
-*/
 
 const ADMIN_EMAIL =
   "vald3713@billundskoler.dk";
 
 /*
 ====================================
-INITIALIZE SUPABASE
+INITIALIZE
 ====================================
 */
 
 const $ = id => document.getElementById(id);
 
-const securityMessage =
-  $("securityMessage");
+$("returnToLogin").onclick = () => {
+  window.location.href = "./";
+};
 
-$("returnToLogin").addEventListener(
-  "click",
-  () => {
-    window.location.href = "./";
-  }
-);
+$("dashboardButton").onclick = () => {
+  window.location.href = "./";
+};
 
 function showError(message) {
 
-  securityMessage.textContent = message;
+  $("securityMessage").textContent = message;
 
   $("securityScreen").hidden = false;
-
   $("editorHeader").hidden = true;
   $("editorLayout").hidden = true;
 
 }
 
+/*
+====================================
+START STUDIO
+====================================
+*/
+
 async function startStudio() {
-
-  if (
-    !SUPABASE_KEY ||
-    SUPABASE_KEY.includes("YOUR_")
-  ) {
-
-    showError(
-      "Supabase mangler konfiguration. " +
-      "Indsæt din Publishable Key i editor.html."
-    );
-
-    return;
-  }
 
   try {
 
@@ -815,19 +795,15 @@ async function startStudio() {
     CHECK AUTHENTICATED USER
     */
 
-    const {
-      data,
-      error
-    } = await client.auth.getUser();
+    const { data, error } =
+      await client.auth.getUser();
 
     if (error || !data.user) {
 
-      showError(
-        "Du er ikke logget ind. " +
-        "Gå tilbage til login."
+      throw new Error(
+        "Du er ikke logget ind."
       );
 
-      return;
     }
 
     const user = data.user;
@@ -841,16 +817,14 @@ async function startStudio() {
       ADMIN_EMAIL.toLowerCase()
     ) {
 
-      showError(
-        "Adgang nægtet. " +
-        "Denne konto er ikke administrator."
+      throw new Error(
+        "Denne konto har ikke administratoradgang."
       );
 
-      return;
     }
 
     /*
-    VERIFY ADMIN IN DATABASE
+    VERIFY ADMIN IN SUPABASE
     */
 
     const {
@@ -868,42 +842,35 @@ async function startStudio() {
       admin.user_id !== user.id
     ) {
 
-      showError(
-        "Administratoradgang kunne ikke bekræftes. " +
-        "Kontrollér studio_admins i Supabase."
+      throw new Error(
+        "Administrator kunne ikke bekræftes."
       );
 
-      return;
     }
 
     /*
-    MAKE SUPABASE AVAILABLE TO
-    THE EXISTING STUDIO.JS
+    SHARE SUPABASE WITH STUDIO.JS
     */
 
     window.supabase = client;
     window.studioUser = user;
 
     /*
-    OPEN THE EDITOR
+    OPEN EDITOR
     */
 
     $("securityScreen").hidden = true;
     $("editorHeader").hidden = false;
     $("editorLayout").hidden = false;
 
-    securityMessage.textContent =
-      "Administrator godkendt.";
-
     /*
-    LOAD THE EXISTING 3D ENGINE
-    ONLY AFTER AUTHORIZATION
+    LOAD 3D ENGINE
     */
 
     await import("./studio.js");
 
     console.log(
-      "The Ride Studio v3.2.1 loaded."
+      "The Ride Studio v4.0 loaded."
     );
 
   } catch (error) {
