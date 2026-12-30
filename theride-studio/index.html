@@ -3,18 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ride Studio v3.2.1</title>
+<title>The Ride Studio v3.2.3</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  color-scheme: dark;
+  --bg: #080d18;
+  --panel: #15243a;
+  --panel2: #1c304a;
+  --border: #344c68;
+  --blue: #51c5ff;
+  --text: #edf5ff;
+  --muted: #aabbd0;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-:root {
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #eaf2ff;
-  background: #080d18;
-  color-scheme: dark;
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -22,52 +27,103 @@ body {
   min-height: 100vh;
   background:
     radial-gradient(circle at top right, #18365b, transparent 55%),
-    #080d18;
+    var(--bg);
+  color: var(--text);
 }
 
 [hidden] {
   display: none !important;
 }
 
-button, input {
+button, input, textarea, select {
   font: inherit;
 }
 
 button {
-  cursor: pointer;
-  border: 1px solid #345575;
+  background: #24486d;
+  border: 1px solid #426c92;
   border-radius: 10px;
-  background: #173454;
   color: white;
-  padding: 12px 18px;
+  padding: 11px 15px;
+  cursor: pointer;
 }
 
 button:hover {
-  background: #24517e;
+  background: #32618d;
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: .45;
   cursor: not-allowed;
 }
 
-input {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+input, textarea, select {
   width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  border-radius: 9px;
+  padding: 11px;
   background: #0d192b;
   border: 1px solid #405675;
+  border-radius: 8px;
   color: white;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid #5bc5ff;
-  outline-offset: 3px;
+textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
-/* LOGIN */
+label {
+  display: block;
+  margin: 14px 0;
+  color: var(--muted);
+}
+
+label input,
+label textarea {
+  margin-top: 7px;
+}
+
+h1 {
+  color: var(--blue);
+}
+
+h2 {
+  font-size: 20px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.primary {
+  background: #087ec4;
+  border-color: #27b7ff;
+}
+
+.danger {
+  background: #843040;
+}
+
+.success {
+  background: #176e49;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
 
 #loginScreen {
   min-height: 100vh;
@@ -79,150 +135,152 @@ input:focus-visible {
 .loginBox {
   width: 100%;
   max-width: 420px;
-  background: #142238;
-  border: 1px solid #365372;
-  border-radius: 22px;
-  padding: 35px;
-  box-shadow: 0 20px 60px #0006;
 }
 
-.logo {
+.loginLogo {
   font-size: 55px;
   text-align: center;
 }
 
-.loginBox h1 {
+.loginBox h1,
+.loginBox .muted {
   text-align: center;
-  color: #62c6ff;
-}
-
-.subtitle {
-  text-align: center;
-  color: #9fb5ce;
-}
-
-label {
-  display: block;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-.primary {
-  background: #078bd8;
-  border-color: #27b7ff;
 }
 
 .full {
   width: 100%;
-  margin-top: 25px;
 }
 
 #loginMessage {
-  color: #ffaaaa;
-  font-size: 13px;
+  min-height: 25px;
+  color: #ffb4b4;
   text-align: center;
-  min-height: 20px;
-}
-
-/* DASHBOARD */
-
-#dashboard {
-  min-height: 100vh;
+  font-size: 13px;
 }
 
 header {
+  background: #142238;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding: 18px 25px;
-  background: #142238;
-  border-bottom: 1px solid #314760;
+  flex-wrap: wrap;
 }
 
 .brand {
+  color: var(--blue);
   font-size: 20px;
-  font-weight: bold;
-  color: #69cbff;
+  font-weight: 800;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .adminBadge {
-  background: #284e36;
-  color: #8affb0;
-  padding: 7px 12px;
+  background: #214b37;
+  color: #91ffba;
   border-radius: 20px;
+  padding: 8px 12px;
   font-size: 12px;
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
-  padding: 30px 20px;
-}
-
-h1 {
-  color: #72ccff;
-}
-
-.description {
-  color: #aabbd0;
+  padding: 25px 18px;
 }
 
 .cards {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(230px, 1fr));
-  gap: 18px;
-  margin-top: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 25px;
 }
 
 .card {
-  background: #15243a;
-  border: 1px solid #344c68;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 24px;
-  transition: transform .2s, border-color .2s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #39baff;
+  padding: 22px;
 }
 
 .cardIcon {
   font-size: 38px;
 }
 
-.card h2 {
-  font-size: 19px;
-  margin-bottom: 8px;
-}
-
 .card p {
-  color: #aabbd0;
-  font-size: 13px;
-  min-height: 55px;
-  line-height: 1.6;
+  color: var(--muted);
+  min-height: 65px;
+  font-size: 14px;
 }
 
 .card button {
   width: 100%;
 }
 
+.moduleHeader {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 18px;
+}
+
+#itemList {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#itemList button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#itemList button.selected {
+  border-color: var(--blue);
+  background: #075a91;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+#moduleStatus,
+#dashboardStatus {
+  color: #a5d9ff;
+  overflow-wrap: anywhere;
+}
+
 footer {
   text-align: center;
-  padding: 30px;
-  color: #8299b4;
+  color: #849ab5;
+  padding: 25px;
   font-size: 12px;
 }
 
-@media(max-width:600px) {
-  header {
-    flex-wrap: wrap;
+@media(max-width: 700px) {
+  .moduleGrid {
+    grid-template-columns: 1fr;
   }
 
-  .loginBox {
-    padding: 24px;
+  .panel {
+    padding: 17px;
   }
 }
 </style>
@@ -230,47 +288,43 @@ footer {
 
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 
 <section id="loginScreen">
 
-  <form id="loginForm" class="loginBox">
+  <form id="loginForm" class="panel loginBox">
 
-    <div class="logo">🛷</div>
+    <div class="loginLogo">🛷</div>
 
     <h1>THE RIDE STUDIO</h1>
 
-    <p class="subtitle">
+    <p class="muted">
       Administrator Control Center<br>
-      Version 3.2.1
+      Version 3.2.3
     </p>
 
-    <label for="email">
+    <label>
       Administrator Email
+      <input
+        id="email"
+        type="email"
+        autocomplete="username"
+        required>
     </label>
 
-    <input
-      id="email"
-      type="email"
-      autocomplete="username"
-      required
-    >
-
-    <label for="password">
+    <label>
       Password
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required>
     </label>
-
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      required
-    >
 
     <button
       id="loginButton"
-      type="submit"
-      class="primary full">
+      class="primary full"
+      type="submit">
       🔐 Login
     </button>
 
@@ -280,9 +334,9 @@ footer {
 
 </section>
 
-<!-- DASHBOARD -->
+<!-- APPLICATION -->
 
-<section id="dashboard" hidden>
+<div id="application" hidden>
 
   <header>
 
@@ -290,22 +344,32 @@ footer {
       🛷 THE RIDE STUDIO
     </div>
 
-    <span class="adminBadge">
-      👑 ADMINISTRATOR
-    </span>
+    <div class="headerActions">
 
-    <button id="logout">
-      🚪 Logout
-    </button>
+      <span class="adminBadge">
+        👑 ADMINISTRATOR
+      </span>
+
+      <button id="homeButton" type="button">
+        🏠 Dashboard
+      </button>
+
+      <button id="logoutButton" type="button">
+        🚪 Logout
+      </button>
+
+    </div>
 
   </header>
 
-  <main>
+  <!-- DASHBOARD -->
+
+  <main id="dashboard">
 
     <h1>Welcome back, Valdemar! 👑</h1>
 
-    <p class="description">
-      Administrer The Ride fra dit eget kontrolcenter.
+    <p class="muted">
+      Administrer The Ride fra dit kontrolcenter.
     </p>
 
     <div class="cards">
@@ -313,7 +377,7 @@ footer {
       <article class="card">
         <div class="cardIcon">🏔️</div>
         <h2>Map Editor</h2>
-        <p>Opret og rediger 3D-baner, terræn og objekter.</p>
+        <p>Byg og rediger 3D-baner, terræn og objekter.</p>
         <button data-page="editor.html">
           Open Editor
         </button>
@@ -322,142 +386,282 @@ footer {
       <article class="card">
         <div class="cardIcon">🛷</div>
         <h2>Sled Editor</h2>
-        <p>Rediger kælke, modeller, farver og egenskaber.</p>
-        <button data-module="sled">
-          Open Editor
-        </button>
+        <p>Administrer kælkenes egenskaber og farver.</p>
+        <button data-module="sled">Open Editor</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">🧍</div>
         <h2>Character Editor</h2>
-        <p>Rediger spilfigurer og deres udseende.</p>
-        <button data-module="character">
-          Open Editor
-        </button>
+        <p>Administrer figurer og deres egenskaber.</p>
+        <button data-module="character">Open Editor</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">🎉</div>
         <h2>Event Manager</h2>
-        <p>Opret events med datoer, belønninger og baner.</p>
-        <button data-module="events">
-          Manage Events
-        </button>
+        <p>Opret events med datoer og belønninger.</p>
+        <button data-module="events">Manage Events</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">🤖</div>
         <h2>AI Editor</h2>
-        <p>Administrer bots, hastighed og sværhedsgrad.</p>
-        <button data-module="ai">
-          Open Editor
-        </button>
+        <p>Rediger bots og deres sværhedsgrad.</p>
+        <button data-module="ai">Open Editor</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">🎮</div>
         <h2>Game Settings</h2>
-        <p>Juster spillets fysik, shop og indstillinger.</p>
-        <button data-module="game">
-          Open Settings
-        </button>
+        <p>Administrer spillets fysik og økonomi.</p>
+        <button data-module="game">Open Settings</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">👥</div>
         <h2>Player Manager</h2>
-        <p>Administrer spillere og spillerdata.</p>
-        <button data-module="players">
-          Manage Players
-        </button>
+        <p>Gem administrative spillernoter og forslag.</p>
+        <button data-module="players">Manage Players</button>
       </article>
 
       <article class="card">
         <div class="cardIcon">📦</div>
         <h2>Version Manager</h2>
-        <p>Administrer opdateringer og versioner.</p>
-        <button data-module="versions">
-          Manage Versions
-        </button>
+        <p>Opret versionsoplysninger og release notes.</p>
+        <button data-module="versions">Manage Versions</button>
       </article>
 
     </div>
 
-    <p id="dashboardMessage"
-       class="description"
-       aria-live="polite"></p>
+    <p id="dashboardStatus" aria-live="polite"></p>
+
+  </main>
+
+  <!-- MODULE EDITOR -->
+
+  <main id="moduleScreen" hidden>
+
+    <div class="moduleHeader">
+
+      <button id="backButton" type="button">
+        ← Dashboard
+      </button>
+
+      <h1 id="moduleTitle">Editor</h1>
+
+    </div>
+
+    <div class="moduleGrid">
+
+      <section class="panel">
+
+        <h2>📁 Saved Items</h2>
+
+        <button id="newItem" class="primary">
+          + Create New
+        </button>
+
+        <div id="itemList"></div>
+
+      </section>
+
+      <section class="panel">
+
+        <h2>⚙ Properties</h2>
+
+        <label for="itemName">
+          Name
+          <input id="itemName" maxlength="100">
+        </label>
+
+        <div id="moduleFields"></div>
+
+        <div class="actions">
+
+          <button id="saveItem" class="primary">
+            💾 Save Draft
+          </button>
+
+          <button id="publishItem" class="success">
+            🚀 Publish
+          </button>
+
+          <button id="deleteItem" class="danger">
+            🗑 Delete
+          </button>
+
+        </div>
+
+        <p id="moduleStatus" aria-live="polite"></p>
+
+      </section>
+
+    </div>
 
   </main>
 
   <footer>
-    The Ride Studio v3.2.1<br>
+    The Ride Studio v3.2.3<br>
     Developed by jumper101<br>
     All Rights Reserved
   </footer>
 
-</section>
+</div>
 
 <script type="module">
 
-import {
-  createClient
-} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// SUPABASE CONFIGURATION
+// ======================================
+// CONFIGURATION
+// ======================================
 
-const SUPABASE_URL = "https://kahconjxekarnpdzoyue.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_54TIm_cyVefZVKDiq77c_g_95HWGf4_";
+const SUPABASE_URL =
+  "https://kahconjxekarnpdzoyue.supabase.co";
 
-const ADMIN_EMAIL = "vald3713@billundskoler.dk";
+const SUPABASE_KEY =
+  "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const ADMIN_EMAIL =
+  "vald3713@billundskoler.dk";
 
 const $ = id => document.getElementById(id);
 
-let supabase = null;
-let authorized = false;
-
 const configured =
-  SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_") &&
-  !SUPABASE_ANON_KEY.includes("YOUR_");
+  SUPABASE_KEY.length > 20 &&
+  !SUPABASE_KEY.includes("YOUR_");
 
-if (configured) {
-  supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+const supabase = configured
+  ? createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+let authorized = false;
+let currentModule = null;
+let currentItemId = null;
+let currentItems = [];
+let busy = false;
+
+// ======================================
+// MODULE DEFINITIONS
+// ======================================
+
+const MODULES = {
+
+  sled: {
+    title: "🛷 Sled Editor",
+    fields: {
+      speed: ["Top Speed", "number", 80],
+      acceleration: ["Acceleration", "number", 12],
+      handling: ["Handling", "number", 50],
+      braking: ["Braking", "number", 30],
+      color: ["Sled Color", "color", "#ff3030"]
+    }
+  },
+
+  character: {
+    title: "🧍 Character Editor",
+    fields: {
+      color: ["Character Color", "color", "#4287ff"],
+      scale: ["Character Scale", "number", 1],
+      jumpPower: ["Jump Power", "number", 10],
+      animationSpeed: ["Animation Speed", "number", 1]
+    }
+  },
+
+  events: {
+    title: "🎉 Event Manager",
+    fields: {
+      description: ["Description", "textarea", ""],
+      startDate: ["Start Date", "datetime-local", ""],
+      endDate: ["End Date", "datetime-local", ""],
+      reward: ["Reward", "number", 100],
+      multiplier: ["Coin Multiplier", "number", 2]
+    }
+  },
+
+  ai: {
+    title: "🤖 AI Editor",
+    fields: {
+      speed: ["Bot Speed", "number", 70],
+      difficulty: ["Difficulty", "number", 5],
+      reaction: ["Reaction Time", "number", 0.5],
+      aggression: ["Aggression", "number", 50],
+      color: ["Bot Color", "color", "#ff0000"]
+    }
+  },
+
+  game: {
+    title: "🎮 Game Settings",
+    fields: {
+      gravity: ["Gravity", "number", 9.81],
+      friction: ["Friction", "number", 0.3],
+      maxSpeed: ["Maximum Speed", "number", 100],
+      startingCoins: ["Starting Coins", "number", 0],
+      shopMultiplier: ["Shop Price Multiplier", "number", 1]
+    }
+  },
+
+  players: {
+    title: "👥 Player Manager",
+    fields: {
+      playerId: ["Player ID", "text", ""],
+      displayName: ["Display Name", "text", ""],
+      coinAdjustment: ["Proposed Coin Adjustment", "number", 0],
+      note: ["Admin Note", "textarea", ""]
+    }
+  },
+
+  versions: {
+    title: "📦 Version Manager",
+    fields: {
+      version: ["Version Number", "text", "3.2.3"],
+      releaseDate: ["Release Date", "date", ""],
+      notes: ["Release Notes", "textarea", ""],
+      minimumVersion: ["Minimum Supported Version", "text", ""]
+    }
+  }
+
+};
+
+// ======================================
+// STATUS
+// ======================================
+
+function message(text) {
+  $("moduleStatus").textContent = text;
 }
 
-// DISPLAY LOGIN
-
-function showLogin(message = "") {
-
+function showLogin(text = "") {
   authorized = false;
+  currentModule = null;
 
+  $("application").hidden = true;
   $("loginScreen").hidden = false;
-  $("dashboard").hidden = true;
-
   $("password").value = "";
-  $("loginMessage").textContent = message;
-
+  $("loginMessage").textContent = text;
 }
-
-// DISPLAY DASHBOARD
 
 function showDashboard() {
+  if (!authorized) return;
 
-  authorized = true;
+  currentModule = null;
+  currentItemId = null;
 
   $("loginScreen").hidden = true;
+  $("application").hidden = false;
   $("dashboard").hidden = false;
-
+  $("moduleScreen").hidden = true;
 }
 
-// VERIFY ADMINISTRATOR
+// ======================================
+// ADMIN VERIFICATION
+// ======================================
 
 async function verifyAdmin(user) {
 
-  if (!user) return false;
+  if (!user || !supabase) return false;
 
   if (
     user.email?.toLowerCase() !==
@@ -466,8 +670,6 @@ async function verifyAdmin(user) {
     return false;
   }
 
-  // The database must independently enforce admin access.
-
   const { data, error } = await supabase
     .from("studio_admins")
     .select("user_id")
@@ -475,48 +677,52 @@ async function verifyAdmin(user) {
     .maybeSingle();
 
   if (error) {
-    console.error("Admin verification:", error);
+    console.error(error);
     return false;
   }
 
   return data?.user_id === user.id;
-
 }
 
-// CHECK CURRENT SESSION
+// ======================================
+// CHECK SESSION
+// ======================================
 
 async function checkSession() {
 
   if (!supabase) {
-
-    showLogin(
-      "Supabase er ikke konfigureret endnu."
-    );
-
+    showLogin("Indsæt din Supabase Publishable Key.");
     return;
   }
 
-  const { data, error } =
-    await supabase.auth.getUser();
+  try {
 
-  if (error || !data.user) {
-    showLogin();
-    return;
+    const { data, error } =
+      await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      showLogin();
+      return;
+    }
+
+    authorized = await verifyAdmin(data.user);
+
+    if (authorized) {
+      showDashboard();
+    } else {
+      await supabase.auth.signOut();
+      showLogin("Ingen administratoradgang.");
+    }
+
+  } catch (error) {
+    console.error(error);
+    showLogin("Kunne ikke kontrollere login.");
   }
-
-  const isAdmin =
-    await verifyAdmin(data.user);
-
-  if (isAdmin) {
-    showDashboard();
-  } else {
-    await supabase.auth.signOut();
-    showLogin("Ingen administratoradgang.");
-  }
-
 }
 
+// ======================================
 // LOGIN
+// ======================================
 
 $("loginForm").addEventListener(
   "submit",
@@ -525,64 +731,50 @@ $("loginForm").addEventListener(
     event.preventDefault();
 
     if (!supabase) {
-      showLogin(
-        "Indsæt først Supabase URL og publishable key."
-      );
+      showLogin("Supabase er ikke konfigureret.");
       return;
     }
 
-    const email = $("email").value.trim();
-    const password = $("password").value;
+    const button = $("loginButton");
+    button.disabled = true;
 
-    $("loginButton").disabled = true;
     $("loginMessage").textContent = "Logger ind...";
 
     try {
 
       const { data, error } =
         await supabase.auth.signInWithPassword({
-          email,
-          password
+          email: $("email").value.trim(),
+          password: $("password").value
         });
 
       if (error) throw error;
 
-      const isAdmin =
-        await verifyAdmin(data.user);
+      authorized = await verifyAdmin(data.user);
 
-      if (!isAdmin) {
-
+      if (!authorized) {
         await supabase.auth.signOut();
-
-        showLogin(
-          "Adgang nægtet. Kun administratoren kan logge ind."
-        );
-
+        showLogin("Adgang nægtet.");
         return;
       }
 
       showDashboard();
 
     } catch (error) {
-
-      showLogin(
-        "Login mislykkedes. Kontrollér dine oplysninger."
-      );
-
       console.error(error);
-
+      showLogin("Login mislykkedes.");
     } finally {
-
-      $("loginButton").disabled = false;
-
+      button.disabled = false;
     }
 
   }
 );
 
+// ======================================
 // LOGOUT
+// ======================================
 
-$("logout").addEventListener(
+$("logoutButton").addEventListener(
   "click",
   async () => {
 
@@ -595,53 +787,476 @@ $("logout").addEventListener(
   }
 );
 
-// DASHBOARD NAVIGATION
+// ======================================
+// DASHBOARD
+// ======================================
 
-document.querySelectorAll(
-  "[data-page]"
-).forEach(button => {
+$("homeButton").addEventListener(
+  "click",
+  showDashboard
+);
 
-  button.addEventListener("click", () => {
+$("backButton").addEventListener(
+  "click",
+  showDashboard
+);
 
-    if (!authorized) return;
+document.querySelectorAll("[data-page]")
+  .forEach(button => {
 
-    window.location.href = button.dataset.page;
+    button.addEventListener("click", () => {
 
-  });
+      if (!authorized) return;
 
-});
+      const page = button.dataset.page;
 
-// MODULES UNDER DEVELOPMENT
+      if (page === "editor.html") {
+        window.location.href = "./editor.html";
+      }
 
-const moduleNames = {
-  sled: "Sled Editor",
-  character: "Character Editor",
-  events: "Event Manager",
-  ai: "AI Editor",
-  game: "Game Settings",
-  players: "Player Manager",
-  versions: "Version Manager"
-};
-
-document.querySelectorAll(
-  "[data-module]"
-).forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    if (!authorized) return;
-
-    const name =
-      moduleNames[button.dataset.module];
-
-    $("dashboardMessage").textContent =
-      name + " er næste modul, vi bygger.";
+    });
 
   });
 
-});
+// ======================================
+// CREATE MODULE FIELDS
+// ======================================
 
+function createFields(module) {
+
+  const container = $("moduleFields");
+  container.replaceChildren();
+
+  const fields = MODULES[module].fields;
+
+  for (const [key, settings] of Object.entries(fields)) {
+
+    const [title, type, defaultValue] = settings;
+
+    const label = document.createElement("label");
+    label.textContent = title;
+
+    const input = document.createElement(
+      type === "textarea" ? "textarea" : "input"
+    );
+
+    input.id = "field_" + key;
+    input.dataset.field = key;
+
+    if (type !== "textarea") {
+      input.type = type;
+    }
+
+    if (type === "number") {
+      input.step = "any";
+    }
+
+    input.value = defaultValue;
+
+    label.appendChild(input);
+    container.appendChild(label);
+  }
+}
+
+// ======================================
+// NEW ITEM
+// ======================================
+
+function newItem() {
+
+  if (!currentModule) return;
+
+  currentItemId = null;
+  $("itemName").value = "";
+
+  createFields(currentModule);
+
+  document.querySelectorAll("#itemList button")
+    .forEach(button => {
+      button.classList.remove("selected");
+    });
+
+  message("Nyt element klar.");
+}
+
+// ======================================
+// READ FORM
+// ======================================
+
+function readForm() {
+
+  const data = {};
+
+  document.querySelectorAll(
+    "#moduleFields [data-field]"
+  ).forEach(input => {
+
+    const key = input.dataset.field;
+
+    if (input.type === "number") {
+
+      if (input.value.trim() === "") {
+        throw new Error("Udfyld feltet: " + key);
+      }
+
+      const value = Number(input.value);
+
+      if (!Number.isFinite(value)) {
+        throw new Error("Ugyldigt tal: " + key);
+      }
+
+      data[key] = value;
+
+    } else {
+      data[key] = input.value;
+    }
+
+  });
+
+  return data;
+}
+
+// ======================================
+// OPEN MODULE
+// ======================================
+
+async function openModule(module) {
+
+  if (
+    !authorized ||
+    !supabase ||
+    !MODULES[module]
+  ) {
+    return;
+  }
+
+  currentModule = module;
+  currentItemId = null;
+
+  $("moduleTitle").textContent =
+    MODULES[module].title;
+
+  $("dashboard").hidden = true;
+  $("moduleScreen").hidden = false;
+
+  newItem();
+
+  await loadItems();
+}
+
+document.querySelectorAll("[data-module]")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+      openModule(button.dataset.module);
+    });
+
+  });
+
+// ======================================
+// LOAD ITEMS
+// ======================================
+
+async function loadItems() {
+
+  if (!authorized || !currentModule) return;
+
+  const module = currentModule;
+
+  message("Indlæser...");
+
+  const { data, error } = await supabase
+    .from("studio_content")
+    .select("id,name,data,published")
+    .eq("module", module)
+    .order("updated_at", { ascending: false });
+
+  if (module !== currentModule) return;
+
+  if (error) {
+    message("Fejl: " + error.message);
+    return;
+  }
+
+  currentItems = data || [];
+
+  const list = $("itemList");
+  list.replaceChildren();
+
+  for (const item of currentItems) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.textContent =
+      (item.published ? "🟢 " : "📝 ") +
+      item.name;
+
+    if (item.id === currentItemId) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      openItem(item);
+    });
+
+    list.appendChild(button);
+  }
+
+  message(currentItems.length + " elementer indlæst.");
+}
+
+// ======================================
+// OPEN ITEM
+// ======================================
+
+function openItem(item) {
+
+  currentItemId = item.id;
+  $("itemName").value = item.name;
+
+  createFields(currentModule);
+
+  for (const [key, value] of Object.entries(item.data || {})) {
+
+    const input = $("field_" + key);
+
+    if (input) {
+      input.value = value;
+    }
+  }
+
+  document.querySelectorAll("#itemList button")
+    .forEach(button => {
+      button.classList.remove("selected");
+    });
+
+  message(
+    item.published
+      ? "Udgivet element indlæst."
+      : "Kladde indlæst."
+  );
+}
+
+// ======================================
+// VALIDATION
+// ======================================
+
+function validateData(module, data) {
+
+  if (module === "events") {
+
+    if (
+      data.startDate &&
+      data.endDate &&
+      new Date(data.endDate) <= new Date(data.startDate)
+    ) {
+      throw new Error(
+        "Slutdatoen skal være efter startdatoen."
+      );
+    }
+
+  }
+
+  if (module === "character" && data.scale <= 0) {
+    throw new Error("Character Scale skal være over 0.");
+  }
+
+  if (module === "ai") {
+
+    if (data.difficulty < 0 || data.difficulty > 10) {
+      throw new Error(
+        "AI Difficulty skal være mellem 0 og 10."
+      );
+    }
+
+  }
+
+  if (module === "game" && data.gravity < 0) {
+    throw new Error("Gravity må ikke være negativ.");
+  }
+
+}
+
+// ======================================
+// SAVE AND PUBLISH
+// ======================================
+
+async function saveItem(publish = false) {
+
+  if (!authorized || !supabase || !currentModule || busy) {
+    return;
+  }
+
+  const name = $("itemName").value.trim();
+
+  if (!name) {
+    message("Indtast et navn.");
+    return;
+  }
+
+  let formData;
+
+  try {
+    formData = readForm();
+    validateData(currentModule, formData);
+  } catch (error) {
+    message(error.message);
+    return;
+  }
+
+  busy = true;
+
+  $("saveItem").disabled = true;
+  $("publishItem").disabled = true;
+
+  message("Gemmer...");
+
+  try {
+
+    const { data: authData, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("Din login-session er udløbet.");
+    }
+
+    if (!await verifyAdmin(authData.user)) {
+      throw new Error("Administratoradgang mangler.");
+    }
+
+    const payload = {
+      name,
+      module: currentModule,
+      data: formData,
+      published: publish,
+      updated_at: new Date().toISOString()
+    };
+
+    let query;
+
+    if (currentItemId) {
+
+      query = supabase
+        .from("studio_content")
+        .update(payload)
+        .eq("id", currentItemId)
+        .select()
+        .single();
+
+    } else {
+
+      query = supabase
+        .from("studio_content")
+        .insert({
+          ...payload,
+          owner_id: authData.user.id
+        })
+        .select()
+        .single();
+
+    }
+
+    const { data, error } = await query;
+
+    if (error) throw error;
+
+    currentItemId = data.id;
+
+    await loadItems();
+
+    message(
+      publish
+        ? "🚀 Udgivet i Supabase!"
+        : "💾 Kladde gemt!"
+    );
+
+  } catch (error) {
+
+    console.error(error);
+    message("Save-fejl: " + error.message);
+
+  } finally {
+
+    busy = false;
+    $("saveItem").disabled = false;
+    $("publishItem").disabled = false;
+
+  }
+}
+
+// ======================================
+// DELETE
+// ======================================
+
+async function deleteItem() {
+
+  if (
+    !authorized ||
+    !currentItemId ||
+    busy
+  ) {
+    return;
+  }
+
+  if (!confirm("Vil du slette dette element permanent?")) {
+    return;
+  }
+
+  busy = true;
+  $("deleteItem").disabled = true;
+
+  try {
+
+    const { error } = await supabase
+      .from("studio_content")
+      .delete()
+      .eq("id", currentItemId);
+
+    if (error) throw error;
+
+    newItem();
+    await loadItems();
+
+    message("Element slettet.");
+
+  } catch (error) {
+
+    message("Delete-fejl: " + error.message);
+
+  } finally {
+
+    busy = false;
+    $("deleteItem").disabled = false;
+
+  }
+}
+
+// ======================================
+// BUTTONS
+// ======================================
+
+$("newItem").addEventListener("click", newItem);
+
+$("saveItem").addEventListener(
+  "click",
+  () => saveItem(false)
+);
+
+$("publishItem").addEventListener(
+  "click",
+  () => saveItem(true)
+);
+
+$("deleteItem").addEventListener(
+  "click",
+  deleteItem
+);
+
+// ======================================
 // START
+// ======================================
 
 checkSession();
 
