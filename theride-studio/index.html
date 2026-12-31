@@ -2,589 +2,3704 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ride Studio v5.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Ride Studio 6.0 | Creator Edition</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0d1420;color:#e8f1ff;font-family:Segoe UI,Arial,sans-serif}
-button,input,select{font:inherit}
-button{background:#233b55;color:white;border:1px solid #395a78;border-radius:6px;padding:8px;cursor:pointer}
-button:hover{background:#176ba5}
-button.active{background:#087cc5}
-input,select{background:#0e1c2c;color:white;border:1px solid #456078;border-radius:5px;padding:7px;width:100%}
-header{height:55px;background:#18283a;border-bottom:1px solid #38516b;display:flex;align-items:center;gap:10px;padding:10px}
-header strong{color:#53c4ff;font-size:19px}
-header .space{flex:1}
-nav{display:flex;gap:6px;padding:8px;background:#142131;overflow-x:auto}
-nav button{white-space:nowrap}
-.layout{display:grid;grid-template-columns:230px 1fr 260px;height:calc(100vh - 95px)}
-aside{background:#172536;overflow:auto;padding:12px;border-right:1px solid #38516b}
-aside:last-child{border-right:0;border-left:1px solid #38516b}
-h3{font-size:13px;color:#8bcfff;text-transform:uppercase}
-#viewport{width:100%;height:100%;display:block}
-.center{position:relative;min-width:0;background:#0b1725}
-.badge{position:absolute;top:10px;left:10px;background:#14283c;padding:8px;border-radius:6px;pointer-events:none}
-.toolbox{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-.toolbox button{min-height:65px;font-size:12px}
-.toolbox span{display:block;font-size:24px}
-.item{display:block;width:100%;text-align:left;margin:4px 0}
-.item.selected{background:#086ba9}
-.field{margin:10px 0}
-.field label{display:block;color:#9bb4ce;font-size:12px;margin-bottom:5px}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.row input{min-width:0}
-#status{position:absolute;bottom:10px;left:10px;background:#14283c;padding:8px;border-radius:6px;font-size:12px}
-@media(max-width:700px){
-.layout{display:flex;flex-direction:column;height:auto}
-.center{height:400px;order:0}
-aside{order:1}
+/* ==========================================================
+   THE RIDE STUDIO 6.0
+   CREATOR EDITION
+   DEVELOPED BY JUMPER101
+   ========================================================== */
+
+:root {
+    --background: #0b1018;
+    --surface: #141d29;
+    --surface-light: #1b2939;
+    --surface-hover: #263b51;
+    --border: #304357;
+    --primary: #168ce3;
+    --primary-hover: #35b2ff;
+    --text: #edf5ff;
+    --muted: #91a6bc;
+    --success: #35d991;
+    --warning: #ffbc4c;
+    --danger: #f06464;
+    --radius: 7px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+button:hover {
+    background: var(--surface-hover);
+}
+
+button.active {
+    background: var(--primary);
+    border-color: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+    background: #0e1927;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 5px;
+    padding: 8px;
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 1px solid var(--primary-hover);
+}
+
+input[type="color"] {
+    height: 35px;
+    padding: 2px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* APPLICATION */
+
+#studio {
+    width: 100%;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 55px 45px minmax(0, 1fr) 28px;
+}
+
+/* HEADER */
+
+#header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--primary-hover);
+}
+
+.version {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.header-spacer {
+    flex: 1;
+}
+
+.project-name {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.primary {
+    background: var(--primary);
+    border-color: var(--primary-hover);
+}
+
+/* TOOLBAR */
+
+#toolbar {
+    background: #101a27;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    overflow-x: auto;
+}
+
+#toolbar button {
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.separator {
+    width: 1px;
+    height: 25px;
+    background: var(--border);
+    flex-shrink: 0;
+    margin: 0 5px;
+}
+
+/* WORKSPACE */
+
+#workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 285px;
+    min-height: 0;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--surface);
+    overflow-y: auto;
+    min-height: 0;
+}
+
+#leftPanel {
+    border-right: 1px solid var(--border);
+}
+
+#rightPanel {
+    border-left: 1px solid var(--border);
+}
+
+.panel-section {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b6cee4;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 12px;
+}
+
+/* TOOLBOX */
+
+.toolbox-search {
+    margin-bottom: 10px;
+}
+
+.toolbox-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.category-button {
+    font-size: 11px;
+    padding: 5px 8px;
+}
+
+.toolbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.toolbox-item {
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 11px;
+}
+
+.toolbox-icon {
+    font-size: 27px;
+}
+
+/* EXPLORER */
+
+.explorer-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.explorer-item:hover {
+    background: var(--surface-hover);
+}
+
+.explorer-item.selected {
+    background: #145b8c;
+}
+
+.explorer-icon {
+    font-size: 15px;
+}
+
+/* VIEWPORT */
+
+#viewportContainer {
+    position: relative;
+    overflow: hidden;
+    background: #101c2a;
+    min-width: 0;
+}
+
+#viewport {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.viewport-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.viewport-badge {
+    background: #111e2de8;
+    border: 1px solid #3a526a;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.viewport-help {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #111e2de8;
+    border: 1px solid #3a526a;
+    padding: 9px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* PROPERTIES */
+
+.property-group {
+    margin-bottom: 16px;
+}
+
+.property-title {
+    font-size: 12px;
+    color: var(--primary-hover);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.property-field {
+    margin-bottom: 10px;
+}
+
+.property-field label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.vector-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.vector-inputs input {
+    min-width: 0;
+}
+
+.property-button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* STATUS BAR */
+
+#statusbar {
+    background: #102034;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* MODAL */
+
+#modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal {
+    background: #192a3d;
+    border: 1px solid #45627c;
+    border-radius: 12px;
+    width: min(650px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    box-shadow: 0 25px 80px #0009;
+}
+
+.modal h2 {
+    margin-top: 0;
+    color: var(--primary-hover);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.notice {
+    background: #102b40;
+    border: 1px solid #376181;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b8d3e8;
+}
+
+#notification {
+    position: fixed;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #153954;
+    border: 1px solid var(--primary-hover);
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 200;
+    box-shadow: 0 10px 30px #0008;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    #workspace {
+        grid-template-columns: 200px minmax(0,1fr) 230px;
+    }
+}
+
+@media(max-width:650px) {
+    html,body {
+        overflow: auto;
+    }
+
+    #studio {
+        height: auto;
+        min-height: 100dvh;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    #header {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    #workspace {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #viewportContainer {
+        height: 420px;
+        order: 0;
+    }
+
+    #leftPanel {
+        order: 1;
+    }
+
+    #rightPanel {
+        order: 2;
+    }
+
+    .toolbox-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<strong>🛷 THE RIDE STUDIO</strong>
-<span>v5.0</span>
-<div class="space"></div>
-<button onclick="saveMap()">💾 Save</button>
-<button onclick="exportMap()">⬇ Export</button>
+<div id="studio">
+
+<!-- ======================================================
+     HEADER
+     ====================================================== -->
+
+<header id="header">
+
+    <div class="logo">
+        🛷 THE RIDE <span>STUDIO</span>
+    </div>
+
+    <span class="version">v6.0 CREATOR</span>
+
+    <div class="header-spacer"></div>
+
+    <span id="projectName" class="project-name">
+        Untitled Project
+    </span>
+
+    <button id="cloudButton">
+        ☁️ Cloud
+    </button>
+
+    <button id="saveButton" class="primary">
+        💾 Save
+    </button>
+
+    <button id="publishButton">
+        🚀 Publish
+    </button>
+
 </header>
 
-<nav>
-<button onclick="newMap()">＋ New</button>
-<button onclick="document.getElementById('file').click()">📂 Import</button>
-<button onclick="undo()">↶ Undo</button>
-<button onclick="duplicate()">⧉ Duplicate</button>
-<button onclick="removeSelected()">🗑 Delete</button>
-<button onclick="setMode('translate')" class="active" id="moveBtn">↔ Move</button>
-<button onclick="setMode('rotate')" id="rotateBtn">⟳ Rotate</button>
-<button onclick="setMode('scale')" id="scaleBtn">⤢ Scale</button>
-<button onclick="focusObject()">◎ Focus</button>
+<!-- ======================================================
+     TOOLBAR
+     ====================================================== -->
+
+<nav id="toolbar">
+
+    <button id="newButton">＋ New</button>
+    <button id="openButton">📂 Open</button>
+    <button id="importButton">⬆ Import</button>
+    <button id="exportButton">⬇ Export</button>
+
+    <div class="separator"></div>
+
+    <button id="undoButton">↶ Undo</button>
+    <button id="redoButton">↷ Redo</button>
+
+    <div class="separator"></div>
+
+    <button id="moveButton" class="active">
+        ↔ Move
+    </button>
+
+    <button id="rotateButton">
+        ⟳ Rotate
+    </button>
+
+    <button id="scaleButton">
+        ⤢ Scale
+    </button>
+
+    <div class="separator"></div>
+
+    <button id="duplicateButton">
+        ⧉ Duplicate
+    </button>
+
+    <button id="deleteButton">
+        🗑 Delete
+    </button>
+
+    <button id="focusButton">
+        ◎ Focus
+    </button>
+
+    <div class="separator"></div>
+
+    <button id="gridButton" class="active">
+        ▦ Grid
+    </button>
+
+    <button id="snapButton">
+        🧲 Snap
+    </button>
+
+    <button id="testButton">
+        ▶ Preview
+    </button>
+
 </nav>
 
-<div class="layout">
+<!-- ======================================================
+     MAIN WORKSPACE
+     ====================================================== -->
 
-<aside>
-<h3>🧰 Toolbox</h3>
-<input id="search" placeholder="Search objects..." oninput="renderToolbox()">
-<div class="toolbox" id="toolbox" style="margin-top:12px"></div>
+<div id="workspace">
 
-<h3>🗂 Explorer</h3>
-<div id="explorer"></div>
+<!-- LEFT PANEL -->
 
-<h3>🗺 Saved Maps</h3>
-<div id="maps"></div>
+<aside id="leftPanel" class="panel">
 
-<h3>🎮 Studio Modules</h3>
-<div id="modules"></div>
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🧰 Toolbox
+        </div>
+
+        <input
+            id="toolboxSearch"
+            class="toolbox-search"
+            placeholder="Search toolbox..."
+        >
+
+        <div
+            id="toolboxCategories"
+            class="toolbox-categories">
+        </div>
+
+        <div
+            id="toolboxGrid"
+            class="toolbox-grid">
+        </div>
+
+    </section>
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🗂 Explorer
+        </div>
+
+        <div id="explorerList"></div>
+
+    </section>
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🗺 Projects
+        </div>
+
+        <div id="projectList"></div>
+
+    </section>
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🎮 Studio Modules
+        </div>
+
+        <div id="moduleList"></div>
+
+    </section>
+
 </aside>
 
-<div class="center">
-<canvas id="viewport"></canvas>
-<div class="badge">🌎 3D Workspace</div>
-<div id="status">Ready</div>
-</div>
+<!-- 3D VIEWPORT -->
 
-<aside>
-<h3>🛠 Properties</h3>
-<div id="properties">Select an object.</div>
+<main id="viewportContainer">
 
-<h3>🌍 World Settings</h3>
-<div class="field">
-<label>Map Name</label>
-<input id="mapName" value="New Map">
-</div>
-<div class="field">
-<label>Sky Color</label>
-<input id="skyColor" type="color" value="#87bfff">
-</div>
-<button onclick="applyWorld()">Apply World Settings</button>
+    <canvas id="viewport"></canvas>
+
+    <div class="viewport-overlay">
+
+        <span class="viewport-badge" id="viewMode">
+            EDIT MODE
+        </span>
+
+        <span class="viewport-badge" id="selectionInfo">
+            No Selection
+        </span>
+
+    </div>
+
+    <div class="viewport-help">
+        Left Click: Select |
+        Drag: Orbit |
+        Right Drag: Pan |
+        Scroll: Zoom |
+        W/E/R: Tools
+    </div>
+
+</main>
+
+<!-- RIGHT PANEL -->
+
+<aside id="rightPanel" class="panel">
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🛠 Properties
+        </div>
+
+        <div id="propertiesPanel">
+            Select an object to edit its properties.
+        </div>
+
+    </section>
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            🌍 World Settings
+        </div>
+
+        <div class="property-field">
+            <label>Map Name</label>
+            <input id="worldName" value="New Map">
+        </div>
+
+        <div class="property-field">
+            <label>Sky Color</label>
+            <input
+                id="worldSky"
+                type="color"
+                value="#91caff">
+        </div>
+
+        <div class="property-field">
+            <label>Ground Color</label>
+            <input
+                id="worldGround"
+                type="color"
+                value="#e2f0f8">
+        </div>
+
+        <div class="property-field">
+            <label>Gravity</label>
+            <input
+                id="worldGravity"
+                type="number"
+                value="9.81"
+                step="0.1">
+        </div>
+
+        <div class="property-field">
+            <label>Friction</label>
+            <input
+                id="worldFriction"
+                type="number"
+                value="0.15"
+                step="0.01">
+        </div>
+
+        <button
+            id="applyWorldButton"
+            class="property-button">
+            Apply World Settings
+        </button>
+
+    </section>
+
+    <section class="panel-section">
+
+        <div class="panel-title">
+            📊 Statistics
+        </div>
+
+        <div id="statistics">
+            Objects: 0
+        </div>
+
+    </section>
+
 </aside>
 
 </div>
 
-<input type="file" id="file" accept=".json" hidden>
+<!-- STATUS -->
+
+<footer id="statusbar">
+
+    <span id="statusText">
+        Studio Ready
+    </span>
+
+    <span>
+        THE RIDE STUDIO 6.0 · JUMPER101
+    </span>
+
+</footer>
+
+</div>
+
+<!-- FILE INPUT -->
+
+<input
+    id="fileInput"
+    type="file"
+    accept=".json,application/json"
+    hidden
+>
+
+<!-- MODAL -->
+
+<div id="modalOverlay" class="hidden">
+
+    <div class="modal">
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalContent"></div>
+
+        <div class="modal-footer">
+
+            <button id="modalClose">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="notification" class="hidden"></div>
+
+<!-- ======================================================
+     JAVASCRIPT
+     ====================================================== -->
 
 <script type="module">
-import * as THREE from "https://esm.sh/three@0.161.0";
-import {OrbitControls} from "https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js";
-import {TransformControls} from "https://esm.sh/three@0.161.0/examples/jsm/controls/TransformControls.js";
 
-const $=id=>document.getElementById(id);
+/* ==========================================================
+   THE RIDE STUDIO 6.0
+   CORE ENGINE
+   ========================================================== */
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color("#87bfff");
+import * as THREE from
+"https://esm.sh/three@0.161.0";
 
-const camera=new THREE.PerspectiveCamera(60,1,.1,2000);
-camera.position.set(25,20,30);
+import { OrbitControls } from
+"https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js";
 
-const renderer=new THREE.WebGLRenderer({
-canvas:$("viewport"),
-antialias:true
+import { TransformControls } from
+"https://esm.sh/three@0.161.0/examples/jsm/controls/TransformControls.js";
+
+import { createClient } from
+"https://esm.sh/@supabase/supabase-js@2";
+
+/* ==========================================================
+   SUPABASE CONFIGURATION
+   ========================================================== */
+
+const SUPABASE_PROJECT_ID =
+    "kahconjxekarnpdzoyue";
+
+const SUPABASE_URL =
+    "https://kahconjxekarnpdzoyue.supabase.co";
+
+/*
+   INDSÆT DIN SUPABASE PUBLISHABLE KEY HER.
+
+   Supabase Dashboard:
+   Project Settings -> API Keys
+
+   Brug kun publishable/anon key.
+   Brug ALDRIG secret/service_role key.
+*/
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "INDSÆT_DIN_PUBLISHABLE_KEY_HER";
+
+/* ==========================================================
+   STUDIO CONFIGURATION
+   ========================================================== */
+
+const CONFIG = {
+
+    name: "The Ride Studio",
+
+    version: "6.0.0",
+
+    developer: "jumper101",
+
+    maxHistory: 100,
+
+    autosave: true,
+
+    autosaveInterval: 30000,
+
+    defaultSky: "#91caff",
+
+    defaultGround: "#e2f0f8",
+
+    defaultGravity: 9.81,
+
+    defaultFriction: 0.15,
+
+    cloudTable: "studio_projects",
+
+    contentTable: "studio_content",
+
+    adminTable: "studio_admins"
+
+};
+
+/* ==========================================================
+   HELPERS
+   ========================================================== */
+
+const $ = id => document.getElementById(id);
+
+const clone = value => structuredClone(value);
+
+const uuid = () => crypto.randomUUID();
+
+const number = (value, fallback = 0) => {
+
+    const result = Number(value);
+
+    return Number.isFinite(result)
+        ? result
+        : fallback;
+
+};
+
+const escapeHTML = value => {
+
+    return String(value).replace(
+        /[&<>"']/g,
+        character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]
+    );
+
+};
+
+function notify(message) {
+
+    const element = $("notification");
+
+    element.textContent = message;
+
+    element.classList.remove("hidden");
+
+    clearTimeout(notify.timeout);
+
+    notify.timeout = setTimeout(() => {
+
+        element.classList.add("hidden");
+
+    }, 3000);
+
+}
+
+function setStatus(message) {
+
+    $("statusText").textContent = message;
+
+}
+
+function openModal(title, html) {
+
+    $("modalTitle").textContent = title;
+
+    $("modalContent").innerHTML = html;
+
+    $("modalOverlay").classList.remove("hidden");
+
+}
+
+function closeModal() {
+
+    $("modalOverlay").classList.add("hidden");
+
+}
+
+$("modalClose").onclick = closeModal;
+
+/* ==========================================================
+   PROJECT DATA
+   ========================================================== */
+
+function createProject() {
+
+    return {
+
+        id: uuid(),
+
+        name: "New Map",
+
+        version: 1,
+
+        settings: {
+
+            sky: CONFIG.defaultSky,
+
+            ground: CONFIG.defaultGround,
+
+            gravity: CONFIG.defaultGravity,
+
+            friction: CONFIG.defaultFriction
+
+        },
+
+        objects: []
+
+    };
+
+}
+
+let project = createProject();
+
+let selectedID = null;
+
+let history = [];
+
+let redoHistory = [];
+
+let dirty = false;
+
+let previewMode = false;
+
+let currentTool = "translate";
+
+let snapEnabled = false;
+
+let cloudProjectID = null;
+
+/* ==========================================================
+   THREE.JS SCENE
+   ========================================================== */
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color(
+    CONFIG.defaultSky
+);
+
+scene.fog = new THREE.Fog(
+    CONFIG.defaultSky,
+    100,
+    450
+);
+
+/* ==========================================================
+   CAMERA
+   ========================================================== */
+
+const camera = new THREE.PerspectiveCamera(
+    60,
+    1,
+    0.1,
+    2000
+);
+
+camera.position.set(
+    30,
+    25,
+    35
+);
+
+/* ==========================================================
+   RENDERER
+   ========================================================== */
+
+const renderer = new THREE.WebGLRenderer({
+
+    canvas: $("viewport"),
+
+    antialias: true,
+
+    alpha: false
+
 });
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
 
-const transform=new TransformControls(camera,renderer.domElement);
-scene.add(transform.getHelper());
+renderer.shadowMap.enabled = true;
 
-transform.addEventListener("dragging-changed",e=>{
-controls.enabled=!e.value;
-if(e.value)checkpoint();
-else syncObject();
-});
-transform.addEventListener("objectChange",syncObject);
+renderer.shadowMap.type =
+    THREE.PCFSoftShadowMap;
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x506080,2));
+renderer.outputColorSpace =
+    THREE.SRGBColorSpace;
 
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(30,50,20);
-sun.castShadow=true;
-scene.add(sun);
+/* ==========================================================
+   CAMERA CONTROLS
+   ========================================================== */
 
-const grid=new THREE.GridHelper(400,80);
+const orbitControls = new OrbitControls(
+    camera,
+    renderer.domElement
+);
+
+orbitControls.enableDamping = true;
+
+orbitControls.dampingFactor = 0.08;
+
+orbitControls.maxDistance = 500;
+
+orbitControls.minDistance = 2;
+
+/* ==========================================================
+   TRANSFORM CONTROLS
+   ========================================================== */
+
+const transformControls = new TransformControls(
+    camera,
+    renderer.domElement
+);
+
+scene.add(
+    transformControls.getHelper()
+);
+
+transformControls.addEventListener(
+    "dragging-changed",
+    event => {
+
+        orbitControls.enabled = !event.value;
+
+        if (event.value) {
+
+            createCheckpoint();
+
+        } else {
+
+            syncSelectedObject();
+
+            markDirty();
+
+        }
+
+    }
+);
+
+transformControls.addEventListener(
+    "objectChange",
+    () => {
+
+        syncSelectedObject();
+
+        renderProperties();
+
+    }
+);
+
+/* ==========================================================
+   LIGHTING
+   ========================================================== */
+
+const ambientLight = new THREE.HemisphereLight(
+    0xffffff,
+    0x50667c,
+    2
+);
+
+scene.add(ambientLight);
+
+const sunlight = new THREE.DirectionalLight(
+    0xffffff,
+    2.5
+);
+
+sunlight.position.set(
+    40,
+    70,
+    30
+);
+
+sunlight.castShadow = true;
+
+sunlight.shadow.mapSize.set(
+    2048,
+    2048
+);
+
+sunlight.shadow.camera.left = -120;
+sunlight.shadow.camera.right = 120;
+sunlight.shadow.camera.top = 120;
+sunlight.shadow.camera.bottom = -120;
+
+scene.add(sunlight);
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+const grid = new THREE.GridHelper(
+    400,
+    80,
+    0x477aa3,
+    0x344c63
+);
+
+grid.position.y = 0.02;
+
 scene.add(grid);
 
-const ground=new THREE.Mesh(
-new THREE.PlaneGeometry(400,400),
-new THREE.MeshStandardMaterial({color:0xdcecf5})
+/* ==========================================================
+   GROUND
+   ========================================================== */
+
+const groundGeometry =
+    new THREE.PlaneGeometry(400, 400);
+
+const groundMaterial =
+    new THREE.MeshStandardMaterial({
+
+        color: CONFIG.defaultGround,
+
+        roughness: 1
+
+    });
+
+const ground = new THREE.Mesh(
+    groundGeometry,
+    groundMaterial
 );
-ground.rotation.x=-Math.PI/2;
-ground.receiveShadow=true;
+
+ground.rotation.x = -Math.PI / 2;
+
+ground.receiveShadow = true;
+
 scene.add(ground);
 
-const toolbox=[
-["🟦","Block","box"],
-["🔵","Sphere","sphere"],
-["🔺","Cone","cone"],
-["🛢️","Cylinder","cylinder"],
-["🏔️","Mountain","mountain"],
-["❄️","Snow Platform","snow"],
-["🧊","Ice","ice"],
-["🛝","Ramp","ramp"],
-["🌲","Pine Tree","tree"],
-["🪨","Rock","rock"],
-["🌿","Bush","bush"],
-["⛄","Snowman","snowman"],
-["🏠","House","house"],
-["🛖","Cabin","cabin"],
-["🌉","Bridge","bridge"],
-["🧱","Wall","wall"],
-["🪧","Fence","fence"],
-["🏁","Checkpoint","checkpoint"],
-["🏆","Finish","finish"],
-["📍","Spawn","spawn"],
-["🪙","Coin","coin"],
-["⚡","Boost","boost"],
-["🚧","Obstacle","obstacle"],
-["🚀","Jump","jump"],
-["🛣️","Road","road"],
-["💡","Light","light"]
+/* ==========================================================
+   OBJECT REGISTRY
+   ========================================================== */
+
+const objectMeshes = new Map();
+
+/* ==========================================================
+   TOOLBOX DATABASE
+   ========================================================== */
+
+const TOOLBOX = [
+
+    // BASIC PARTS
+
+    ["🟦", "Block", "block", "Parts"],
+    ["🔵", "Sphere", "sphere", "Parts"],
+    ["🔺", "Cone", "cone", "Parts"],
+    ["🛢️", "Cylinder", "cylinder", "Parts"],
+    ["📐", "Wedge", "wedge", "Parts"],
+    ["⬜", "Platform", "platform", "Parts"],
+    ["🧱", "Wall", "wall", "Parts"],
+
+    // TERRAIN
+
+    ["🏔️", "Mountain", "mountain", "Terrain"],
+    ["❄️", "Snow Platform", "snow", "Terrain"],
+    ["🧊", "Ice Platform", "ice", "Terrain"],
+    ["🛝", "Ramp", "ramp", "Terrain"],
+    ["🛣️", "Road", "road", "Terrain"],
+    ["🌨️", "Snow Hill", "snowhill", "Terrain"],
+    ["🪨", "Cliff", "cliff", "Terrain"],
+
+    // NATURE
+
+    ["🌲", "Pine Tree", "pine", "Nature"],
+    ["🌳", "Tree", "tree", "Nature"],
+    ["🪨", "Rock", "rock", "Nature"],
+    ["🌿", "Bush", "bush", "Nature"],
+    ["⛄", "Snowman", "snowman", "Nature"],
+    ["🪵", "Log", "log", "Nature"],
+
+    // BUILDINGS
+
+    ["🏠", "House", "house", "Buildings"],
+    ["🛖", "Cabin", "cabin", "Buildings"],
+    ["🏢", "Building", "building", "Buildings"],
+    ["🗼", "Tower", "tower", "Buildings"],
+    ["🌉", "Bridge", "bridge", "Buildings"],
+    ["🪧", "Fence", "fence", "Buildings"],
+
+    // RACE OBJECTS
+
+    ["📍", "Spawn", "spawn", "Race"],
+    ["🏁", "Checkpoint", "checkpoint", "Race"],
+    ["🏆", "Finish", "finish", "Race"],
+    ["🪙", "Coin", "coin", "Race"],
+    ["⚡", "Boost", "boost", "Race"],
+    ["🚧", "Obstacle", "obstacle", "Race"],
+    ["🚀", "Jump", "jump", "Race"],
+    ["🛑", "Barrier", "barrier", "Race"],
+
+    // DECORATION
+
+    ["💡", "Lamp", "lamp", "Decoration"],
+    ["🚩", "Flag", "flag", "Decoration"],
+    ["🪧", "Sign", "sign", "Decoration"],
+    ["🎁", "Gift", "gift", "Decoration"],
+    ["⭐", "Star", "star", "Decoration"]
+
 ];
 
-let objects=[];
-let selected=null;
-let history=[];
-let meshes=new Map();
-let mapName="New Map";
-
-function geometry(type){
-switch(type){
-case "sphere":return new THREE.SphereGeometry(1.3,24,16);
-case "cone":return new THREE.ConeGeometry(1.5,3,16);
-case "cylinder":return new THREE.CylinderGeometry(1,1,2,16);
-case "mountain":return new THREE.ConeGeometry(8,7,8);
-case "rock":return new THREE.DodecahedronGeometry(1.5);
-case "coin":return new THREE.TorusGeometry(1,.25,8,24);
-case "tree":return new THREE.ConeGeometry(2,5,8);
-case "bush":return new THREE.IcosahedronGeometry(1.5,1);
-case "snowman":return new THREE.SphereGeometry(1.5,16,12);
-case "ramp":
-case "jump":return new THREE.BoxGeometry(5,.7,7);
-case "road":return new THREE.BoxGeometry(8,.2,16);
-case "snow":
-case "ice":return new THREE.BoxGeometry(10,.4,10);
-case "wall":return new THREE.BoxGeometry(8,4,.5);
-case "fence":return new THREE.BoxGeometry(8,2,.2);
-case "bridge":return new THREE.BoxGeometry(12,.5,4);
-case "house":
-case "cabin":return new THREE.BoxGeometry(5,4,5);
-case "checkpoint":
-case "finish":return new THREE.BoxGeometry(5,4,.3);
-case "spawn":return new THREE.CylinderGeometry(2,2,.3,24);
-case "boost":return new THREE.BoxGeometry(3,.2,5);
-case "obstacle":return new THREE.BoxGeometry(3,2,2);
-case "light":return new THREE.SphereGeometry(.7,16,12);
-default:return new THREE.BoxGeometry(2,2,2);
-}
-}
-
-function defaultColor(type){
-return ({
-tree:"#23764b",rock:"#8795a2",
-snow:"#edf8ff",ice:"#86e4ff",
-mountain:"#c8dce9",coin:"#ffd83d",
-boost:"#00e5ff",finish:"#ffdf40",
-spawn:"#38d6a0",house:"#b98966",
-cabin:"#8a6544",road:"#667888",
-light:"#fff2a0",bush:"#37864c"
-})[type]||"#65b9ff";
-}
-
-function makeMesh(o){
-const mesh=new THREE.Mesh(
-geometry(o.type),
-new THREE.MeshStandardMaterial({
-color:o.color,
-roughness:.75
-})
-);
-mesh.position.fromArray(o.position);
-mesh.rotation.set(...o.rotation);
-mesh.scale.fromArray(o.scale);
-mesh.castShadow=true;
-mesh.receiveShadow=true;
-mesh.userData.id=o.id;
-scene.add(mesh);
-meshes.set(o.id,mesh);
-}
-
-function addObject(type){
-checkpoint();
-const name=toolbox.find(t=>t[2]===type)?.[1]||type;
-const o={
-id:crypto.randomUUID(),
-name,
-type,
-color:defaultColor(type),
-position:[0,2,0],
-rotation:[0,0,0],
-scale:[1,1,1]
-};
-objects.push(o);
-makeMesh(o);
-selectObject(o.id);
-renderExplorer();
-status(name+" added");
-}
-
-function selectObject(id){
-selected=id;
-transform.detach();
-const mesh=meshes.get(id);
-if(mesh)transform.attach(mesh);
-renderExplorer();
-renderProperties();
-}
-
-function syncObject(){
-const o=objects.find(x=>x.id===selected);
-const m=meshes.get(selected);
-if(!o||!m)return;
-o.position=m.position.toArray();
-o.rotation=[m.rotation.x,m.rotation.y,m.rotation.z];
-o.scale=m.scale.toArray();
-renderProperties();
-}
-
-function renderToolbox(){
-const search=$("search").value.toLowerCase();
-$("toolbox").innerHTML="";
-toolbox.filter(t=>t[1].toLowerCase().includes(search))
-.forEach(([icon,name,type])=>{
-const b=document.createElement("button");
-b.innerHTML=`<span>${icon}</span>${name}`;
-b.onclick=()=>addObject(type);
-$("toolbox").appendChild(b);
-});
-}
-
-function renderExplorer(){
-$("explorer").innerHTML="";
-objects.forEach(o=>{
-const b=document.createElement("button");
-b.className="item"+(selected===o.id?" selected":"");
-b.textContent="📦 "+o.name;
-b.onclick=()=>selectObject(o.id);
-$("explorer").appendChild(b);
-});
-}
-
-function renderProperties(){
-const o=objects.find(x=>x.id===selected);
-if(!o){
-$("properties").textContent="Select an object.";
-return;
-}
-$("properties").innerHTML=`
-<div class="field"><label>Name</label><input id="pName"></div>
-<div class="field"><label>Color</label><input id="pColor" type="color"></div>
-<h3>Position</h3><div class="row" id="pPosition"></div>
-<h3>Rotation (degrees)</h3><div class="row" id="pRotation"></div>
-<h3>Scale</h3><div class="row" id="pScale"></div>
-<button id="apply" style="width:100%;margin-top:12px">Apply Changes</button>
-`;
-$("pName").value=o.name;
-$("pColor").value=o.color;
-for(const [id,values] of [
-["pPosition",o.position],
-["pRotation",o.rotation.map(v=>THREE.MathUtils.radToDeg(v))],
-["pScale",o.scale]
-]){
-values.forEach((v,i)=>{
-const input=document.createElement("input");
-input.type="number";
-input.step=".1";
-input.value=+v.toFixed(2);
-input.id=id+i;
-$(id).append(input);
-});
-}
-$("apply").onclick=()=>{
-checkpoint();
-o.name=$("pName").value||o.name;
-o.color=$("pColor").value;
-const read=id=>[0,1,2].map(i=>Number($(id+i).value)||0);
-o.position=read("pPosition");
-o.rotation=read("pRotation").map(THREE.MathUtils.degToRad);
-o.scale=read("pScale");
-rebuild();
-selectObject(o.id);
-status("Properties updated");
-};
-}
-
-function rebuild(){
-transform.detach();
-meshes.forEach(m=>{
-scene.remove(m);
-m.geometry.dispose();
-m.material.dispose();
-});
-meshes.clear();
-objects.forEach(makeMesh);
-renderExplorer();
-}
-
-function checkpoint(){
-history.push(JSON.stringify(objects));
-if(history.length>50)history.shift();
-}
-
-function undo(){
-if(!history.length)return;
-objects=JSON.parse(history.pop());
-selected=null;
-rebuild();
-renderProperties();
-status("Undo");
-}
-
-function duplicate(){
-const o=objects.find(x=>x.id===selected);
-if(!o)return;
-checkpoint();
-const copy=structuredClone(o);
-copy.id=crypto.randomUUID();
-copy.name+=" Copy";
-copy.position[0]+=3;
-objects.push(copy);
-makeMesh(copy);
-selectObject(copy.id);
-status("Duplicated");
-}
-
-function removeSelected(){
-if(!selected)return;
-checkpoint();
-objects=objects.filter(o=>o.id!==selected);
-selected=null;
-rebuild();
-renderProperties();
-status("Deleted");
-}
-
-function setMode(mode){
-transform.setMode(mode);
-["move","rotate","scale"].forEach((name,i)=>{
-$(name+"Btn").classList.toggle(
-"active",["translate","rotate","scale"][i]===mode
-);
-});
-}
-
-function focusObject(){
-const mesh=meshes.get(selected);
-if(!mesh)return;
-controls.target.copy(mesh.position);
-camera.position.copy(mesh.position).add(new THREE.Vector3(12,10,12));
-}
-
-function applyWorld(){
-mapName=$("mapName").value||"New Map";
-scene.background.set($("skyColor").value);
-status("World updated");
-}
-
-function mapData(){
-return{
-name:mapName,
-sky:$("skyColor").value,
-objects
-};
-}
-
-function loadMap(data){
-if(!data||!Array.isArray(data.objects)){
-alert("Invalid map JSON");
-return;
-}
-mapName=data.name||"Imported Map";
-objects=data.objects;
-selected=null;
-history=[];
-$("mapName").value=mapName;
-$("skyColor").value=data.sky||"#87bfff";
-scene.background.set($("skyColor").value);
-rebuild();
-renderProperties();
-status("Map loaded");
-}
-
-function saveMap(){
-const maps=JSON.parse(localStorage.getItem("rideMaps")||"{}");
-maps[mapName]=mapData();
-try{
-localStorage.setItem("rideMaps",JSON.stringify(maps));
-renderMaps();
-status("Saved locally");
-}catch(e){
-alert("Storage full. Export your map as JSON.");
-}
-}
-
-function renderMaps(){
-const maps=JSON.parse(localStorage.getItem("rideMaps")||"{}");
-$("maps").innerHTML="";
-Object.keys(maps).forEach(name=>{
-const b=document.createElement("button");
-b.className="item";
-b.textContent="🗺 "+name;
-b.onclick=()=>{
-if(confirm("Open "+name+"?"))loadMap(maps[name]);
-};
-$("maps").append(b);
-});
-}
-
-function newMap(){
-if(!confirm("Create a new map? Unsaved changes will be lost."))return;
-loadMap({name:"New Map",sky:"#87bfff",objects:[]});
-}
-
-function downloadJSON(data,name){
-const blob=new Blob([JSON.stringify(data,null,2)],{
-type:"application/json"
-});
-const a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download=name+".json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-
-function exportMap(){
-downloadJSON(mapData(),mapName);
-status("JSON exported");
-}
-
-$("file").onchange=async e=>{
-const file=e.target.files[0];
-if(!file)return;
-try{
-const data=JSON.parse(await file.text());
-loadMap(data);
-}catch(err){
-alert("Could not import JSON: "+err.message);
-}
-e.target.value="";
-};
-
-function status(text){
-$("status").textContent=text;
-}
-
-const moduleNames=[
-"🛷 Sled Editor","🧍 Character Editor",
-"🤖 AI Editor","🎨 UI Editor",
-"🎉 Events","🎮 Game Settings",
-"👥 Players","📦 Versions","💰 Shop"
+const TOOLBOX_CATEGORIES = [
+    "All",
+    "Parts",
+    "Terrain",
+    "Nature",
+    "Buildings",
+    "Race",
+    "Decoration"
 ];
 
-moduleNames.forEach(name=>{
-const b=document.createElement("button");
-b.className="item";
-b.textContent=name;
-b.onclick=()=>alert(name+" will be expanded in the next update.");
-$("modules").append(b);
-});
+let activeCategory = "All";
 
-const raycaster=new THREE.Raycaster();
-const mouse=new THREE.Vector2();
-let pointerDown=null;
+/* ==========================================================
+   MATERIAL FACTORY
+   ========================================================== */
 
-renderer.domElement.addEventListener("pointerdown",e=>{
-pointerDown=[e.clientX,e.clientY];
-});
+function createMaterial(color, materialType = "standard") {
 
-renderer.domElement.addEventListener("pointerup",e=>{
-if(!pointerDown)return;
-if(Math.hypot(e.clientX-pointerDown[0],e.clientY-pointerDown[1])>5)return;
-const r=renderer.domElement.getBoundingClientRect();
-mouse.x=(e.clientX-r.left)/r.width*2-1;
-mouse.y=-(e.clientY-r.top)/r.height*2+1;
-raycaster.setFromCamera(mouse,camera);
-const hits=raycaster.intersectObjects([...meshes.values()]);
-if(hits.length)selectObject(hits[0].object.userData.id);
-});
+    const options = {
 
-function resize(){
-const canvas=$("viewport");
-const w=canvas.clientWidth,h=canvas.clientHeight;
-if(!w||!h)return;
-renderer.setSize(w,h,false);
-camera.aspect=w/h;
-camera.updateProjectionMatrix();
+        color,
+
+        roughness: 0.8,
+
+        metalness: 0,
+
+        transparent: false,
+
+        opacity: 1
+
+    };
+
+    switch (materialType) {
+
+        case "metal":
+
+            options.metalness = 0.85;
+
+            options.roughness = 0.2;
+
+            break;
+
+        case "glass":
+
+            options.transparent = true;
+
+            options.opacity = 0.4;
+
+            options.roughness = 0.05;
+
+            break;
+
+        case "ice":
+
+            options.roughness = 0.12;
+
+            options.metalness = 0.15;
+
+            break;
+
+        case "snow":
+
+            options.roughness = 1;
+
+            break;
+
+        case "wood":
+
+            options.roughness = 0.9;
+
+            break;
+
+    }
+
+    return new THREE.MeshStandardMaterial(options);
+
 }
 
-new ResizeObserver(resize).observe($("viewport"));
+/* ==========================================================
+   OBJECT GEOMETRY
+   ========================================================== */
 
-function animate(){
-requestAnimationFrame(animate);
-controls.update();
-renderer.render(scene,camera);
+function createGeometry(type) {
+
+    switch (type) {
+
+        case "sphere":
+            return new THREE.SphereGeometry(1.4, 24, 16);
+
+        case "cone":
+            return new THREE.ConeGeometry(1.5, 3, 16);
+
+        case "cylinder":
+            return new THREE.CylinderGeometry(1, 1, 2, 16);
+
+        case "mountain":
+        case "snowhill":
+            return new THREE.ConeGeometry(8, 7, 10);
+
+        case "rock":
+        case "cliff":
+            return new THREE.DodecahedronGeometry(1.5);
+
+        case "pine":
+        case "tree":
+            return new THREE.ConeGeometry(2, 5, 8);
+
+        case "bush":
+            return new THREE.IcosahedronGeometry(1.3, 1);
+
+        case "snowman":
+            return new THREE.SphereGeometry(1.5, 16, 12);
+
+        case "coin":
+            return new THREE.TorusGeometry(1, 0.25, 8, 24);
+
+        case "road":
+            return new THREE.BoxGeometry(8, 0.2, 16);
+
+        case "ramp":
+        case "jump":
+            return new THREE.BoxGeometry(5, 0.8, 7);
+
+        case "snow":
+        case "ice":
+        case "platform":
+            return new THREE.BoxGeometry(10, 0.4, 10);
+
+        case "wall":
+        case "barrier":
+            return new THREE.BoxGeometry(8, 4, 0.5);
+
+        case "house":
+        case "cabin":
+            return new THREE.BoxGeometry(5, 4, 5);
+
+        case "building":
+            return new THREE.BoxGeometry(6, 10, 6);
+
+        case "tower":
+            return new THREE.CylinderGeometry(2, 2.5, 10, 12);
+
+        case "bridge":
+            return new THREE.BoxGeometry(12, 0.5, 4);
+
+        case "fence":
+            return new THREE.BoxGeometry(8, 2, 0.2);
+
+        case "checkpoint":
+        case "finish":
+            return new THREE.BoxGeometry(5, 4, 0.3);
+
+        case "spawn":
+            return new THREE.CylinderGeometry(2, 2, 0.3, 24);
+
+        case "boost":
+            return new THREE.BoxGeometry(3, 0.2, 5);
+
+        case "obstacle":
+            return new THREE.BoxGeometry(3, 2, 2);
+
+        case "lamp":
+            return new THREE.CylinderGeometry(0.2, 0.3, 5, 12);
+
+        case "log":
+            return new THREE.CylinderGeometry(0.6, 0.6, 5, 12);
+
+        case "star":
+            return new THREE.IcosahedronGeometry(1.5, 0);
+
+        case "gift":
+            return new THREE.BoxGeometry(2, 2, 2);
+
+        default:
+            return new THREE.BoxGeometry(2, 2, 2);
+
+    }
+
 }
 
-window.addObject=addObject;
-window.renderToolbox=renderToolbox;
-window.undo=undo;
-window.duplicate=duplicate;
-window.removeSelected=removeSelected;
-window.setMode=setMode;
-window.focusObject=focusObject;
-window.applyWorld=applyWorld;
-window.saveMap=saveMap;
-window.newMap=newMap;
-window.exportMap=exportMap;
+/* ==========================================================
+   DEFAULT OBJECT COLORS
+   ========================================================== */
 
-renderToolbox();
-renderMaps();
-resize();
-animate();
+function defaultColor(type) {
+
+    const colors = {
+
+        pine: "#1c7350",
+        tree: "#298756",
+        bush: "#3c9657",
+
+        rock: "#8796a6",
+        cliff: "#7b8998",
+
+        mountain: "#c9dce9",
+        snowhill: "#e8f5ff",
+        snow: "#e8f5ff",
+
+        ice: "#87e4ff",
+
+        road: "#667a89",
+
+        house: "#b98967",
+        cabin: "#8d6545",
+        building: "#8797a8",
+
+        coin: "#ffd438",
+        star: "#ffe56c",
+
+        boost: "#19e5ff",
+        finish: "#ffd84a",
+        spawn: "#32dba2",
+
+        pineTree: "#247a4b",
+
+        lamp: "#ffed9c",
+
+        log: "#805637",
+
+        gift: "#e95b67"
+
+    };
+
+    return colors[type] || "#69b9f4";
+
+}
+
+/* ==========================================================
+   OBJECT CREATION
+   ========================================================== */
+
+function createObjectData(type) {
+
+    const template = TOOLBOX.find(
+        item => item[2] === type
+    );
+
+    return {
+
+        id: uuid(),
+
+        name: template ? template[1] : type,
+
+        type,
+
+        position: [0, 2, 0],
+
+        rotation: [0, 0, 0],
+
+        scale: [1, 1, 1],
+
+        color: defaultColor(type),
+
+        material: "standard",
+
+        visible: true,
+
+        collision: true,
+
+        anchored: true
+
+    };
+
+}
+
+/* ==========================================================
+   BUILD 3D MESH
+   ========================================================== */
+
+function buildMesh(data) {
+
+    const geometry = createGeometry(data.type);
+
+    const material = createMaterial(
+        data.color,
+        data.material
+    );
+
+    const mesh = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    mesh.position.fromArray(data.position);
+
+    mesh.rotation.set(
+        ...data.rotation.map(
+            THREE.MathUtils.degToRad
+        )
+    );
+
+    mesh.scale.fromArray(data.scale);
+
+    mesh.visible = data.visible !== false;
+
+    mesh.castShadow = true;
+
+    mesh.receiveShadow = true;
+
+    mesh.userData.objectID = data.id;
+
+    if (data.type === "ramp" || data.type === "jump") {
+
+        mesh.rotation.x -= 0.2;
+
+    }
+
+    scene.add(mesh);
+
+    objectMeshes.set(data.id, mesh);
+
+    return mesh;
+
+}
+
+/* ==========================================================
+   ADD OBJECT
+   ========================================================== */
+
+function addObject(type) {
+
+    createCheckpoint();
+
+    const data = createObjectData(type);
+
+    data.position[0] = Math.round(
+        orbitControls.target.x
+    );
+
+    data.position[2] = Math.round(
+        orbitControls.target.z
+    );
+
+    project.objects.push(data);
+
+    buildMesh(data);
+
+    selectObject(data.id);
+
+    renderExplorer();
+
+    updateStatistics();
+
+    markDirty();
+
+    notify(data.name + " added!");
+
+}
+
+/* ==========================================================
+   OBJECT SELECTION
+   ========================================================== */
+
+function selectObject(id) {
+
+    selectedID = id;
+
+    transformControls.detach();
+
+    const mesh = objectMeshes.get(id);
+
+    if (mesh) {
+
+        transformControls.attach(mesh);
+
+    }
+
+    const object = project.objects.find(
+        item => item.id === id
+    );
+
+    $("selectionInfo").textContent =
+        object ? object.name : "No Selection";
+
+    renderExplorer();
+
+    renderProperties();
+
+}
+
+/* ==========================================================
+   SYNC TRANSFORM
+   ========================================================== */
+
+function syncSelectedObject() {
+
+    const object = project.objects.find(
+        item => item.id === selectedID
+    );
+
+    const mesh = objectMeshes.get(selectedID);
+
+    if (!object || !mesh) return;
+
+    object.position = mesh.position.toArray();
+
+    object.rotation = [
+
+        THREE.MathUtils.radToDeg(mesh.rotation.x),
+
+        THREE.MathUtils.radToDeg(mesh.rotation.y),
+
+        THREE.MathUtils.radToDeg(mesh.rotation.z)
+
+    ];
+
+    object.scale = mesh.scale.toArray();
+
+}
+
+/* ==========================================================
+   OBJECT REBUILD
+   ========================================================== */
+
+function rebuildScene() {
+
+    transformControls.detach();
+
+    for (const mesh of objectMeshes.values()) {
+
+        scene.remove(mesh);
+
+        mesh.geometry.dispose();
+
+        mesh.material.dispose();
+
+    }
+
+    objectMeshes.clear();
+
+    for (const object of project.objects) {
+
+        buildMesh(object);
+
+    }
+
+    if (selectedID && objectMeshes.has(selectedID)) {
+
+        transformControls.attach(
+            objectMeshes.get(selectedID)
+        );
+
+    } else {
+
+        selectedID = null;
+
+    }
+
+    renderExplorer();
+
+    renderProperties();
+
+    updateStatistics();
+
+}
+
+/* ==========================================================
+   HISTORY SYSTEM
+   ========================================================== */
+
+function createCheckpoint() {
+
+    history.push(
+        JSON.stringify(project)
+    );
+
+    if (history.length > CONFIG.maxHistory) {
+
+        history.shift();
+
+    }
+
+    redoHistory = [];
+
+    updateHistoryButtons();
+
+}
+
+function updateHistoryButtons() {
+
+    $("undoButton").disabled =
+        history.length === 0;
+
+    $("redoButton").disabled =
+        redoHistory.length === 0;
+
+}
+
+function undo() {
+
+    if (!history.length) return;
+
+    redoHistory.push(
+        JSON.stringify(project)
+    );
+
+    project = JSON.parse(
+        history.pop()
+    );
+
+    selectedID = null;
+
+    rebuildScene();
+
+    updateWorldUI();
+
+    updateHistoryButtons();
+
+    markDirty();
+
+    notify("Undo");
+
+}
+
+function redo() {
+
+    if (!redoHistory.length) return;
+
+    history.push(
+        JSON.stringify(project)
+    );
+
+    project = JSON.parse(
+        redoHistory.pop()
+    );
+
+    selectedID = null;
+
+    rebuildScene();
+
+    updateWorldUI();
+
+    updateHistoryButtons();
+
+    markDirty();
+
+    notify("Redo");
+
+}
+
+/* ==========================================================
+   DUPLICATE OBJECT
+   ========================================================== */
+
+function duplicateObject() {
+
+    const object = project.objects.find(
+        item => item.id === selectedID
+    );
+
+    if (!object) return;
+
+    createCheckpoint();
+
+    const duplicate = clone(object);
+
+    duplicate.id = uuid();
+
+    duplicate.name += " Copy";
+
+    duplicate.position[0] += 3;
+
+    project.objects.push(duplicate);
+
+    buildMesh(duplicate);
+
+    selectObject(duplicate.id);
+
+    updateStatistics();
+
+    markDirty();
+
+    notify("Object duplicated");
+
+}
+
+/* ==========================================================
+   DELETE OBJECT
+   ========================================================== */
+
+function deleteObject() {
+
+    if (!selectedID) return;
+
+    createCheckpoint();
+
+    project.objects = project.objects.filter(
+        object => object.id !== selectedID
+    );
+
+    selectedID = null;
+
+    rebuildScene();
+
+    markDirty();
+
+    notify("Object deleted");
+
+}
+
+/* ==========================================================
+   TOOLBOX RENDERER
+   ========================================================== */
+
+function renderToolbox() {
+
+    const search =
+        $("toolboxSearch").value.toLowerCase();
+
+    const container = $("toolboxGrid");
+
+    container.replaceChildren();
+
+    const filtered = TOOLBOX.filter(item => {
+
+        const matchesSearch =
+            item[1].toLowerCase().includes(search);
+
+        const matchesCategory =
+            activeCategory === "All" ||
+            item[3] === activeCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    for (const item of filtered) {
+
+        const [icon, name, type] = item;
+
+        const button = document.createElement("button");
+
+        button.className = "toolbox-item";
+
+        const iconElement = document.createElement("span");
+
+        iconElement.className = "toolbox-icon";
+
+        iconElement.textContent = icon;
+
+        const label = document.createElement("span");
+
+        label.textContent = name;
+
+        button.append(
+            iconElement,
+            label
+        );
+
+        button.onclick = () => addObject(type);
+
+        container.append(button);
+
+    }
+
+}
+
+/* ==========================================================
+   TOOLBOX CATEGORIES
+   ========================================================== */
+
+function renderCategories() {
+
+    const container = $("toolboxCategories");
+
+    container.replaceChildren();
+
+    for (const category of TOOLBOX_CATEGORIES) {
+
+        const button = document.createElement("button");
+
+        button.className = "category-button";
+
+        button.textContent = category;
+
+        if (category === activeCategory) {
+
+            button.classList.add("active");
+
+        }
+
+        button.onclick = () => {
+
+            activeCategory = category;
+
+            renderCategories();
+
+            renderToolbox();
+
+        };
+
+        container.append(button);
+
+    }
+
+}
+
+/* ==========================================================
+   EXPLORER
+   ========================================================== */
+
+function renderExplorer() {
+
+    const container = $("explorerList");
+
+    container.replaceChildren();
+
+    for (const object of project.objects) {
+
+        const button = document.createElement("button");
+
+        button.className = "explorer-item";
+
+        if (object.id === selectedID) {
+
+            button.classList.add("selected");
+
+        }
+
+        const icon = document.createElement("span");
+
+        icon.className = "explorer-icon";
+
+        icon.textContent =
+            TOOLBOX.find(item => item[2] === object.type)?.[0]
+            || "📦";
+
+        const name = document.createElement("span");
+
+        name.textContent = object.name;
+
+        button.append(icon, name);
+
+        button.onclick = () => {
+
+            selectObject(object.id);
+
+        };
+
+        container.append(button);
+
+    }
+
+}
+
+/* ==========================================================
+   PROPERTIES
+   ========================================================== */
+
+function renderProperties() {
+
+    const container = $("propertiesPanel");
+
+    const object = project.objects.find(
+        item => item.id === selectedID
+    );
+
+    if (!object) {
+
+        container.textContent =
+            "Select an object to edit its properties.";
+
+        return;
+
+    }
+
+    container.innerHTML = `
+
+        <div class="property-group">
+
+            <div class="property-title">
+                General
+            </div>
+
+            <div class="property-field">
+                <label>Name</label>
+                <input id="propertyName">
+            </div>
+
+            <div class="property-field">
+                <label>Type</label>
+                <input id="propertyType" disabled>
+            </div>
+
+        </div>
+
+        <div class="property-group">
+
+            <div class="property-title">
+                Position
+            </div>
+
+            <div class="vector-inputs" id="positionInputs"></div>
+
+        </div>
+
+        <div class="property-group">
+
+            <div class="property-title">
+                Rotation
+            </div>
+
+            <div class="vector-inputs" id="rotationInputs"></div>
+
+        </div>
+
+        <div class="property-group">
+
+            <div class="property-title">
+                Scale
+            </div>
+
+            <div class="vector-inputs" id="scaleInputs"></div>
+
+        </div>
+
+        <div class="property-group">
+
+            <div class="property-title">
+                Appearance
+            </div>
+
+            <div class="property-field">
+                <label>Color</label>
+                <input id="propertyColor" type="color">
+            </div>
+
+            <div class="property-field">
+                <label>Material</label>
+
+                <select id="propertyMaterial">
+
+                    <option value="standard">Standard</option>
+                    <option value="metal">Metal</option>
+                    <option value="glass">Glass</option>
+                    <option value="ice">Ice</option>
+                    <option value="snow">Snow</option>
+                    <option value="wood">Wood</option>
+
+                </select>
+
+            </div>
+
+            <div class="property-field">
+                <label>
+                    <input id="propertyVisible" type="checkbox">
+                    Visible
+                </label>
+            </div>
+
+            <div class="property-field">
+                <label>
+                    <input id="propertyCollision" type="checkbox">
+                    Collision
+                </label>
+            </div>
+
+            <div class="property-field">
+                <label>
+                    <input id="propertyAnchored" type="checkbox">
+                    Anchored
+                </label>
+            </div>
+
+        </div>
+
+        <button
+            id="applyPropertiesButton"
+            class="primary property-button">
+            Apply Changes
+        </button>
+
+    `;
+
+    $("propertyName").value = object.name;
+
+    $("propertyType").value = object.type;
+
+    $("propertyColor").value = object.color;
+
+    $("propertyMaterial").value = object.material;
+
+    $("propertyVisible").checked =
+        object.visible !== false;
+
+    $("propertyCollision").checked =
+        object.collision !== false;
+
+    $("propertyAnchored").checked =
+        object.anchored !== false;
+
+    createVectorInputs(
+        "positionInputs",
+        object.position
+    );
+
+    createVectorInputs(
+        "rotationInputs",
+        object.rotation
+    );
+
+    createVectorInputs(
+        "scaleInputs",
+        object.scale
+    );
+
+    $("applyPropertiesButton").onclick =
+        applyProperties;
+
+}
+
+/* ==========================================================
+   VECTOR INPUTS
+   ========================================================== */
+
+function createVectorInputs(containerID, values) {
+
+    const container = $(containerID);
+
+    const axes = ["X", "Y", "Z"];
+
+    values.forEach((value, index) => {
+
+        const input = document.createElement("input");
+
+        input.type = "number";
+
+        input.step = "0.1";
+
+        input.value = Number(value).toFixed(2);
+
+        input.id = containerID + index;
+
+        input.title = axes[index];
+
+        container.append(input);
+
+    });
+
+}
+
+function readVector(containerID, fallback) {
+
+    return [0, 1, 2].map(index => {
+
+        return number(
+            $(containerID + index).value,
+            fallback[index]
+        );
+
+    });
+
+}
+
+/* ==========================================================
+   APPLY PROPERTIES
+   ========================================================== */
+
+function applyProperties() {
+
+    const object = project.objects.find(
+        item => item.id === selectedID
+    );
+
+    if (!object) return;
+
+    createCheckpoint();
+
+    object.name =
+        $("propertyName").value.trim() || object.type;
+
+    object.position = readVector(
+        "positionInputs",
+        object.position
+    );
+
+    object.rotation = readVector(
+        "rotationInputs",
+        object.rotation
+    );
+
+    object.scale = readVector(
+        "scaleInputs",
+        object.scale
+    );
+
+    object.color =
+        $("propertyColor").value;
+
+    object.material =
+        $("propertyMaterial").value;
+
+    object.visible =
+        $("propertyVisible").checked;
+
+    object.collision =
+        $("propertyCollision").checked;
+
+    object.anchored =
+        $("propertyAnchored").checked;
+
+    rebuildScene();
+
+    markDirty();
+
+    notify("Properties updated");
+
+}
+
+/* ==========================================================
+   WORLD SETTINGS
+   ========================================================== */
+
+function updateWorldUI() {
+
+    $("worldName").value =
+        project.name;
+
+    $("worldSky").value =
+        project.settings.sky;
+
+    $("worldGround").value =
+        project.settings.ground;
+
+    $("worldGravity").value =
+        project.settings.gravity;
+
+    $("worldFriction").value =
+        project.settings.friction;
+
+    $("projectName").textContent =
+        project.name;
+
+    scene.background.set(
+        project.settings.sky
+    );
+
+    scene.fog.color.set(
+        project.settings.sky
+    );
+
+    ground.material.color.set(
+        project.settings.ground
+    );
+
+}
+
+function applyWorldSettings() {
+
+    createCheckpoint();
+
+    project.name =
+        $("worldName").value.trim() || "New Map";
+
+    project.settings.sky =
+        $("worldSky").value;
+
+    project.settings.ground =
+        $("worldGround").value;
+
+    project.settings.gravity =
+        number($("worldGravity").value, 9.81);
+
+    project.settings.friction =
+        number($("worldFriction").value, 0.15);
+
+    updateWorldUI();
+
+    markDirty();
+
+    notify("World settings updated");
+
+}
+
+/* ==========================================================
+   STATISTICS
+   ========================================================== */
+
+function updateStatistics() {
+
+    const count = project.objects.length;
+
+    const types = new Set(
+        project.objects.map(object => object.type)
+    );
+
+    $("statistics").innerHTML = `
+
+        <div>Objects: ${count}</div>
+
+        <div style="margin-top:7px">
+            Object Types: ${types.size}
+        </div>
+
+        <div style="margin-top:7px">
+            Selected: ${selectedID ? "Yes" : "No"}
+        </div>
+
+    `;
+
+}
+
+/* ==========================================================
+   DIRTY STATE
+   ========================================================== */
+
+function markDirty() {
+
+    dirty = true;
+
+    setStatus("● Unsaved changes");
+
+    updateHistoryButtons();
+
+}
+
+/* ==========================================================
+   LOCAL STORAGE
+   ========================================================== */
+
+const STORAGE_KEY =
+    "the-ride-studio-v6-projects";
+
+function getLocalProjects() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "{}"
+        );
+
+    } catch {
+
+        return {};
+
+    }
+
+}
+
+function saveProject() {
+
+    const projects = getLocalProjects();
+
+    projects[project.id] = {
+
+        name: project.name,
+
+        updated: new Date().toISOString(),
+
+        data: clone(project)
+
+    };
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(projects)
+        );
+
+        dirty = false;
+
+        setStatus("✓ Project saved locally");
+
+        renderProjectList();
+
+        notify("Project saved!");
+
+    } catch (error) {
+
+        notify(
+            "Storage full. Export JSON instead."
+        );
+
+    }
+
+}
+
+/* ==========================================================
+   PROJECT LIST
+   ========================================================== */
+
+function renderProjectList() {
+
+    const container = $("projectList");
+
+    container.replaceChildren();
+
+    const projects = getLocalProjects();
+
+    for (const entry of Object.values(projects)) {
+
+        const button = document.createElement("button");
+
+        button.className = "explorer-item";
+
+        button.textContent = "🗺 " + entry.name;
+
+        button.onclick = () => {
+
+            if (
+                dirty &&
+                !confirm("Discard unsaved changes?")
+            ) {
+                return;
+            }
+
+            loadProject(entry.data);
+
+        };
+
+        container.append(button);
+
+    }
+
+}
+
+/* ==========================================================
+   LOAD PROJECT
+   ========================================================== */
+
+function loadProject(data) {
+
+    if (
+        !data ||
+        !Array.isArray(data.objects)
+    ) {
+
+        throw new Error(
+            "Invalid project format"
+        );
+
+    }
+
+    const settings = {
+
+        sky: CONFIG.defaultSky,
+
+        ground: CONFIG.defaultGround,
+
+        gravity: CONFIG.defaultGravity,
+
+        friction: CONFIG.defaultFriction,
+
+        ...(data.settings || {})
+
+    };
+
+    project = {
+
+        id: data.id || uuid(),
+
+        name: data.name || "Imported Map",
+
+        version: data.version || 1,
+
+        settings,
+
+        objects: data.objects.map(object => ({
+
+            id: object.id || uuid(),
+
+            name: object.name || object.type || "Object",
+
+            type: object.type || "block",
+
+            position: Array.isArray(object.position)
+                ? object.position
+                : [0, 0, 0],
+
+            rotation: Array.isArray(object.rotation)
+                ? object.rotation
+                : [0, 0, 0],
+
+            scale: Array.isArray(object.scale)
+                ? object.scale
+                : [1, 1, 1],
+
+            color: object.color || "#69b9f4",
+
+            material: object.material || "standard",
+
+            visible: object.visible !== false,
+
+            collision: object.collision !== false,
+
+            anchored: object.anchored !== false
+
+        }))
+
+    };
+
+    selectedID = null;
+
+    history = [];
+
+    redoHistory = [];
+
+    dirty = false;
+
+    rebuildScene();
+
+    updateWorldUI();
+
+    updateHistoryButtons();
+
+    setStatus("Project loaded");
+
+    notify("Project loaded!");
+
+}
+
+/* ==========================================================
+   NEW PROJECT
+   ========================================================== */
+
+function newProject() {
+
+    if (
+        dirty &&
+        !confirm("Discard unsaved changes?")
+    ) {
+        return;
+    }
+
+    loadProject(createProject());
+
+}
+
+/* ==========================================================
+   JSON EXPORT
+   ========================================================== */
+
+function downloadJSON(data, filename) {
+
+    const blob = new Blob(
+        [JSON.stringify(data, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename + ".json";
+
+    link.click();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+function exportProject() {
+
+    const filename = project.name.replace(
+        /[^a-z0-9_-]/gi,
+        "_"
+    );
+
+    downloadJSON(
+        project,
+        filename || "the-ride-map"
+    );
+
+    notify("JSON exported!");
+
+}
+
+/* ==========================================================
+   JSON IMPORT
+   ========================================================== */
+
+async function importProject(file) {
+
+    if (!file) return;
+
+    try {
+
+        const text = await file.text();
+
+        const data = JSON.parse(text);
+
+        if (
+            dirty &&
+            !confirm("Replace current project?")
+        ) {
+            return;
+        }
+
+        loadProject(data.project || data);
+
+    } catch (error) {
+
+        notify(
+            "Import failed: " + error.message
+        );
+
+    }
+
+}
+
+/* ==========================================================
+   SUPABASE CLIENT
+   ========================================================== */
+
+let supabase = null;
+
+const supabaseConfigured =
+    !SUPABASE_PUBLISHABLE_KEY.includes(
+        "INDSÆT_DIN_PUBLISHABLE_KEY_HER"
+    );
+
+if (supabaseConfigured) {
+
+    supabase = createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+}
+
+/* ==========================================================
+   SUPABASE LOGIN
+   ========================================================== */
+
+function showCloudLogin() {
+
+    if (!supabase) {
+
+        openModal(
+            "Supabase Setup",
+            `
+            <div class="notice">
+                Indsæt din Supabase Publishable Key
+                i konfigurationen øverst i JavaScript.
+            </div>
+            `
+        );
+
+        return;
+
+    }
+
+    openModal(
+        "☁️ Supabase Login",
+        `
+        <div class="property-field">
+            <label>Email</label>
+            <input id="cloudEmail" type="email">
+        </div>
+
+        <div class="property-field">
+            <label>Password</label>
+            <input id="cloudPassword" type="password">
+        </div>
+
+        <button id="cloudLoginSubmit" class="primary">
+            Login
+        </button>
+
+        <button id="cloudLoadProjects">
+            Load Cloud Projects
+        </button>
+
+        <button id="cloudLogout">
+            Logout
+        </button>
+
+        <p id="cloudMessage"></p>
+        `
+    );
+
+    $("cloudLoginSubmit").onclick = async () => {
+
+        const email = $("cloudEmail").value.trim();
+
+        const password = $("cloudPassword").value;
+
+        const { error } =
+            await supabase.auth.signInWithPassword({
+
+                email,
+
+                password
+
+            });
+
+        $("cloudMessage").textContent =
+            error ? error.message : "Logged in!";
+
+    };
+
+    $("cloudLoadProjects").onclick =
+        loadCloudProjects;
+
+    $("cloudLogout").onclick = async () => {
+
+        await supabase.auth.signOut();
+
+        $("cloudMessage").textContent =
+            "Logged out";
+
+    };
+
+}
+
+/* ==========================================================
+   CLOUD PROJECTS
+   ========================================================== */
+
+async function loadCloudProjects() {
+
+    if (!supabase) {
+
+        notify("Supabase is not configured");
+
+        return;
+
+    }
+
+    try {
+
+        const { data, error } = await supabase
+            .from(CONFIG.cloudTable)
+            .select("id,project_data,published")
+            .limit(100);
+
+        if (error) throw error;
+
+        openModal(
+            "Cloud Projects",
+            `
+            <p>Select a project to edit.</p>
+            <div id="cloudProjectList"></div>
+            `
+        );
+
+        for (const item of data) {
+
+            const button =
+                document.createElement("button");
+
+            button.className = "explorer-item";
+
+            button.textContent =
+                "🗺 " +
+                (item.project_data?.name || item.id) +
+                (item.published ? " · Published" : " · Draft");
+
+            button.onclick = () => {
+
+                if (
+                    dirty &&
+                    !confirm("Discard unsaved changes?")
+                ) {
+                    return;
+                }
+
+                loadProject(item.project_data);
+
+                cloudProjectID = item.id;
+
+                closeModal();
+
+            };
+
+            $("cloudProjectList").append(button);
+
+        }
+
+    } catch (error) {
+
+        notify(
+            "Cloud error: " + error.message
+        );
+
+    }
+
+}
+
+/* ==========================================================
+   CLOUD PUBLISH
+   ========================================================== */
+
+async function publishProject() {
+
+    if (!supabase) {
+
+        notify("Configure Supabase first");
+
+        return;
+
+    }
+
+    if (!confirm("Publish this map to Supabase?")) {
+
+        return;
+
+    }
+
+    try {
+
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
+
+        if (authError) throw authError;
+
+        if (!authData.user) {
+
+            throw new Error("Login required");
+
+        }
+
+        const payload = {
+
+            project_data: clone(project),
+
+            published: true
+
+        };
+
+        let result;
+
+        if (cloudProjectID) {
+
+            result = await supabase
+                .from(CONFIG.cloudTable)
+                .update(payload)
+                .eq("id", cloudProjectID)
+                .select("id")
+                .single();
+
+        } else {
+
+            result = await supabase
+                .from(CONFIG.cloudTable)
+                .insert(payload)
+                .select("id")
+                .single();
+
+        }
+
+        if (result.error) {
+
+            throw result.error;
+
+        }
+
+        cloudProjectID = result.data.id;
+
+        saveProject();
+
+        notify("Project published!");
+
+    } catch (error) {
+
+        notify(
+            "Publish failed: " + error.message
+        );
+
+    }
+
+}
+
+/* ==========================================================
+   EDITOR TOOLS
+   ========================================================== */
+
+function setTool(tool) {
+
+    currentTool = tool;
+
+    transformControls.setMode(tool);
+
+    const buttons = {
+
+        translate: "moveButton",
+
+        rotate: "rotateButton",
+
+        scale: "scaleButton"
+
+    };
+
+    for (const [mode, id] of Object.entries(buttons)) {
+
+        $(id).classList.toggle(
+            "active",
+            mode === tool
+        );
+
+    }
+
+}
+
+function focusSelected() {
+
+    const mesh = objectMeshes.get(selectedID);
+
+    if (!mesh) {
+
+        orbitControls.target.set(0, 0, 0);
+
+        camera.position.set(30, 25, 35);
+
+        return;
+
+    }
+
+    orbitControls.target.copy(
+        mesh.position
+    );
+
+    camera.position.copy(
+        mesh.position
+    ).add(
+        new THREE.Vector3(12, 10, 12)
+    );
+
+}
+
+function toggleGrid() {
+
+    grid.visible = !grid.visible;
+
+    $("gridButton").classList.toggle(
+        "active",
+        grid.visible
+    );
+
+}
+
+function toggleSnap() {
+
+    snapEnabled = !snapEnabled;
+
+    transformControls.setTranslationSnap(
+        snapEnabled ? 1 : null
+    );
+
+    transformControls.setRotationSnap(
+        snapEnabled ? Math.PI / 12 : null
+    );
+
+    transformControls.setScaleSnap(
+        snapEnabled ? 0.25 : null
+    );
+
+    $("snapButton").classList.toggle(
+        "active",
+        snapEnabled
+    );
+
+}
+
+/* ==========================================================
+   PREVIEW MODE
+   ========================================================== */
+
+function togglePreview() {
+
+    previewMode = !previewMode;
+
+    $("viewMode").textContent =
+        previewMode ? "PREVIEW MODE" : "EDIT MODE";
+
+    $("testButton").textContent =
+        previewMode ? "■ Stop Preview" : "▶ Preview";
+
+    notify(
+        previewMode
+            ? "Scene preview enabled"
+            : "Back to editor"
+    );
+
+}
+
+/* ==========================================================
+   MOUSE SELECTION
+   ========================================================== */
+
+const raycaster = new THREE.Raycaster();
+
+const mouse = new THREE.Vector2();
+
+let pointerStart = null;
+
+renderer.domElement.addEventListener(
+    "pointerdown",
+    event => {
+
+        pointerStart = {
+
+            x: event.clientX,
+
+            y: event.clientY
+
+        };
+
+    }
+);
+
+renderer.domElement.addEventListener(
+    "pointerup",
+    event => {
+
+        if (!pointerStart) return;
+
+        const distance = Math.hypot(
+
+            event.clientX - pointerStart.x,
+
+            event.clientY - pointerStart.y
+
+        );
+
+        if (distance > 5) return;
+
+        const bounds =
+            renderer.domElement.getBoundingClientRect();
+
+        mouse.x =
+            ((event.clientX - bounds.left) / bounds.width)
+            * 2 - 1;
+
+        mouse.y =
+            -((event.clientY - bounds.top) / bounds.height)
+            * 2 + 1;
+
+        raycaster.setFromCamera(
+            mouse,
+            camera
+        );
+
+        const hits = raycaster.intersectObjects(
+            [...objectMeshes.values()]
+        );
+
+        if (hits.length) {
+
+            const id =
+                hits[0].object.userData.objectID;
+
+            selectObject(id);
+
+        }
+
+    }
+);
+
+/* ==========================================================
+   KEYBOARD SHORTCUTS
+   ========================================================== */
+
+window.addEventListener(
+    "keydown",
+    event => {
+
+        const tag =
+            document.activeElement.tagName;
+
+        if (
+            ["INPUT", "TEXTAREA", "SELECT"].includes(tag)
+        ) {
+            return;
+        }
+
+        if (event.ctrlKey && event.key.toLowerCase() === "z") {
+
+            event.preventDefault();
+
+            undo();
+
+            return;
+
+        }
+
+        if (event.ctrlKey && event.key.toLowerCase() === "y") {
+
+            event.preventDefault();
+
+            redo();
+
+            return;
+
+        }
+
+        switch (event.key.toLowerCase()) {
+
+            case "w":
+                setTool("translate");
+                break;
+
+            case "e":
+                setTool("rotate");
+                break;
+
+            case "r":
+                setTool("scale");
+                break;
+
+            case "delete":
+                deleteObject();
+                break;
+
+        }
+
+    }
+);
+
+/* ==========================================================
+   STUDIO MODULES
+   ========================================================== */
+
+const MODULES = [
+
+    ["🛷", "Sled Editor", "sled"],
+
+    ["🧍", "Character Editor", "character"],
+
+    ["🤖", "AI Editor", "ai"],
+
+    ["🎨", "UI Editor", "ui"],
+
+    ["🎉", "Events", "events"],
+
+    ["🎮", "Game Settings", "game"],
+
+    ["👥", "Player Manager", "players"],
+
+    ["📦", "Version Manager", "versions"],
+
+    ["💰", "Shop Manager", "shop"]
+
+];
+
+const MODULE_DEFAULTS = {
+
+    sled: {
+        name: "New Sled",
+        maxSpeed: 30,
+        acceleration: 8,
+        handling: 1,
+        color: "#ff4444"
+    },
+
+    character: {
+        name: "New Character",
+        scale: 1,
+        color: "#44aaff"
+    },
+
+    ai: {
+        name: "New Bot",
+        speed: 25,
+        difficulty: "medium",
+        aggression: 0.5
+    },
+
+    ui: {
+        theme: "dark",
+        primaryColor: "#168ce3",
+        showMinimap: true
+    },
+
+    events: {
+        name: "New Event",
+        reward: 100,
+        enabled: false
+    },
+
+    game: {
+        maxPlayers: 12,
+        startingCoins: 0,
+        multiplayer: true
+    },
+
+    players: {
+        note: "Player management requires a secure backend."
+    },
+
+    versions: {
+        version: "6.0.0",
+        notes: ""
+    },
+
+    shop: {
+        item: "New Item",
+        price: 100,
+        enabled: true
+    }
+
+};
+
+/* ==========================================================
+   MODULE EDITOR
+   ========================================================== */
+
+function openModule(moduleID, title) {
+
+    const key =
+        "ride-studio-v6-module-" + moduleID;
+
+    let data;
+
+    try {
+
+        data = JSON.parse(
+            localStorage.getItem(key) || "null"
+        ) || clone(MODULE_DEFAULTS[moduleID]);
+
+    } catch {
+
+        data = clone(MODULE_DEFAULTS[moduleID]);
+
+    }
+
+    let html = `
+
+        <div class="notice">
+
+            Module settings are saved locally.
+
+            Integration with The Ride and Supabase
+            requires matching game data formats.
+
+        </div>
+
+    `;
+
+    for (const [name, value] of Object.entries(data)) {
+
+        html += `
+
+            <div class="property-field">
+
+                <label>${escapeHTML(name)}</label>
+
+                ${
+                    typeof value === "boolean"
+
+                    ? `<input
+                        data-module-field="${escapeHTML(name)}"
+                        type="checkbox"
+                        ${value ? "checked" : ""}
+                    >`
+
+                    : `<input
+                        data-module-field="${escapeHTML(name)}"
+                        type="${typeof value === "number" ? "number" : "text"}"
+                        step="any"
+                        value="${escapeHTML(value)}"
+                    >`
+                }
+
+            </div>
+
+        `;
+
+    }
+
+    html += `
+
+        <button id="moduleSave" class="primary">
+            Save Module
+        </button>
+
+        <button id="moduleExport">
+            Export Module JSON
+        </button>
+
+    `;
+
+    openModal(title, html);
+
+    function collectData() {
+
+        const result = {};
+
+        document.querySelectorAll(
+            "[data-module-field]"
+        ).forEach(input => {
+
+            const name =
+                input.dataset.moduleField;
+
+            const previous = data[name];
+
+            if (typeof previous === "boolean") {
+
+                result[name] = input.checked;
+
+            } else if (typeof previous === "number") {
+
+                result[name] = number(
+                    input.value,
+                    previous
+                );
+
+            } else {
+
+                result[name] = input.value;
+
+            }
+
+        });
+
+        return result;
+
+    }
+
+    $("moduleSave").onclick = () => {
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(collectData())
+        );
+
+        notify(title + " saved");
+
+    };
+
+    $("moduleExport").onclick = () => {
+
+        downloadJSON(
+            {
+                module: moduleID,
+                data: collectData()
+            },
+            moduleID
+        );
+
+    };
+
+}
+
+/* ==========================================================
+   MODULE LIST
+   ========================================================== */
+
+function renderModules() {
+
+    const container = $("moduleList");
+
+    container.replaceChildren();
+
+    for (const [icon, title, id] of MODULES) {
+
+        const button = document.createElement("button");
+
+        button.className = "explorer-item";
+
+        button.textContent = icon + " " + title;
+
+        button.onclick = () => {
+
+            openModule(id, title);
+
+        };
+
+        container.append(button);
+
+    }
+
+}
+
+/* ==========================================================
+   AUTOSAVE
+   ========================================================== */
+
+if (CONFIG.autosave) {
+
+    setInterval(() => {
+
+        if (dirty) {
+
+            saveProject();
+
+            setStatus("✓ Autosaved locally");
+
+        }
+
+    }, CONFIG.autosaveInterval);
+
+}
+
+/* ==========================================================
+   VIEWPORT RESIZE
+   ========================================================== */
+
+function resizeViewport() {
+
+    const canvas = $("viewport");
+
+    const width = canvas.clientWidth;
+
+    const height = canvas.clientHeight;
+
+    if (!width || !height) return;
+
+    renderer.setSize(
+        width,
+        height,
+        false
+    );
+
+    camera.aspect = width / height;
+
+    camera.updateProjectionMatrix();
+
+}
+
+const resizeObserver =
+    new ResizeObserver(resizeViewport);
+
+resizeObserver.observe(
+    $("viewport")
+);
+
+/* ==========================================================
+   RENDER LOOP
+   ========================================================== */
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    orbitControls.update();
+
+    renderer.render(
+        scene,
+        camera
+    );
+
+}
+
+/* ==========================================================
+   BUTTON EVENTS
+   ========================================================== */
+
+$("newButton").onclick =
+    newProject;
+
+$("openButton").onclick = () => {
+
+    renderProjectList();
+
+    openModal(
+        "Open Project",
+        `
+        <div class="notice">
+            Select a saved project in the Projects panel,
+            or import a JSON file.
+        </div>
+        `
+    );
+
+};
+
+$("saveButton").onclick =
+    saveProject;
+
+$("exportButton").onclick =
+    exportProject;
+
+$("importButton").onclick = () => {
+
+    $("fileInput").click();
+
+};
+
+$("fileInput").onchange = async event => {
+
+    const file = event.target.files[0];
+
+    await importProject(file);
+
+    event.target.value = "";
+
+};
+
+$("undoButton").onclick =
+    undo;
+
+$("redoButton").onclick =
+    redo;
+
+$("moveButton").onclick = () => {
+
+    setTool("translate");
+
+};
+
+$("rotateButton").onclick = () => {
+
+    setTool("rotate");
+
+};
+
+$("scaleButton").onclick = () => {
+
+    setTool("scale");
+
+};
+
+$("duplicateButton").onclick =
+    duplicateObject;
+
+$("deleteButton").onclick =
+    deleteObject;
+
+$("focusButton").onclick =
+    focusSelected;
+
+$("gridButton").onclick =
+    toggleGrid;
+
+$("snapButton").onclick =
+    toggleSnap;
+
+$("testButton").onclick =
+    togglePreview;
+
+$("applyWorldButton").onclick =
+    applyWorldSettings;
+
+$("cloudButton").onclick =
+    showCloudLogin;
+
+$("publishButton").onclick =
+    publishProject;
+
+$("toolboxSearch").oninput =
+    renderToolbox;
+
+/* ==========================================================
+   UNSAVED CHANGES WARNING
+   ========================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    event => {
+
+        if (dirty) {
+
+            event.preventDefault();
+
+            event.returnValue = "";
+
+        }
+
+    }
+);
+
+/* ==========================================================
+   INITIALIZATION
+   ========================================================== */
+
+function initializeStudio() {
+
+    renderCategories();
+
+    renderToolbox();
+
+    renderExplorer();
+
+    renderProperties();
+
+    renderProjectList();
+
+    renderModules();
+
+    updateWorldUI();
+
+    updateStatistics();
+
+    updateHistoryButtons();
+
+    resizeViewport();
+
+    animate();
+
+    setStatus(
+        "The Ride Studio 6.0 initialized"
+    );
+
+    notify(
+        "Welcome to The Ride Studio 6.0!"
+    );
+
+}
+
+initializeStudio();
+
+/* ==========================================================
+   END OF THE RIDE STUDIO 6.0
+   DEVELOPED BY JUMPER101
+   ========================================================== */
+
 </script>
+
 </body>
 </html>
