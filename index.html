@@ -124,5 +124,23 @@
       s.defer = true;
       document.body.appendChild(s);
     </script>
+              <script>
+      window.onloadTurnstileCallback = function () {
+        turnstile.render('#cf-box', {
+          sitekey: '0x4AAAAAAHLiQx-WneAro1xt',
+          theme: 'dark',
+          callback: function () {
+            document.getElementById('cf-gate').remove();
+          }
+        });
+      };
+      var s = document.createElement('script');
+      s.src = 'https:' + '//challenges.' + 'cloudflare' + '.com/turnstile/v0/api.js?onload=onloadTurnstileCallback&render=explicit';
+      s.async = true;
+      s.defer = true;
+      document.body.appendChild(s);
+    </script>
+  </body>
+
   </body>
 </html>
