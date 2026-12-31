@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/theride/:path*", "destination": "/:path*" }
+  ]
+}
