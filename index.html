@@ -6,32 +6,6 @@
     <meta name="theme-color" content="#b7dff5" />
     <link rel="icon" type="image/png" href="/theride/logo.png" />
     <title data-i18n="page.title">The Ride — et lille vintereventyr</title>
-    <style>
-      #cf-gate {
-        position: fixed; inset: 0; z-index: 999999;
-        background: #0b1018; color: #edf5ff;
-        display: flex; flex-direction: column;
-        align-items: center; justify-content: center;
-        font-family: "Segoe UI", Arial, sans-serif;
-        gap: 16px; text-align: center;
-      }
-    </style>
-    <script>
-      window.onloadTurnstileCallback = function () {
-        turnstile.render('#cf-box', {
-          sitekey: '0x4AAAAAAHLiQx-WneAro1xt',
-          theme: 'dark',
-          callback: function () {
-            document.getElementById('cf-gate').remove();
-          }
-        });
-      };
-      var s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback&render=explicit';
-      s.async = true;
-      s.defer = true;
-      document.head.appendChild(s);
-    </script>
     <script type="module" crossorigin src="/theride/assets/main-461SQTbk.js"></script>
     <link rel="modulepreload" crossorigin href="/theride/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/theride/assets/three-BSqsFdLc.js">
@@ -39,12 +13,6 @@
     <link rel="stylesheet" crossorigin href="/theride/assets/main-CNBguYiW.css">
   </head>
   <body>
-    <div id="cf-gate">
-      <h2>The Ride</h2>
-      <p>Bekræft at du er menneske for at fortsætte</p>
-      <div id="cf-box"></div>
-    </div>
-
     <main id="game">
       <div id="hud" aria-live="polite">
         <div class="brand">
@@ -128,151 +96,27 @@
             data-i18n="menu.androidDownload"
           >Hent Android-APK</a>
 
-                    <section id="track-select-panel" class="hidden">
-            <div class="account-row">
-              <span><span id="account-label" data-i18n="account.loggedIn">Logget ind som</span> <strong id="account-name"></strong><br /><span id="account-email"></span></span>
-              <div class="account-actions">
-                <button id="open-shop" type="button" data-i18n="shop.open">Butik</button>
-                <button id="open-settings" type="button" data-i18n="account.settings">Indstillinger</button>
-                <button id="sign-out" type="button" data-i18n="account.logout">Log ud</button>
-              </div>
-            </div>
-            <div class="track-heading">
-              <div>
-                <span class="eyebrow" data-i18n="tracks.heading">VÆLG DIN RUTE</span>
-                <h3 id="selected-track-name">Bakkedalen</h3>
-              </div>
-              <span class="track-count" data-i18n="tracks.count">3 BANER</span>
-            </div>
-            <div class="track-grid">
-              <button class="track-card" type="button" data-track="bakke">
-                <span class="track-level" data-i18n="track.bakke.level">BEGYNDER</span>
-                <strong data-i18n="track.bakke.name">Bakkedalen</strong>
-                <span class="track-description" data-i18n="track.bakke.description">En længere tur med bløde sving og flere forhindringer.</span>
-                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="bakke" aria-live="polite">—</span></span>
-                <span class="track-meta" data-i18n="track.bakke.meta">1200 m · Begynder</span>
-              </button>
-              <button class="track-card" type="button" data-track="skov">
-                <span class="track-level" data-i18n="track.skov.level">ØVET</span>
-                <strong data-i18n="track.skov.name">Byslalomet</strong>
-                <span class="track-description" data-i18n="track.skov.description">En ekstra lang slalom gennem en snedækket by.</span>
-                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="skov" aria-live="polite">—</span></span>
-                <span class="track-meta" data-i18n="track.skov.meta">1680 m · Øvet</span>
-              </button>
-              <button class="track-card" type="button" data-track="fjeld">
-                <span class="track-level" data-i18n="track.fjeld.level">EKSPERT</span>
-                <strong data-i18n="track.fjeld.name">Fjeldfaldet</strong>
-                <span class="track-description" data-i18n="track.fjeld.description">En meget lang og hurtig rute med skarpe sving og tættere forhindringer.</span>
-                <span class="track-online"><span data-i18n="tracks.onlinePlayers">SPILLERE ONLINE</span><span data-track-player-count="fjeld" aria-live="polite">—</span></span>
-                <span class="track-meta" data-i18n="track.fjeld.meta">2220 m · Ekspert</span>
-              </button>
-            </div>
-            <div class="menu-footer">
-              <p id="menu-keyboard-help"><kbd id="menu-steer-left">A</kbd><kbd id="menu-steer-right">D</kbd> <span data-i18n="controls.steer">styr</span>
-                <span>·</span> <kbd id="menu-push-key">W</kbd> <span data-i18n="controls.speed">fart</span> <kbd id="menu-brake-key">S</kbd> <span data-i18n="controls.brake">brems</span>
-                <br /><kbd>Space</kbd> <span data-i18n="controls.pop">POP</span> <kbd>Q</kbd> <span data-i18n="controls.backflip">backflip</span> <kbd>E</kbd> <span data-i18n="controls.spin">spin</span>
-                <br /><span data-i18n="controls.popHint">Hold Space, and release for a higher Pop.</span>
-                <br /><span data-i18n="controls.airTricks">I luften: op/ned = flips · venstre/højre = spins</span></p>
-              <p id="menu-touch-help" data-i18n="controls.touchHelp">Brug joysticket til at styre og knapperne til hop og tricks.</p>
-              <button id="start-game" type="button"><span id="start-game-label" data-i18n="menu.start">Start turen</span> <span>→</span></button>
-              <div class="ai-race-options">
-                <label class="ai-difficulty-control" for="ai-difficulty">
-                  <span data-i18n="ai.difficulty">AI-sværhedsgrad</span>
-                  <select id="ai-difficulty">
-                    <option value="easy" data-i18n="ai.easy">Nem</option>
-                    <option value="medium" data-i18n="ai.medium">Mellem</option>
-                    <option value="hard" data-i18n="ai.hard">Svær</option>
-                    <option value="expert" data-i18n="ai.expert">Ekspert</option>
-                  </select>
-                </label>
-                <button id="ai-race" type="button" data-i18n="ai.start">Kør mod AI</button>
-              </div>
-            </div>
-            <section id="online-panel" class="online-panel" aria-labelledby="online-title">
-              <div class="online-heading">
-                <div>
-                  <span class="eyebrow" data-i18n="online.eyebrow">KØR SAMMEN</span>
-                  <h3 id="online-title" data-i18n="online.title">Online multiplayer</h3>
-                </div>
-                <p data-i18n="online.courseNote">Spillere skal vælge samme bane.</p>
-              </div>
-              <p id="multiplayer-login-note" data-i18n="online.loginRequired">Log ind for at spille online.</p>
-              <div id="online-actions" class="online-actions">
-                <button id="join-public-game" type="button" data-i18n="online.public">Find offentligt spil</button>
-                <button id="create-private-game" type="button" data-i18n="online.createPrivate">Opret privat spil</button>
-                <form id="join-private-form">
-                  <label for="room-code-input" data-i18n="online.roomCode">Rumkode</label>
-                  <input id="room-code-input" type="text" maxlength="8" minlength="8" pattern="[A-Za-z0-9]{8}" autocomplete="off" required />
-                  <button type="submit" data-i18n="online.joinPrivate">Deltag med kode</button>
-                </form>
-              </div>
-              <div id="online-lobby" class="online-lobby hidden">
-                <p id="multiplayer-status" role="status" aria-live="polite"></p>
-                <div id="room-code-row" class="room-code-row hidden">
-                  <strong id="room-code"></strong>
-                  <button id="copy-room-code" type="button" data-i18n="online.copyCode">Kopiér kode</button>
-                </div>
-                <div class="online-lobby-actions">
-                  <button id="start-online-game" type="button" data-i18n="online.start">Start onlineræs</button>
-                  <button id="leave-online-game" type="button" data-i18n="online.leave">Forlad spil</button>
-                </div>
-              </div>
-            </section>
-          </section>
+              <div id="cf-gate" style="position:fixed; inset:0; z-index:2147483647; background:#0b1018; color:#edf5ff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Segoe UI',Arial,sans-serif; gap:16px; text-align:center;">
+      <h2>The Ride</h2>
+      <p>Bekræft at du er menneske for at fortsætte</p>
+      <div id="cf-box"></div>
+    </div>
 
-          <section id="settings-panel" class="settings-panel hidden" aria-labelledby="settings-title">
-            <div class="settings-heading">
-              <div>
-                <span class="eyebrow" data-i18n="settings.eyebrow">GØR TUREN TIL DIN EGEN</span>
-                <h3 id="settings-title" data-i18n="settings.title">Indstillinger</h3>
-              </div>
-              <button id="settings-back" type="button" data-i18n="settings.back">Tilbage</button>
-            </div>
-
-            <div class="setting-row">
-              <label for="volume-slider" data-i18n="settings.effectsVolume">Lydeffekter</label>
-              <div class="setting-control">
-                <input id="volume-slider" type="range" min="0" max="100" step="1" />
-                <output id="volume-value" for="volume-slider">65%</output>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <label for="music-slider" data-i18n="settings.musicVolume">Musik</label>
-              <div class="setting-control">
-                <input id="music-slider" type="range" min="0" max="100" step="1" />
-                <output id="music-value" for="music-slider">30%</output>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <label for="graphics-quality" data-i18n="settings.graphics">Grafikkvalitet</label>
-              <select id="graphics-quality">
-                <option value="low" data-i18n="settings.low">Lav</option>
-                <option value="medium" data-i18n="settings.medium">Mellem</option>
-                <option value="high" data-i18n="settings.high">Høj</option>
-                <option value="ultra" data-i18n="settings.ultra">Ultra</option>
-              </select>
-            </div>
-
-            <div id="keyboard-control-setting" class="setting-row">
-              <label for="control-layout" data-i18n="settings.keyboard">Tastaturstyring</label>
-              <select id="control-layout">
-                <option value="wasd" data-i18n="settings.wasd">WASD</option>
-                <option value="arrows" data-i18n="settings.arrows">Piletaster</option>
-              </select>
-            </div>
-
-            <div id="touch-control-setting" class="setting-row">
-              <label for="touch-control-size" data-i18n="settings.touchControlSize">Størrelse på mobil/tabletknapper</label>
-              <select id="touch-control-size">
-                <option value="small" data-i18n="settings.touchSmall">Lille</option>
-                <option value="medium" data-i18n="settings.touchMedium">Mellem</option>
-                <option value="large" data-i18n="settings.touchLarge">Stor</option>
-              </select>
-            </div>
-
-            <form id="username-form" class="username-form">
-              <label for="display-name-input" data-i18n="settings.profileName">Brugernavn</label>
-              <p data-i18n="settings.profileHelp">Vises i spillet og kan ændres senere.</p>
-              <div class="setting-control">
+    <script>
+      window.onloadTurnstileCallback = function () {
+        turnstile.render('#cf-box', {
+          sitekey: '0x4AAAAAAHLiQx-WneAro1xt',
+          theme: 'dark',
+          callback: function () {
+            document.getElementById('cf-gate').remove();
+          }
+        });
+      };
+      var s = document.createElement('script');
+      s.src = 'https:' + '//challenges.' + 'cloudflare' + '.com/turnstile/v0/api.js?onload=onloadTurnstileCallback&render=explicit';
+      s.async = true;
+      s.defer = true;
+      document.body.appendChild(s);
+    </script>
+  </body>
+</html>
