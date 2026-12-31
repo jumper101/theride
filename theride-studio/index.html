@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>The Ride Studio 6.0 | Creator Edition</title>
+<script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = ['https:', '', 'https://cloudflare.com', 'turnstile', 'v0', 'api.js'].join('/');
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+</script>
 
 <style>
+
 /* ==========================================================
    THE RIDE STUDIO 6.0
    CREATOR EDITION
@@ -441,6 +451,75 @@ input[type="checkbox"] {
     z-index: 200;
     box-shadow: 0 10px 30px #0008;
 }
+
+/* TURNSTILE GATE */
+#turnstile-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.gate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.gate-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+
+.gate-card p {
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.cf-turnstile {
+    display: flex;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<div id="turnstile-gate">
+    <div class="gate-card">
+        <h2>The Ride Studio 6.0</h2>
+        <p>Bekræft at du er menneske for at åbne Creator Edition</p>
+        
+        <div class="cf-turnstile"
+             data-sitekey="0x4AAAAAAHLiQx-WneAro1xt"
+             data-theme="dark"
+             data-callback="onTurnstileVerified">
+        </div>
+    </div>
+</div>
+
+<script>
+function onTurnstileVerified(token) {
+    window.turnstileToken = token;
+    const gate = document.getElementById('turnstile-gate');
+    if (gate) {
+        gate.style.transition = 'opacity 0.25s ease';
+        gate.style.opacity = '0';
+        setTimeout(() => gate.remove(), 250);
+    }
+}
+</script>
+
 
 /* RESPONSIVE */
 
